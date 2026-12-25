@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import EditableField from "../../../common/components/EditableField";
 import CreateButton from "@/common/components/CreateButton";
 import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
-import { displayDate } from "@/common/utils/dateFormatter";
+import { displayDate, formatActualDates } from "@/common/utils/dateFormatter";
 import { getInitials } from "@/common/utils/getInitials";
 import { useUpdateProject } from "../hooks/useUpdateProject";
 import type { Project } from "../types/project.types";
@@ -167,11 +167,9 @@ export default function ProjectHeader({
             />
             <HeaderDetail
               label="Actual"
-              value={formatDateRange(
+              value={formatActualDates(
                 project.actualStartDate,
                 project.actualCompletionDate,
-                "Not started",
-                project.actualStartDate ? "In progress" : "Not completed",
               )}
               helper="Execution dates"
             />

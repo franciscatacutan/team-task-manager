@@ -1,3 +1,4 @@
+import { getInitials } from "@/common/utils/getInitials";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -309,8 +310,7 @@ function MemberFormEditor({
                     <div className="flex flex-1 items-center gap-3">
                       <Avatar className="h-9 w-9 shrink-0 ring-1 ring-border/50">
                         <AvatarFallback className="text-[10px] text-foreground/75">
-                          {user.lastName?.[0]}
-                          {user.firstName?.[0]}
+                          {getInitials(user)}
                         </AvatarFallback>
                       </Avatar>
 

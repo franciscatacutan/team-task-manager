@@ -1,3 +1,4 @@
+import { getInitials } from "@/common/utils/getInitials";
 import type { Task, UpdateTaskInput } from "../types/task.types";
 import TeamMemberSelector from "../../teams/components/TeamMemberSelector";
 import { useState } from "react";
@@ -195,8 +196,7 @@ export default function TaskMetadata({
               <span className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden pr-2">
                 <Avatar className="h-6 w-6 shrink-0 ring-1 ring-border/60">
                   <AvatarFallback className="text-[10px]">
-                    {task.assignedUser?.lastName?.[0]}
-                    {task.assignedUser?.firstName?.[0]}
+                    {getInitials(task.assignedUser)}
                   </AvatarFallback>
                 </Avatar>
                 <span className="min-w-0 flex-1 text-sm leading-5 text-foreground">
@@ -249,8 +249,7 @@ export default function TaskMetadata({
                   <>
                     <Avatar className="h-6 w-6 shrink-0 ring-1 ring-border/60">
                       <AvatarFallback className="text-[10px]">
-                        {task.supportUser?.lastName?.[0]}
-                        {task.supportUser?.firstName?.[0]}
+                        {getInitials(task.supportUser)}
                       </AvatarFallback>
                     </Avatar>
                     <span className="min-w-0 flex-1 text-sm leading-5 text-foreground">

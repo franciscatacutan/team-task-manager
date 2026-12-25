@@ -121,6 +121,10 @@ describe("board workflow", () => {
     drop(task, "IN_PROGRESS");
     expect(change).not.toHaveBeenCalled();
   });
+  it("shows a clear empty message in each column, including In Progress", () => {
+    mount();
+    expect(screen.getAllByText("No tasks in this column.")).toHaveLength(2);
+  });
   it("provides a retry instead of showing failed queries as empty columns", async () => {
     state.error = true;
     mount();

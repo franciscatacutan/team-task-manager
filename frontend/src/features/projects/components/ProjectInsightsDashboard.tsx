@@ -112,14 +112,14 @@ export default function ProjectInsightsDashboard({
         <KpiTile
           title="Completion"
           value={formatPercent(insights.flow.completionRatePercent)}
-          detail={`${formatNumber(insights.flow.completedLast7Days)} tasks done in 7 days`}
+          detail={`${formatNumber(insights.flow.completedLast7Days)} ${insights.flow.completedLast7Days === 1 ? "task" : "tasks"} done in 7 days`}
           icon={CheckCircle2}
           tone="emerald"
         />
         <KpiTile
           title="Open tasks"
           value={formatNumber(openTasks)}
-          detail={`${formatNumber(insights.tasks.total)} total project tasks`}
+          detail={`${formatNumber(insights.tasks.total)} total project ${insights.tasks.total === 1 ? "task" : "tasks"}`}
           icon={ListChecks}
           tone="sky"
         />

@@ -1,3 +1,4 @@
+import { getInitials } from "@/common/utils/getInitials";
 import { ChevronsUpDown, Check } from "lucide-react";
 import {
   Popover,
@@ -113,8 +114,7 @@ export default function UserSelector({
               <>
                 <Avatar className="h-6 w-6 shrink-0 ring-1 ring-border/60">
                   <AvatarFallback className="text-[10px] text-foreground/75">
-                    {selectedUser.lastName?.[0]}
-                    {selectedUser.firstName?.[0]}
+                    {getInitials(selectedUser)}
                   </AvatarFallback>
                 </Avatar>
                 <span className="min-w-0 flex-1 text-sm leading-5 text-foreground">
@@ -200,8 +200,7 @@ export default function UserSelector({
                   >
                     <Avatar className="h-7 w-7 ring-1 ring-border/50">
                       <AvatarFallback className="text-[10px] text-foreground/75">
-                        {user.lastName?.[0]}
-                        {user.firstName?.[0]}
+                        {getInitials(user)}
                       </AvatarFallback>
                     </Avatar>
 

@@ -1,3 +1,4 @@
+import { getInitials } from "@/common/utils/getInitials";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import ArchiveBadge from "@/common/components/ArchiveBadge";
@@ -104,8 +105,7 @@ export default function TaskCard({
             <div className="flex min-w-0 items-center gap-2">
               <Avatar className="h-6 w-6 ring-1 ring-border/60">
                 <AvatarFallback className="text-[10px]">
-                  {task.assignedUser.lastName?.[0]}
-                  {task.assignedUser.firstName?.[0]}
+                  {getInitials(task.assignedUser)}
                 </AvatarFallback>
               </Avatar>
 
@@ -124,8 +124,7 @@ export default function TaskCard({
             <div className="flex min-w-0 items-center gap-2">
               <Avatar className="h-6 w-6 ring-1 ring-border/60">
                 <AvatarFallback className="text-[10px]">
-                  {task.supportUser.lastName?.[0]}
-                  {task.supportUser.firstName?.[0]}
+                  {getInitials(task.supportUser)}
                 </AvatarFallback>
               </Avatar>
 

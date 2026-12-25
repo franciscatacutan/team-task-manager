@@ -1,3 +1,4 @@
+import { getInitials } from "@/common/utils/getInitials";
 import { useMemo, useState, type ComponentPropsWithoutRef } from "react";
 import { Check, ChevronsUpDown, Users, X } from "lucide-react";
 
@@ -125,8 +126,7 @@ export default function MultiUserSelector({
                   >
                     <Avatar className="h-5 w-5 shrink-0 ring-1 ring-border/50">
                       <AvatarFallback className="text-[9px] text-foreground/75">
-                        {user.lastName?.[0]}
-                        {user.firstName?.[0]}
+                        {getInitials(user)}
                       </AvatarFallback>
                     </Avatar>
 
@@ -225,8 +225,7 @@ export default function MultiUserSelector({
                   >
                     <Avatar className="mt-0.5 h-9 w-9 shrink-0 ring-1 ring-border/50">
                       <AvatarFallback className="text-[10px] text-foreground/75">
-                        {user.lastName?.[0]}
-                        {user.firstName?.[0]}
+                        {getInitials(user)}
                       </AvatarFallback>
                     </Avatar>
 

@@ -1,3 +1,4 @@
+import { getInitials } from "@/common/utils/getInitials";
 import UserProfileLink from "@/features/users/components/UserProfileLink";
 import { SortHeader } from "@/common/components/toolbar/SortHeader";
 import { useState } from "react";
@@ -148,8 +149,7 @@ export default function MembersList({
                     <div className="flex items-center gap-3">
                       <Avatar className="h-8 w-8 ring-1 ring-border/60">
                         <AvatarFallback className="text-[11px]">
-                          {member.lastName[0]}
-                          {member.firstName[0]}
+                          {getInitials(member)}
                         </AvatarFallback>
                       </Avatar>
 
