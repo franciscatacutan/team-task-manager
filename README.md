@@ -23,6 +23,8 @@ Use `docker compose down` to stop the stack and retain its named volume. Use `lo
 
 Keep `COMPOSE_PROFILES=bundled-postgres`. Compose starts PostgreSQL 17.12 and waits for it before starting the backend. The database in `DB_URL=jdbc:postgresql://postgres:5432/team_task_manager` must match `DB_NAME`. Inside Docker the backend uses port 5432. Tools outside Docker use the loopback port in `POSTGRES_PORT`.
 
+If database authentication fails on first startup, check whether shell variables override DB_USERNAME or DB_PASSWORD in .env.
+
 ### Use an existing PostgreSQL server
 
 Set `COMPOSE_PROFILES=` and configure `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` for a dedicated database and login. Start the server and create the empty database first. On Docker Desktop, a server published on the same computer is reachable at `host.docker.internal` using its published port. For a remote server, use a hostname the backend container can reach.
