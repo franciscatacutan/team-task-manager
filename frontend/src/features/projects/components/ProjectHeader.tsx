@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
 import EditableField from "../../../common/components/EditableField";
 import CreateButton from "@/common/components/CreateButton";
 import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
-import { formatDate } from "../../../common/utils/dateFormatter";
+import { displayDate } from "@/common/utils/dateFormatter";
+import { getInitials } from "@/common/utils/getInitials";
 import { useUpdateProject } from "../hooks/useUpdateProject";
 import type { Project } from "../types/project.types";
 import {
@@ -217,16 +218,6 @@ function formatUserName(user?: ProjectUser | null) {
   if (!user) return "Unknown user";
 
   return `${user.firstName ?? ""} ${user.lastName ?? ""}`.trim() || user.email;
-}
-
-function getInitials(user?: ProjectUser | null) {
-  const first = user?.firstName?.[0] ?? "";
-  const last = user?.lastName?.[0] ?? "";
-  return `${first}${last}` || "?";
-}
-
-function displayDate(date?: string | null, fallback = "Not set") {
-  return date ? formatDate(date) : fallback;
 }
 
 function formatDateRange(

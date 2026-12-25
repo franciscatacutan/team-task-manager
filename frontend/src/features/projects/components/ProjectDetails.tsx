@@ -50,7 +50,7 @@ import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useProjectInsights } from "../hooks/useProjectInsights";
 import { BASE_SORT_OPTIONS } from "@/common/constants/sort.constants";
 import Toolbar from "@/common/components/toolbar/ToolBar";
-import { PROJECT_TASK_FILTERS } from "@/features/tasks/constants/taksFilter.constants";
+import { PROJECT_TASK_FILTERS } from "@/features/tasks/constants/taskFilter.constants";
 import type { SortField, SortOrder } from "@/common/types/sort.types";
 import { Pagination } from "@/common/components/pagination/Pagination";
 import type { WorkspaceOutletContext } from "@/layout/workspace/WorkspaceLayout";

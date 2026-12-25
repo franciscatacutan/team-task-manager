@@ -2,8 +2,6 @@ import { BASE_SORT_OPTIONS } from "@/common/constants/sort.constants";
 import type { SortField } from "@/common/types/sort.types";
 import type { TeamRole } from "../types/team.type";
 
-export const TeamRoleOrder: TeamRole[] = ["OWNER", "ADMIN", "MEMBER"];
-
 export const TEAM_ROLE_STYLES: Record<TeamRole, string> = {
   OWNER:
     "bg-purple-100 text-purple-700 border-purple-200 dark:bg-purple-500/10 dark:text-purple-300",

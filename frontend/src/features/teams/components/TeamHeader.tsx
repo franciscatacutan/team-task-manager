@@ -1,7 +1,8 @@
 import { Clock3, Archive, Users } from "lucide-react";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { formatDate } from "@/common/utils/dateFormatter";
+import { displayDate } from "@/common/utils/dateFormatter";
+import { getInitials } from "@/common/utils/getInitials";
 import EditableField from "../../../common/components/EditableField";
 import { useUpdateTeam } from "../hooks/useUpdateTeam";
 import type { TeamPermissions } from "../utils/teamPermissions";
@@ -164,16 +165,6 @@ function formatUserName(user?: TeamUser | null) {
   if (!user) return "";
 
   return `${user.firstName ?? ""} ${user.lastName ?? ""}`.trim() || user.email;
-}
-
-function getInitials(user?: TeamUser | null) {
-  const first = user?.firstName?.[0] ?? "";
-  const last = user?.lastName?.[0] ?? "";
-  return `${first}${last}` || "?";
-}
-
-function displayDate(date?: string | null, fallback = "Not set") {
-  return date ? formatDate(date) : fallback;
 }
 
 function HeaderDetail({
