@@ -111,7 +111,7 @@ function SettingsEditor({
   const [tab, setTab] = useState("account");
   const updateEmail = useUpdateAccountEmail();
   const updatePassword = useUpdatePassword(user.id);
-  const { theme, setTheme } = useThemePreference();
+  const { theme, setTheme, isTemporary } = useThemePreference();
 
   const busy =
     submission.pending || updateEmail.isPending || updatePassword.isPending;
@@ -198,8 +198,9 @@ function SettingsEditor({
 
   const handleThemeChange = (nextTheme: typeof theme) => {
     if (submission.inFlight.current) return;
-    setTheme(nextTheme);
-    setPreferenceSaved(true);
+    const saved = setTheme(nextTheme);
+    setPreferenceSaved(saved);
+    if (!saved) return;
     window.setTimeout(() => setPreferenceSaved(false), 1800);
   };
 
@@ -511,7 +512,12 @@ function SettingsEditor({
                   <Separator />
 
                   <div className="flex min-h-9 items-center text-sm text-muted-foreground">
-                    {preferenceSaved && (
+                    {isTemporary && (
+                      <span role="status">
+                        Theme applied for this tab only.
+                      </span>
+                    )}
+                    {!isTemporary && preferenceSaved && (
                       <span
                         role="status"
                         className="inline-flex items-center gap-2 text-foreground"

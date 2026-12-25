@@ -6,27 +6,49 @@ const STORAGE_KEY = "team-task-manager.theme";
 
 const PREFERENCE_CHANGED = "team-task-manager:theme-changed";
 
-function getPreference(): ThemePreference {
-  const stored = window.localStorage.getItem(STORAGE_KEY);
-  return isThemePreference(stored) ? stored : "system";
+// Keep a stable snapshot for all consumers when the browser rejects a write.
+let temporary: { theme: ThemePreference } | undefined;
+
+function getPreference() {
+  if (temporary) return temporary;
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    return isThemePreference(stored) ? stored : "system";
+  } catch {
+    return "system";
+  }
 }
 
 function subscribe(onChange: () => void) {
+  function onStorage(event: StorageEvent) {
+    if (event.key !== null && event.key !== STORAGE_KEY) return;
+    temporary = undefined;
+    onChange();
+  }
+
   window.addEventListener(PREFERENCE_CHANGED, onChange);
-  window.addEventListener("storage", onChange);
+  window.addEventListener("storage", onStorage);
   return () => {
     window.removeEventListener(PREFERENCE_CHANGED, onChange);
-    window.removeEventListener("storage", onChange);
+    window.removeEventListener("storage", onStorage);
   };
 }
 
 function setTheme(theme: ThemePreference) {
-  window.localStorage.setItem(STORAGE_KEY, theme);
+  try {
+    window.localStorage.setItem(STORAGE_KEY, theme);
+    temporary = undefined;
+  } catch {
+    temporary = { theme };
+  }
   window.dispatchEvent(new Event(PREFERENCE_CHANGED));
+  return !temporary;
 }
 
 export function useThemePreference() {
-  const theme = useSyncExternalStore(subscribe, getPreference);
+  const snapshot = useSyncExternalStore(subscribe, getPreference);
+  const isTemporary = typeof snapshot === "object";
+  const theme = isTemporary ? snapshot.theme : snapshot;
 
   useEffect(() => {
     const root = document.documentElement;
@@ -45,7 +67,7 @@ export function useThemePreference() {
     return () => media?.removeEventListener?.("change", applyTheme);
   }, [theme]);
 
-  return { theme, setTheme };
+  return { theme, setTheme, isTemporary };
 }
 
 function isThemePreference(value: string | null): value is ThemePreference {
