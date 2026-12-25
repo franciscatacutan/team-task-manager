@@ -163,7 +163,7 @@ export default function TaskBoardColumn({
         )}
         {!isLoading && !isError && tasks.length === 0 && (
           <div className="rounded-xl border border-dashed border-border/70 bg-muted/15 px-4 py-6 text-center text-sm text-muted-foreground">
-            No tasks in {TaskStatusLabel[id].toLowerCase()}.
+            No tasks in this column.
           </div>
         )}
 

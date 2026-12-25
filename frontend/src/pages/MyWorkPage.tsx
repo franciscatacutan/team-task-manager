@@ -174,6 +174,7 @@ function WorkRow({ task }: { task: MyWorkItem }) {
         </p>
         <Link
           to={path}
+          aria-label={`Open task #${task.taskNumber}: ${task.name}`}
           className="rounded-sm font-medium wrap-break-word underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="mr-2 text-muted-foreground">#{task.taskNumber}</span>

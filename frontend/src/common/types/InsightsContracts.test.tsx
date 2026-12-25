@@ -115,6 +115,19 @@ describe("KPI response contracts", () => {
     expect(screen.getByText("20 total project tasks")).toBeVisible();
     expect(screen.queryByText(/NaN|Infinity/)).not.toBeInTheDocument();
   });
+  it("uses singular labels for one project task and one completion", () => {
+    render(
+      <ProjectInsightsDashboard
+        insights={{
+          ...project,
+          tasks: { ...project.tasks, total: 1, done: 1 },
+          flow: { ...project.flow, completedLast7Days: 1 },
+        }}
+      />,
+    );
+    expect(screen.getByText("1 total project task")).toBeVisible();
+    expect(screen.getByText("1 task done in 7 days")).toBeVisible();
+  });
   it("exposes the overdue KPI as a named link to the filtered project list", () => {
     render(
       <MemoryRouter
