@@ -21,3 +21,7 @@ export function formatDate(date?: string | null) {
     year: "numeric",
   });
 }
+
+export function displayDate(date?: string | null, fallback = "Not set") {
+  return date ? formatDate(date) : fallback;
+}
