@@ -614,3 +614,29 @@ describe("settings credential forms", () => {
     ).toBe(true);
   });
 });
+
+it("distinguishes a temporary theme from a saved preference after recovery", async () => {
+  mount("settings");
+  await userEvent.click(screen.getByRole("tab", { name: "Preferences" }));
+  const write = vi
+    .spyOn(Storage.prototype, "setItem")
+    .mockImplementationOnce(() => {
+      throw new DOMException("Full", "QuotaExceededError");
+    });
+  try {
+    const dark = screen.getByRole("button", { name: /^Dark/ });
+    await userEvent.click(dark);
+    expect(dark).toHaveAttribute("aria-pressed", "true");
+    expect(
+      screen.getByText("Theme applied for this tab only."),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Preference saved")).not.toBeInTheDocument();
+    await userEvent.click(dark);
+    expect(screen.getByText("Preference saved")).toBeInTheDocument();
+    expect(localStorage.getItem("team-task-manager.theme")).toBe("dark");
+  } finally {
+    write.mockRestore();
+    localStorage.removeItem("team-task-manager.theme");
+    document.documentElement.classList.remove("dark");
+  }
+});
