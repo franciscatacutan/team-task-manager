@@ -234,9 +234,7 @@ export default function TeamOverview() {
                     </div>
                   </div>
 
-                  <span
-                    className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${ProjectStatusStyles[project.status]}`}
-                  >
+                  <span className={ProjectStatusStyles[project.status]}>
                     {ProjectStatusLabel[project.status]}
                   </span>
                 </button>

@@ -155,17 +155,13 @@ export default function TaskList({
                     </TableCell>
 
                     <TableCell className="px-4 py-3">
-                      <span
-                        className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${TASK_PRIORITY_STYLES[task.priority]}`}
-                      >
+                      <span className={TASK_PRIORITY_STYLES[task.priority]}>
                         {TASK_PRIORITY_LABEL[task.priority]}
                       </span>
                     </TableCell>
 
                     <TableCell className="px-4 py-3">
-                      <span
-                        className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${TaskStatusStyles[task.status]}`}
-                      >
+                      <span className={TaskStatusStyles[task.status]}>
                         {TaskStatusLabel[task.status]}
                       </span>
                     </TableCell>

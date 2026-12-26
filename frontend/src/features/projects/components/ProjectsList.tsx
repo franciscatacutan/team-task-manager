@@ -138,9 +138,7 @@ export default function ProjectsList({
                     </TableCell>
 
                     <TableCell className="px-4 py-3">
-                      <span
-                        className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${ProjectStatusStyles[project.status]}`}
-                      >
+                      <span className={ProjectStatusStyles[project.status]}>
                         {ProjectStatusLabel[project.status]}
                       </span>
                     </TableCell>

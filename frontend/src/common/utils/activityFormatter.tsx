@@ -246,9 +246,7 @@ function renderProjectStatus(status: string) {
   }
 
   return (
-    <span
-      className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[11px] font-semibold ${ProjectStatusStyles[status]}`}
-    >
+    <span className={ProjectStatusStyles[status]}>
       {ProjectStatusLabel[status]}
     </span>
   );

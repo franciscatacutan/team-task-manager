@@ -15,7 +15,6 @@ import {
   TaskStatusLabel,
   TaskStatusStyles,
 } from "@/features/tasks/utils/task.constants";
-import { cn } from "@/lib/utils";
 import { getTeamOverdueTasks } from "../api/teamApi";
 import type { TeamOverdueTask } from "../types/teamInsights.types";
 
@@ -153,12 +152,7 @@ function OverdueTaskRow({
         <span className={TaskStatusStyles[task.status]}>
           {TaskStatusLabel[task.status]}
         </span>
-        <span
-          className={cn(
-            "rounded-full border px-2.5 py-1 text-xs",
-            TASK_PRIORITY_STYLES[task.priority],
-          )}
-        >
+        <span className={TASK_PRIORITY_STYLES[task.priority]}>
           {TASK_PRIORITY_LABEL[task.priority]}
         </span>
       </div>

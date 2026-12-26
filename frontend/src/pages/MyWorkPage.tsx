@@ -18,7 +18,6 @@ import {
   TaskStatusLabel,
   TaskStatusStyles,
 } from "@/features/tasks/utils/task.constants";
-import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 20;
 
@@ -189,12 +188,7 @@ function WorkRow({ task }: { task: MyWorkItem }) {
         <span className={TaskStatusStyles[task.status]}>
           {TaskStatusLabel[task.status]}
         </span>
-        <span
-          className={cn(
-            "rounded-full border px-2.5 py-1 text-xs",
-            TASK_PRIORITY_STYLES[task.priority],
-          )}
-        >
+        <span className={TASK_PRIORITY_STYLES[task.priority]}>
           {TASK_PRIORITY_LABEL[task.priority]}
         </span>
       </div>

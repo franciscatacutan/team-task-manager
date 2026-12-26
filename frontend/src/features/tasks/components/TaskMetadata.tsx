@@ -20,7 +20,6 @@ import { useUpdateTaskStatus } from "../hooks/useUpdateTaskStatus";
 import { format, parseISO } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import type { TaskPermissions } from "../utils/taskPermissions";
-import { cn } from "../../../lib/utils";
 import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
 import {
   TASK_PRIORITY_LABEL,
@@ -167,12 +166,7 @@ export default function TaskMetadata({
                 }
               />
             ) : (
-              <span
-                className={cn(
-                  "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]",
-                  TaskStatusStyles[task.status],
-                )}
-              >
+              <span className={TaskStatusStyles[task.status]}>
                 {TaskStatusLabel[task.status]}
               </span>
             )
@@ -217,12 +211,7 @@ export default function TaskMetadata({
                 onChange={(priority) => handleUpdatePriority(priority)}
               />
             ) : (
-              <span
-                className={cn(
-                  "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]",
-                  TASK_PRIORITY_STYLES[task.priority],
-                )}
-              >
+              <span className={TASK_PRIORITY_STYLES[task.priority]}>
                 {TASK_PRIORITY_LABEL[task.priority]}
               </span>
             )

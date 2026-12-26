@@ -169,7 +169,7 @@ export default function TeamInsightsDashboard({
               value={insights.projects.completed}
               total={insights.projects.total}
               percent={projectCompletion}
-              accentClassName="bg-cyan-500"
+              accentClassName="bg-info"
             />
 
             <div className="grid grid-cols-3 gap-2">

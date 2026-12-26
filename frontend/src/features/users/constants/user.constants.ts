@@ -9,11 +9,9 @@ export const USER_ROLE_LABEL: Record<UserRole, string> = {
 };
 
 export const USER_ROLE_STYLES: Record<UserRole, string> = {
-  SUPER_ADMIN:
-    "bg-purple-100 text-purple-700 border-purple-200 dark:bg-purple-500/10 dark:text-purple-300",
-  ADMIN:
-    "bg-blue-100 text-blue-700 border-blue-200 dark:bg-blue-500/10 dark:text-blue-300",
-  USER: "bg-muted text-foreground/75 border-border",
+  SUPER_ADMIN: "bg-review/10 text-review border-review/25",
+  ADMIN: "bg-info/10 text-info border-info/25",
+  USER: "bg-muted text-quiet border-border",
 };
 
 export const USER_LIST_SORT_OPTIONS: { label: string; value: SortField }[] = [

@@ -24,11 +24,11 @@ export function KpiTile({
   to?: string;
 }) {
   const toneClassName = {
-    emerald: "border-emerald-200 bg-emerald-50 text-emerald-700",
-    rose: "border-rose-200 bg-rose-50 text-rose-700",
-    sky: "border-sky-200 bg-sky-50 text-sky-700",
-    slate: "border-slate-200 bg-slate-50 text-slate-700",
-    violet: "border-violet-200 bg-violet-50 text-violet-700",
+    emerald: "border-success/25 bg-success/10 text-success",
+    rose: "border-danger/25 bg-danger/10 text-danger",
+    sky: "border-info/25 bg-info/10 text-info",
+    slate: "border-quiet/25 bg-quiet/10 text-quiet",
+    violet: "border-review/25 bg-review/10 text-review",
   }[tone];
 
   const card = (
@@ -134,12 +134,12 @@ function MetricRow({
 }
 
 const taskSegments = [
-  { key: "todo", label: "To Do", className: "bg-slate-400" },
-  { key: "inProgress", label: "In Progress", className: "bg-sky-500" },
-  { key: "inReview", label: "In Review", className: "bg-violet-500" },
-  { key: "onHold", label: "On Hold", className: "bg-amber-500" },
-  { key: "done", label: "Done", className: "bg-emerald-500" },
-  { key: "cancelled", label: "Cancelled", className: "bg-rose-500" },
+  { key: "todo", label: "To Do", className: "bg-quiet" },
+  { key: "inProgress", label: "In Progress", className: "bg-info" },
+  { key: "inReview", label: "In Review", className: "bg-review" },
+  { key: "onHold", label: "On Hold", className: "bg-warning" },
+  { key: "done", label: "Done", className: "bg-success" },
+  { key: "cancelled", label: "Cancelled", className: "bg-danger" },
 ] as const;
 
 type TaskCounts = Record<
@@ -161,7 +161,7 @@ export function TaskFlow({
         value={tasks.done}
         total={tasks.total}
         percent={clampPercent(completionRate)}
-        accentClassName="bg-emerald-500"
+        accentClassName="bg-success"
       />
 
       <div className="h-3 overflow-hidden rounded-full bg-muted">
