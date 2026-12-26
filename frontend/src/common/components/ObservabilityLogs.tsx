@@ -234,12 +234,12 @@ function AuditLogList({
                 key={log.id}
                 actor={log.actor}
                 occurredAt={log.occurredAt}
-                markerClassName="bg-sky-500"
-                icon={<ShieldCheck className="h-3.5 w-3.5 text-sky-700" />}
+                markerClassName="bg-info"
+                icon={<ShieldCheck className="h-3.5 w-3.5 text-info" />}
                 badge={
                   <Badge
                     variant="outline"
-                    className="h-5 rounded-md border-sky-200 bg-sky-50 px-1.5 text-[10px] font-semibold text-sky-700"
+                    className="h-5 rounded-md border-info/25 bg-info/10 px-1.5 text-[10px] font-semibold text-info"
                   >
                     {formatConstant(log.action)}
                   </Badge>
@@ -558,38 +558,38 @@ function groupByDate<T extends { occurredAt: string }>(items: T[]) {
 function severityClassName(severity: SystemEventSeverity) {
   switch (severity) {
     case "CRITICAL":
-      return "border-rose-300 bg-rose-50 text-rose-700";
+      return "border-urgent/25 bg-urgent/10 text-urgent";
     case "ERROR":
-      return "border-red-300 bg-red-50 text-red-700";
+      return "border-danger/25 bg-danger/10 text-danger";
     case "WARNING":
-      return "border-amber-300 bg-amber-50 text-amber-700";
+      return "border-warning/25 bg-warning/10 text-warning";
     default:
-      return "border-emerald-200 bg-emerald-50 text-emerald-700";
+      return "border-success/25 bg-success/10 text-success";
   }
 }
 
 function severityMarkerClassName(severity: SystemEventSeverity) {
   switch (severity) {
     case "CRITICAL":
-      return "bg-rose-500";
+      return "bg-urgent";
     case "ERROR":
-      return "bg-red-500";
+      return "bg-danger";
     case "WARNING":
-      return "bg-amber-500";
+      return "bg-warning";
     default:
-      return "bg-emerald-500";
+      return "bg-success";
   }
 }
 
 function severityIconClassName(severity: SystemEventSeverity) {
   switch (severity) {
     case "CRITICAL":
-      return "text-rose-700";
+      return "text-urgent";
     case "ERROR":
-      return "text-red-700";
+      return "text-danger";
     case "WARNING":
-      return "text-amber-700";
+      return "text-warning";
     default:
-      return "text-emerald-700";
+      return "text-success";
   }
 }

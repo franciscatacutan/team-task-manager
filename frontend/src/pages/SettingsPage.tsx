@@ -522,7 +522,7 @@ function SettingsEditor({
                         role="status"
                         className="inline-flex items-center gap-2 text-foreground"
                       >
-                        <CheckCircle2 className="h-4 w-4 text-green-600" />
+                        <CheckCircle2 className="h-4 w-4 text-success" />
                         Preference saved
                       </span>
                     )}

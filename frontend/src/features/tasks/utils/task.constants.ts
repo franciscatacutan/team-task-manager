@@ -59,23 +59,13 @@ export const TaskStatusLabel: Record<TaskStatus, string> = {
 };
 
 export const TaskStatusStyles: Record<TaskStatus, string> = {
-  DELETED:
-    "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold bg-muted text-muted-foreground",
-  TODO: "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] bg-slate-100 text-slate-700 border-slate-200",
-
-  IN_PROGRESS:
-    "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] bg-sky-100 text-sky-700 border-sky-200",
-
-  IN_REVIEW:
-    "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] bg-violet-100 text-violet-700 border-violet-200",
-
-  ON_HOLD:
-    "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] bg-amber-100 text-amber-700 border-amber-200",
-
-  DONE: "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] bg-emerald-100 text-emerald-700 border-emerald-200",
-
-  CANCELLED:
-    "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] bg-rose-100 text-rose-700 border-rose-200",
+  DELETED: "status-label text-quiet",
+  TODO: "status-label text-quiet",
+  IN_PROGRESS: "status-label text-info",
+  IN_REVIEW: "status-label text-review",
+  ON_HOLD: "status-label text-warning",
+  DONE: "status-label text-success",
+  CANCELLED: "status-label text-danger",
 };
 
 export const TASK_LIST_SORT_OPTIONS: { label: string; value: SortField }[] = [

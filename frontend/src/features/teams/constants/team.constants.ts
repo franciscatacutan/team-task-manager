@@ -3,11 +3,9 @@ import type { SortField } from "@/common/types/sort.types";
 import type { TeamRole } from "../types/team.type";
 
 export const TEAM_ROLE_STYLES: Record<TeamRole, string> = {
-  OWNER:
-    "bg-purple-100 text-purple-700 border-purple-200 dark:bg-purple-500/10 dark:text-purple-300",
-  ADMIN:
-    "bg-blue-100 text-blue-700 border-blue-200 dark:bg-blue-500/10 dark:text-blue-300",
-  MEMBER: "bg-muted text-foreground/75 border-border",
+  OWNER: "bg-review/10 text-review border-review/25",
+  ADMIN: "bg-info/10 text-info border-info/25",
+  MEMBER: "bg-muted text-quiet border-border",
 };
 
 export const TEAM_ROLE_LABEL: Record<TeamRole, string> = {

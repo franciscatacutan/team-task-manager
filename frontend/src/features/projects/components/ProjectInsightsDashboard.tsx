@@ -12,7 +12,6 @@ import {
   TimerReset,
 } from "lucide-react";
 
-import { Badge } from "../../../components/ui/badge";
 import {
   Card,
   CardContent,
@@ -166,15 +165,9 @@ export default function ProjectInsightsDashboard({
               <span className="text-xs font-medium text-muted-foreground">
                 Status
               </span>
-              <Badge
-                variant="outline"
-                className={cn(
-                  "rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]",
-                  ProjectStatusStyles[insights.status],
-                )}
-              >
+              <span className={ProjectStatusStyles[insights.status]}>
                 {ProjectStatusLabel[insights.status]}
-              </Badge>
+              </span>
             </div>
 
             <div className="grid grid-cols-2 gap-2">
@@ -254,7 +247,7 @@ function getDueSignal(insights: ProjectInsights) {
   if (completed && (!dueDate || !insights.actualCompletionDate)) {
     return {
       label: "Completed",
-      className: "border-slate-200 bg-slate-50 text-slate-700",
+      className: "border-quiet/25 bg-quiet/10 text-quiet",
     };
   }
 
@@ -264,15 +257,15 @@ function getDueSignal(insights: ProjectInsights) {
         ? "Completed on time"
         : "Completed late",
       className: insights.health.completedOnTime
-        ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-        : "border-amber-200 bg-amber-50 text-amber-700",
+        ? "border-success/25 bg-success/10 text-success"
+        : "border-warning/25 bg-warning/10 text-warning",
     };
   }
 
   if (!dueDate) {
     return {
       label: "No due date",
-      className: "border-slate-200 bg-slate-50 text-slate-700",
+      className: "border-quiet/25 bg-quiet/10 text-quiet",
     };
   }
 
@@ -281,20 +274,20 @@ function getDueSignal(insights: ProjectInsights) {
   if (insights.health.overdue) {
     return {
       label: `${days} ${dayLabel} overdue`,
-      className: "border-rose-200 bg-rose-50 text-rose-700",
+      className: "border-danger/25 bg-danger/10 text-danger",
     };
   }
 
   if (insights.health.daysUntilDue === 0) {
     return {
       label: "Due today",
-      className: "border-amber-200 bg-amber-50 text-amber-700",
+      className: "border-warning/25 bg-warning/10 text-warning",
     };
   }
 
   return {
     label: `${days} ${dayLabel} remaining`,
-    className: "border-sky-200 bg-sky-50 text-sky-700",
+    className: "border-info/25 bg-info/10 text-info",
   };
 }
 

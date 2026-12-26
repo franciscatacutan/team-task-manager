@@ -40,10 +40,7 @@ export default function TaskHeader({
               <ArchiveBadge
                 archived={Boolean(task.deletedAt || task.readOnly)}
               />
-              <PriorityBadge
-                priority={task.priority ?? "LOW"}
-                className="rounded-full px-2.5 py-1 text-[11px] uppercase tracking-[0.12em]"
-              />
+              <PriorityBadge priority={task.priority ?? "LOW"} />
             </div>
           </div>
 

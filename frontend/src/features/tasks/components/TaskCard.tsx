@@ -110,9 +110,7 @@ export default function TaskCard({
               </Avatar>
 
               <div className="min-w-0">
-                <div className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground/80">
-                  Assignee
-                </div>
+                <div className="text-xs text-muted-foreground">Assignee</div>
                 <div className="truncate text-[12px] font-medium text-foreground">
                   {task.assignedUser.firstName} {task.assignedUser.lastName}
                 </div>
@@ -129,9 +127,7 @@ export default function TaskCard({
               </Avatar>
 
               <div className="min-w-0">
-                <div className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground/80">
-                  Support
-                </div>
+                <div className="text-xs text-muted-foreground">Support</div>
                 <div className="truncate text-[12px] font-medium text-foreground">
                   {task.supportUser.firstName} {task.supportUser.lastName}
                 </div>

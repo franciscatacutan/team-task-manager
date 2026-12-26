@@ -45,12 +45,7 @@ export default function ProjectStatusSelector({
         )}
       >
         <SelectValue>
-          <span
-            className={cn(
-              "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]",
-              ProjectStatusStyles[value],
-            )}
-          >
+          <span className={ProjectStatusStyles[value]}>
             {ProjectStatusLabel[value]}
           </span>
         </SelectValue>
@@ -59,12 +54,7 @@ export default function ProjectStatusSelector({
       <SelectContent className="rounded-xl border-border/70">
         {statuses.map((status) => (
           <SelectItem key={status} value={status}>
-            <span
-              className={cn(
-                "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]",
-                ProjectStatusStyles[status],
-              )}
-            >
+            <span className={ProjectStatusStyles[status]}>
               {ProjectStatusLabel[status]}
             </span>
           </SelectItem>

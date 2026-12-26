@@ -66,8 +66,8 @@ export default function ProjectHeader({
                 )}
 
                 {isDeleted ? (
-                  <span className="inline-flex items-center rounded-full border border-red-200 bg-red-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-red-700">
-                    <Archive className="mr-1 h-3 w-3" />
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-quiet">
+                    <Archive className="h-3 w-3" />
                     Archived
                   </span>
                 ) : null}

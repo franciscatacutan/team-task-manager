@@ -45,12 +45,7 @@ export default function TaskStatusSelector({
         )}
       >
         <SelectValue>
-          <span
-            className={cn(
-              "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]",
-              TaskStatusStyles[value],
-            )}
-          >
+          <span className={TaskStatusStyles[value]}>
             {TaskStatusLabel[value]}
           </span>
         </SelectValue>
@@ -59,12 +54,7 @@ export default function TaskStatusSelector({
       <SelectContent className="rounded-xl border-border/70">
         {statuses.map((status) => (
           <SelectItem key={status} value={status}>
-            <span
-              className={cn(
-                "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]",
-                TaskStatusStyles[status],
-              )}
-            >
+            <span className={TaskStatusStyles[status]}>
               {TaskStatusLabel[status]}
             </span>
           </SelectItem>
