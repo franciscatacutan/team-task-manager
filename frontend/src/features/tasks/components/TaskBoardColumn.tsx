@@ -140,7 +140,8 @@ export default function TaskBoardColumn({
                 key={task.taskNumber}
                 task={task}
                 onOpenTask={onOpenTask}
-                disabled={busy || !canChangeTaskStatus(task)}
+                busy={busy}
+                disabled={!canChangeTaskStatus(task)}
                 muted={task.taskNumber === mutedNumber}
                 movementActive={movementActive}
               />

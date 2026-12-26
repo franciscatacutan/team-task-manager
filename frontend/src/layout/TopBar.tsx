@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ListTodo, Plus } from "lucide-react";
 import { Link, NavLink } from "react-router";
 import { Button } from "../components/ui/button";
@@ -29,6 +29,8 @@ export default function TopBar() {
     permissions,
   } = useWorkspaceContext();
 
+  const createTrigger = useRef<HTMLButtonElement>(null);
+  const afterMenuClose = useRef<(() => void) | null>(null);
   const [openTeam, setOpenTeam] = useState(false);
   const [openProject, setOpenProject] = useState(false);
   const [openTask, setOpenTask] = useState(false);
@@ -68,6 +70,7 @@ export default function TopBar() {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
+                  ref={createTrigger}
                   aria-label="Create"
                   title="Create"
                   className="h-11 w-11 gap-2 rounded-lg px-0 sm:h-9 sm:w-auto sm:px-3.5"
@@ -77,29 +80,56 @@ export default function TopBar() {
                 </Button>
               </DropdownMenuTrigger>
 
-              <DropdownMenuContent align="end" className="w-48 rounded-lg">
-                <DropdownMenuItem
-                  className="min-h-11 rounded-lg sm:min-h-9"
-                  disabled={!permissions.canCreateTeam}
-                  onClick={() => setOpenTeam(true)}
-                >
-                  Create team
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  className="min-h-11 rounded-lg sm:min-h-9"
-                  disabled={!permissions.canCreateProject || !teamKeyPresent}
-                  onClick={() => setOpenProject(true)}
-                >
-                  Create project
-                </DropdownMenuItem>
-
-                <DropdownMenuItem
-                  className="min-h-11 rounded-lg sm:min-h-9"
-                  disabled={!permissions.canCreateTask || !projectKeyPresent}
-                  onClick={() => setOpenTask(true)}
-                >
-                  Create task
-                </DropdownMenuItem>
+              <DropdownMenuContent
+                align="end"
+                className="w-52 rounded-lg"
+                onCloseAutoFocus={(event) => {
+                  // Close the menu before the dialog captures the persistent Create button.
+                  const open = afterMenuClose.current;
+                  if (!open) return;
+                  afterMenuClose.current = null;
+                  event.preventDefault();
+                  createTrigger.current?.focus();
+                  open();
+                }}
+              >
+                {permissions.canCreateTeam && (
+                  <DropdownMenuItem
+                    className="min-h-11 rounded-lg sm:min-h-9"
+                    onSelect={() => {
+                      afterMenuClose.current = () => setOpenTeam(true);
+                    }}
+                  >
+                    Create team
+                  </DropdownMenuItem>
+                )}
+                {permissions.canCreateProject && teamKeyPresent && (
+                  <DropdownMenuItem
+                    className="min-h-11 rounded-lg sm:min-h-9"
+                    onSelect={() => {
+                      afterMenuClose.current = () => setOpenProject(true);
+                    }}
+                  >
+                    Create project
+                  </DropdownMenuItem>
+                )}
+                {permissions.canCreateTask && projectKeyPresent && (
+                  <DropdownMenuItem
+                    className="min-h-11 rounded-lg sm:min-h-9"
+                    onSelect={() => {
+                      afterMenuClose.current = () => setOpenTask(true);
+                    }}
+                  >
+                    Create task
+                  </DropdownMenuItem>
+                )}
+                {permissions.canCreateProject &&
+                  teamKeyPresent &&
+                  !projectKeyPresent && (
+                    <p className="border-t px-2 py-2 text-xs text-muted-foreground">
+                      Open a project to create a task.
+                    </p>
+                  )}
               </DropdownMenuContent>
             </DropdownMenu>
           )}

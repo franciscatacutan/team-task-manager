@@ -1,4 +1,9 @@
-import { useNavigate, useOutletContext, useParams } from "react-router";
+import {
+  useNavigate,
+  useOutletContext,
+  useParams,
+  useSearchParams,
+} from "react-router";
 import { useState } from "react";
 import { useDebounce } from "../../../common/hooks/useDebounce";
 import { useProjects } from "../hooks/useProjects";
@@ -52,7 +57,14 @@ export default function ProjectsPage() {
   const [sortField, setSortField] = useState<SortField>("lastActivityAt");
   const [sortOrder, setSortOrder] = useState<SortOrder>("desc");
 
-  const [statusFilter, setStatusFilter] = useState<ProjectStatus[]>([]);
+  const [params, setParams] = useSearchParams();
+  const statusFilter = params.getAll("status").filter(isProjectStatus);
+  function setStatusFilter(statuses: ProjectStatus[]) {
+    const next = new URLSearchParams(params);
+    next.delete("status");
+    for (const status of new Set(statuses)) next.append("status", status);
+    setParams(next, { replace: true });
+  }
 
   const [deletedFilter, setDeletedFilter] = useState<DeletedFilter>("ACTIVE");
 
