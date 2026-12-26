@@ -31,7 +31,7 @@ export function SortHeader<TField extends string>({
         type="button"
         onClick={() => onSort(field)}
         aria-label={`Sort by ${label}`}
-        className="flex min-h-10 w-full items-center gap-2 rounded-sm px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        className="flex min-h-10 w-full items-center gap-2 rounded-sm px-4 py-3 text-left text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
         <span
           className={cn(

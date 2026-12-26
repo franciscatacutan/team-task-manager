@@ -156,7 +156,7 @@ export function ActivityFeed({
     <section className="flex h-full min-h-0 flex-col gap-2">
       <header className="space-y-3">
         {showHeaderMeta && (
-          <div className="rounded-2xl border border-border/60 bg-linear-to-br from-background via-background to-muted/20 px-4 py-4 space-y-1.5 shadow-sm">
+          <div className="rounded-xl border border-border bg-card px-4 py-4 space-y-1.5 shadow-panel">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               {resolvedCopy.scopeLabel}
             </p>
@@ -249,7 +249,7 @@ export function ActivityFeed({
           </div>
         ) : groupEntries.length === 0 ? (
           <div className="flex min-h-72 flex-col items-center justify-center px-6 text-center">
-            <div className="mb-4 rounded-2xl bg-background p-4 shadow-sm">
+            <div className="mb-4 rounded-2xl bg-background p-4 shadow-panel">
               <CalendarDays className="h-6 w-6 text-primary" />
             </div>
             <h3 className="text-base font-semibold text-foreground">

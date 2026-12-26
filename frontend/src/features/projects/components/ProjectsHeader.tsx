@@ -9,7 +9,7 @@ interface Props {
 
 export function ProjectsHeader({ onCreateProject, canCreateProject }: Props) {
   return (
-    <section className="rounded-2xl border border-border/60 bg-linear-to-br from-background via-background to-muted/20 p-5 shadow-sm sm:p-6">
+    <section className="rounded-xl border border-border bg-card p-5 shadow-panel sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">

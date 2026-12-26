@@ -90,7 +90,7 @@ describe("native route actions", () => {
       ) : (
         <TeamOverviewCard
           title="Overview projects"
-          description="Projects"
+          value="3"
           to="/teams/TEAM/projects"
         />
       );

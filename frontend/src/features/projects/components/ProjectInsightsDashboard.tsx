@@ -91,7 +91,7 @@ export default function ProjectInsightsDashboard({
   });
 
   return (
-    <section className="space-y-4 rounded-2xl border border-border/60 bg-linear-to-br from-background via-background to-muted/20 p-5 shadow-sm sm:p-6">
+    <section className="space-y-4 rounded-xl border border-border bg-card p-5 shadow-panel sm:p-6">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-base font-semibold text-foreground">

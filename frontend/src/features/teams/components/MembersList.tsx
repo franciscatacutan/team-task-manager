@@ -7,7 +7,6 @@ import { MoreHorizontal } from "lucide-react";
 import { formatDate } from "../../../common/utils/dateFormatter";
 
 import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
-import { Badge } from "../../../components/ui/badge";
 import { Button } from "../../../components/ui/button";
 
 import {
@@ -115,9 +114,9 @@ export default function MembersList({
   }
   return (
     <section className="list-fill flex flex-col h-full min-h-0 gap-6">
-      <div className="list-frame flex flex-1 min-h-0 min-w-0 rounded-2xl border border-border/60 bg-background/92 shadow-sm overflow-hidden">
+      <div className="list-frame flex flex-1 min-h-0 min-w-0 rounded-xl border border-border bg-card shadow-panel overflow-hidden">
         <Table scrollLabel="Team members table">
-          <TableHeader className="sticky top-0 z-30 rounded-2xl bg-background/85 px-4 backdrop-blur supports-backdrop-filter:bg-background/75">
+          <TableHeader className="sticky top-0 z-30 bg-muted px-4 border-b border-border">
             <TableRow>
               {[
                 ["user.lastName", "Name"],
@@ -143,8 +142,9 @@ export default function MembersList({
           </TableHeader>
           <TableBody>
             {members.map((member) => {
+              const role = member.teamRole ?? "MEMBER";
               return (
-                <TableRow key={member.id} className="hover:bg-muted/20">
+                <TableRow key={member.id} className="hover:bg-accent/50">
                   <TableCell className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <Avatar className="h-8 w-8 ring-1 ring-border/60">
@@ -170,36 +170,20 @@ export default function MembersList({
                   </TableCell>
 
                   <TableCell className="px-4 py-3">
-                    {member.teamRole === "OWNER" ? (
-                      <Badge
-                        variant="outline"
-                        className={`rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${TEAM_ROLE_STYLES.OWNER}`}
-                      >
-                        {TEAM_ROLE_LABEL.OWNER}
-                      </Badge>
-                    ) : permissions.canChangeRole ? (
+                    {role !== "OWNER" && permissions.canChangeRole ? (
                       <MemberRoleControl
                         teamKey={teamKey}
                         member={member}
                         disabled={member.id === teamMe?.userId}
                       />
-                    ) : member.teamRole === "ADMIN" ? (
-                      <span
-                        className={cn(
-                          "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]",
-                          TEAM_ROLE_STYLES.ADMIN,
-                        )}
-                      >
-                        {TEAM_ROLE_LABEL.ADMIN}
-                      </span>
                     ) : (
                       <span
                         className={cn(
-                          "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]",
-                          TEAM_ROLE_STYLES.MEMBER,
+                          "inline-flex h-8 items-center rounded-full border px-3 text-xs font-semibold",
+                          TEAM_ROLE_STYLES[role],
                         )}
                       >
-                        {TEAM_ROLE_LABEL.MEMBER}
+                        {TEAM_ROLE_LABEL[role]}
                       </span>
                     )}
                   </TableCell>

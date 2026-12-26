@@ -236,17 +236,17 @@ export default function ProjectsPage() {
           onValueChange={handleViewChange}
           className="list-fill flex flex-col flex-1 min-h-0"
         >
-          <TabsList className="inline-flex gap-1 rounded-xl border border-border/60 bg-background/70 p-1 shadow-sm">
+          <TabsList className="inline-flex gap-1 rounded-xl border border-border bg-card p-1 shadow-panel">
             <TabsTrigger
               value="board"
-              className=" flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground text-muted-foreground hover:bg-muted transition-all "
+              className=" flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-accent data-[state=active]:text-accent-foreground text-muted-foreground hover:bg-muted transition-colors "
             >
               <LayoutGrid className="h-4 w-4" />
               Board
             </TabsTrigger>
             <TabsTrigger
               value="list"
-              className="flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground text-muted-foreground hover:bg-muted transition-all "
+              className="flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-accent data-[state=active]:text-accent-foreground text-muted-foreground hover:bg-muted transition-colors "
             >
               <LayoutList className="h-4 w-4" />
               List

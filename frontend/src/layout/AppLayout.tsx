@@ -5,7 +5,7 @@ import TopBar from "./TopBar";
 
 export default function AppLayout() {
   return (
-    <div className="flex h-screen w-screen flex-col bg-muted/15">
+    <div className="flex h-screen w-screen flex-col bg-canvas">
       {import.meta.env.MODE === "demo" && <DemoBanner />}
       <TopBar />
 

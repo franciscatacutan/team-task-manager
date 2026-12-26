@@ -245,7 +245,7 @@ describe("context-aware global creation", () => {
       mount(path);
       expect(getProject).not.toHaveBeenCalled();
       expect(
-        screen.getByRole("link", { name: "TeamTaskManager" }),
+        screen.getByRole("link", { name: "Team Task Manager" }),
       ).toHaveAttribute("href", "/teams");
       const actions = await menu();
       expect(actions.task).toHaveAttribute("aria-disabled", "true");
