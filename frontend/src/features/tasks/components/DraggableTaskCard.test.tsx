@@ -52,7 +52,7 @@ afterEach(async () => {
   await new Promise((resolve) => setTimeout(resolve, 60));
   vi.unstubAllGlobals();
 });
-function mount(disabled = false) {
+function mount(disabled = false, card: Task = task) {
   const start = vi.fn(),
     end = vi.fn(),
     open = vi.fn();
@@ -64,7 +64,7 @@ function mount(disabled = false) {
     return (
       <DndContext sensors={sensors} onDragStart={start} onDragEnd={end}>
         <DraggableTaskCard
-          task={task}
+          task={card}
           disabled={disabled}
           muted={false}
           movementActive={false}
@@ -200,4 +200,15 @@ describe("whole-card pointer activation", () => {
     await waitFor(() => expect(view.start).toHaveBeenCalledOnce());
     await userEvent.keyboard("[Escape]");
   });
+});
+
+it("shows each scheduled date once and accepts day-only schedules", () => {
+  mount(false, {
+    ...task,
+    plannedStartDay: "2026-12-01",
+    plannedDueDay: "2026-12-03",
+  });
+  expect(screen.getAllByText(/^Start/)).toHaveLength(1);
+  expect(screen.getAllByText(/^Due/)).toHaveLength(1);
+  expect(screen.queryByText("No schedule")).not.toBeInTheDocument();
 });

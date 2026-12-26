@@ -5,7 +5,7 @@ import ArchiveBadge from "@/common/components/ArchiveBadge";
 import PriorityBadge from "../../../common/components/PriorityBadge";
 import { formatDate } from "../../../common/utils/dateFormatter";
 import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
-import { Card, CardContent, CardFooter } from "../../../components/ui/card";
+import { Card, CardContent } from "../../../components/ui/card";
 import { CalendarDays, CircleDashed, GripVertical } from "lucide-react";
 
 import type { Task } from "../types/task.types";
@@ -23,17 +23,19 @@ export default function TaskCard({
   dragHandle,
   movementActive = false,
 }: Props) {
+  const start = task.plannedStartDay ?? task.plannedStartDate;
+  const due = task.plannedDueDay ?? task.plannedDueDate;
   return (
     <Card
       className={cn(
-        "group rounded-xl bg-card shadow-panel",
+        "group py-0 rounded-xl bg-card shadow-panel",
         movementActive && !onOpen && "bg-background",
         onOpen &&
           !movementActive &&
           "motion-safe:transition-[transform,box-shadow,border-color,background-color] motion-safe:duration-150 motion-safe:hover:-translate-y-0.5 hover:ring-primary/40 hover:shadow-raised",
       )}
     >
-      <CardContent className="space-y-3 p-4">
+      <CardContent className="space-y-2 p-3">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
             {dragHandle ?? (
@@ -78,21 +80,17 @@ export default function TaskCard({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
-          {task.plannedDueDate && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-muted/25 px-2.5 py-1">
-              <CalendarDays className="h-3 w-3" />
-              Due {formatDate(task.plannedDueDay ?? task.plannedDueDate)}
+          {start && (
+            <span className="inline-flex items-center gap-1">
+              <CalendarDays className="size-3" /> Starts {formatDate(start)}
             </span>
           )}
-
-          {!task.plannedDueDate && task.plannedStartDate && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-muted/25 px-2.5 py-1">
-              <CalendarDays className="h-3 w-3" />
-              Starts {formatDate(task.plannedStartDay ?? task.plannedStartDate)}
+          {due && (
+            <span className="inline-flex items-center gap-1">
+              <CalendarDays className="size-3" /> Due {formatDate(due)}
             </span>
           )}
-
-          {!task.plannedDueDate && !task.plannedStartDate && (
+          {!start && !due && (
             <span className="inline-flex items-center gap-1 rounded-full border border-dashed border-border/70 bg-muted/15 px-2.5 py-1">
               <CircleDashed className="h-3 w-3" />
               No schedule
@@ -136,22 +134,6 @@ export default function TaskCard({
           )}
         </div>
       </CardContent>
-
-      {(task.plannedStartDate || task.plannedDueDate) && (
-        <CardFooter className="flex flex-wrap gap-4 border-t border-border px-4 py-2.5 text-[11px] text-muted-foreground">
-          {task.plannedStartDate && (
-            <span>
-              Start: {formatDate(task.plannedStartDay ?? task.plannedStartDate)}
-            </span>
-          )}
-
-          {task.plannedDueDate && (
-            <span>
-              Due: {formatDate(task.plannedDueDay ?? task.plannedDueDate)}
-            </span>
-          )}
-        </CardFooter>
-      )}
     </Card>
   );
 }

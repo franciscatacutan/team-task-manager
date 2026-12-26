@@ -9,6 +9,7 @@ import type { ReactNode } from "react";
 type FilterValues = Record<string, string | string[] | undefined>;
 
 interface Props {
+  compact?: boolean;
   children?: ReactNode;
   search: {
     label: string;
@@ -36,6 +37,7 @@ interface Props {
 }
 
 export default function Toolbar({
+  compact = false,
   children,
   search,
   filters,
@@ -43,7 +45,13 @@ export default function Toolbar({
   sort,
 }: Props) {
   return (
-    <section className="rounded-2xl border border-border/60 bg-background/92 p-4 shadow-sm">
+    <section
+      className={
+        compact
+          ? "shrink-0 rounded-xl border border-border bg-card p-2 shadow-panel"
+          : "rounded-2xl border border-border/60 bg-background/92 p-4 shadow-sm"
+      }
+    >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0 flex-1">
           <SearchBar
