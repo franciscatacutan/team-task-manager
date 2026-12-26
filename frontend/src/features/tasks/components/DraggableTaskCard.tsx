@@ -8,12 +8,14 @@ import TaskCard from "./TaskCard";
 export default function DraggableTaskCard({
   task,
   disabled,
+  busy = false,
   muted,
   movementActive,
   onOpenTask,
 }: {
   task: Task;
   disabled: boolean;
+  busy?: boolean;
   muted: boolean;
   movementActive: boolean;
   onOpenTask: (task: Task) => void;
@@ -22,7 +24,7 @@ export default function DraggableTaskCard({
     useDraggable({
       id: task.taskNumber,
       data: { task, status: task.status },
-      disabled,
+      disabled: disabled || busy,
     });
   return (
     <div
@@ -30,7 +32,7 @@ export default function DraggableTaskCard({
       data-task-number={task.taskNumber}
       onPointerDown={(event) => {
         // Touch keeps native scrolling on the body; its grip owns drag activation.
-        if (disabled || event.pointerType !== "mouse") return;
+        if (busy || disabled || event.pointerType !== "mouse") return;
         const target = event.target;
         if (!(target instanceof Element)) return;
         const control = target.closest(
@@ -44,7 +46,7 @@ export default function DraggableTaskCard({
       className={cn(
         "motion-safe:transition-opacity motion-safe:duration-150",
         muted && "opacity-35",
-        !disabled && "cursor-grab active:cursor-grabbing",
+        !busy && !disabled && "cursor-grab active:cursor-grabbing",
       )}
     >
       <TaskCard
@@ -52,20 +54,22 @@ export default function DraggableTaskCard({
         onOpen={onOpenTask}
         movementActive={movementActive}
         dragHandle={
-          <Button
-            ref={setActivatorNodeRef}
-            data-task-handle={task.taskNumber}
-            {...attributes}
-            {...listeners}
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            disabled={disabled}
-            aria-label={`Move task #${task.taskNumber}: ${task.name}`}
-            className="touch-none cursor-grab active:cursor-grabbing disabled:cursor-default"
-          >
-            <GripVertical aria-hidden="true" className="h-3.5 w-3.5" />
-          </Button>
+          (!disabled || busy) && (
+            <Button
+              ref={setActivatorNodeRef}
+              data-task-handle={task.taskNumber}
+              {...attributes}
+              {...listeners}
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              disabled={disabled || busy}
+              aria-label={`Move task #${task.taskNumber}: ${task.name}`}
+              className="touch-none cursor-grab active:cursor-grabbing disabled:cursor-default"
+            >
+              <GripVertical aria-hidden="true" className="h-3.5 w-3.5" />
+            </Button>
+          )
         }
       />
     </div>

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { XIcon } from "lucide-react";
 import {
   Dialog,
@@ -26,6 +26,7 @@ export default function CreationDialog({
   description,
   children,
 }: Props) {
+  const opener = useRef<HTMLElement | null>(null);
   const [pending, setPending] = useState(false);
   return (
     <Dialog
@@ -36,6 +37,19 @@ export default function CreationDialog({
     >
       <DialogContent
         showCloseButton={false}
+        onOpenAutoFocus={() => {
+          const active = document.activeElement;
+          opener.current =
+            active instanceof HTMLElement && active !== document.body
+              ? active
+              : null;
+        }}
+        onCloseAutoFocus={(event) => {
+          if (opener.current?.isConnected) {
+            event.preventDefault();
+            opener.current.focus({ preventScroll: true });
+          }
+        }}
         className="flex max-h-[calc(100dvh-2rem)] transition-none flex-col gap-0 overflow-hidden p-0 sm:max-w-xl"
         onEscapeKeyDown={(event) => {
           if (pending) event.preventDefault();

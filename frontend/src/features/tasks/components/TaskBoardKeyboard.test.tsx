@@ -148,15 +148,16 @@ it.each([true, false])(
       name: "Open task #17: Keyboard task",
     });
     expect(action).toBeEnabled();
-    const handle = screen.getByRole("button", {
+    const handle = screen.queryByRole("button", {
       name: "Move task #17: Keyboard task",
     });
-    expect(handle).toHaveProperty("disabled", !canMove);
+    if (canMove) expect(handle).toBeEnabled();
+    else expect(handle).not.toBeInTheDocument();
     action.focus();
     await userEvent.keyboard("[Enter]");
     expect(open).toHaveBeenCalledExactlyOnceWith(task);
     expect(change).not.toHaveBeenCalled();
-    expect(handle).not.toHaveAttribute("aria-pressed", "true");
+    if (canMove) expect(handle).not.toHaveAttribute("aria-pressed", "true");
   },
 );
 

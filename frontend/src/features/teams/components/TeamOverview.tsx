@@ -68,7 +68,7 @@ export default function TeamOverview() {
     status: ["ACTIVE"],
     all: true,
     sort: "updatedAt,desc",
-    deletedFilter: "ACTIVE",
+    deletedFilter: team.deletedAt ? "ALL" : "ACTIVE",
   });
 
   const activeProjectCount = activeProjectsData?.totalElements ?? 0;
@@ -163,7 +163,7 @@ export default function TeamOverview() {
           title="Active projects"
           value={String(activeProjectCount)}
           icon={CircleDot}
-          to={`/teams/${team.key}/projects`}
+          to={`/teams/${team.key}/projects?status=ACTIVE`}
         />
 
         <TeamOverviewCard

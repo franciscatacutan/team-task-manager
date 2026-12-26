@@ -81,7 +81,11 @@ function mount(disabled = false, card: Task = task) {
     open,
     body: screen.getByText(task.description!),
     name: screen.getByRole("button", { name: "Open task #17: Move or open" }),
-    grip: screen.getByRole("button", { name: "Move task #17: Move or open" }),
+    get grip() {
+      return screen.getByRole("button", {
+        name: "Move task #17: Move or open",
+      });
+    },
   };
 }
 function down(target: Element, pointerType = "mouse", button = 0) {
@@ -170,7 +174,9 @@ describe("whole-card pointer activation", () => {
     down(view.body);
     move();
     expect(view.start).not.toHaveBeenCalled();
-    expect(view.grip).toBeDisabled();
+    expect(
+      screen.queryByRole("button", { name: /Move task/ }),
+    ).not.toBeInTheDocument();
     await userEvent.click(view.name);
     expect(view.open).toHaveBeenCalledExactlyOnceWith(task);
   });

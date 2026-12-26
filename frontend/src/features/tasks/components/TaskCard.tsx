@@ -6,7 +6,7 @@ import PriorityBadge from "../../../common/components/PriorityBadge";
 import { formatDate } from "../../../common/utils/dateFormatter";
 import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
 import { Card, CardContent } from "../../../components/ui/card";
-import { CalendarDays, CircleDashed, GripVertical } from "lucide-react";
+import { CalendarDays, CircleDashed } from "lucide-react";
 
 import type { Task } from "../types/task.types";
 
@@ -30,20 +30,12 @@ export default function TaskCard({
       className={cn(
         "group py-0 rounded-xl bg-card shadow-panel",
         movementActive && !onOpen && "bg-background",
-        onOpen &&
-          !movementActive &&
-          "motion-safe:transition-[transform,box-shadow,border-color,background-color] motion-safe:duration-150 motion-safe:hover:-translate-y-0.5 hover:ring-primary/40 hover:shadow-raised",
       )}
     >
       <CardContent className="space-y-2 p-3">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
-            {dragHandle ?? (
-              <GripVertical
-                aria-hidden="true"
-                className="h-7 w-7 p-[7px] opacity-55"
-              />
-            )}
+            {dragHandle}
             <span className="rounded-full border border-border/70 bg-muted/30 px-2 py-0.5 font-medium">
               #{task.taskNumber}
             </span>
@@ -63,7 +55,7 @@ export default function TaskCard({
                 data-task-open={task.taskNumber}
                 aria-label={`Open task #${task.taskNumber}: ${task.name}`}
                 onClick={() => onOpen(task)}
-                className="block w-full rounded-sm text-left hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="block w-full cursor-pointer rounded-sm text-left hover:text-primary hover:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
               >
                 {task.name}
               </button>
