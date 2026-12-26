@@ -11,7 +11,7 @@ export const useCurrentUser = () => {
       const res = await apiClient.get<User>("/users/me");
       return res.data;
     },
-    enabled: authStorage.hasToken(),
+    enabled: import.meta.env.MODE === "demo" || authStorage.hasToken(),
     staleTime: 1000 * 60 * 5,
     retry: false,
   });

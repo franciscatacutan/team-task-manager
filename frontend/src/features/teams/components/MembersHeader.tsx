@@ -44,7 +44,7 @@ export default function MembersHeader({
               Add members
             </Button>
           )}
-          {permissions.canAddMember && (
+          {import.meta.env.MODE !== "demo" && permissions.canAddMember && (
             <Button
               variant="outline"
               className="rounded-xl"
@@ -53,7 +53,7 @@ export default function MembersHeader({
               Invite new member
             </Button>
           )}
-          {permissions.canAddMember && (
+          {import.meta.env.MODE !== "demo" && permissions.canAddMember && (
             <PendingInvitationsDialog key={teamKey} teamKey={teamKey} />
           )}
           {permissions.canRemoveMember && (

@@ -1,6 +1,12 @@
 import { lazy } from "react";
 import RouteContent from "./RouteContent";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router";
+import {
+  HashRouter,
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router";
 
 import AuthPage from "../pages/AuthPage";
 import ErrorPage from "../pages/ErrorPage";
@@ -45,19 +51,25 @@ const TeamInsightsAccess = lazy(
   () => import("@/features/teams/components/TeamInsightsAccess"),
 );
 
+const demo = import.meta.env.MODE === "demo";
+const Router = demo ? HashRouter : BrowserRouter;
 export default function AppRoutes() {
   useThemePreference();
 
   return (
-    <BrowserRouter>
+    <Router>
       <RouteContent>
         <Routes>
           <Route
             path="/login"
             element={
-              <PublicRoute>
-                <AuthPage />
-              </PublicRoute>
+              demo ? (
+                <Navigate to="/teams" replace />
+              ) : (
+                <PublicRoute>
+                  <AuthPage />
+                </PublicRoute>
+              )
             }
           />
           <Route
@@ -77,7 +89,12 @@ export default function AppRoutes() {
             />
             <Route path="/my-work" element={<MyWorkPage />} />
             <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/settings" element={<SettingsPage />} />
+            <Route
+              path="/settings"
+              element={
+                demo ? <Navigate to="/teams" replace /> : <SettingsPage />
+              }
+            />
             <Route path="/users" element={<UsersPage />} />
             <Route path="/users/:userId" element={<ProfilePage />} />
 
@@ -114,6 +131,6 @@ export default function AppRoutes() {
           <Route path="*" element={<ErrorPage />} />
         </Routes>
       </RouteContent>
-    </BrowserRouter>
+    </Router>
   );
 }
