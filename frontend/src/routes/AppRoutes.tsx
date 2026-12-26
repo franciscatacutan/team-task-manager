@@ -1,3 +1,5 @@
+import { lazy } from "react";
+import RouteContent from "./RouteContent";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 
 import AuthPage from "../pages/AuthPage";
@@ -6,91 +8,112 @@ import ErrorPage from "../pages/ErrorPage";
 import ProtectedRoute from "./ProtectedRoute";
 import PublicRoute from "./PublicRoute";
 
-import TeamSelectionPage from "../pages/TeamSelectionPage";
-import ProfilePage from "../pages/ProfilePage";
-import SettingsPage from "../pages/SettingsPage";
-import UsersPage from "../pages/UsersPage";
-import TaskDetailsPage from "@/pages/TaskDetailsPage";
-import MyWorkPage from "@/pages/MyWorkPage";
-import ProjectDetails from "../features/projects/components/ProjectDetails";
-import ProjectsView from "../features/projects/components/ProjectsView";
-import WorkspaceLayout from "../layout/workspace/WorkspaceLayout";
-import TeamOverview from "../features/teams/components/TeamOverview";
-import TeamMembersPage from "../features/teams/components/MembersView";
-import AppLayout from "../layout/AppLayout";
-import TeamActivity from "../features/teams/components/TeamActivity";
-import TeamInsightsPage from "../features/teams/components/TeamInsightsPage";
-import TeamOverdueTasksPage from "@/features/teams/components/TeamOverdueTasksPage";
-import TeamInsightsAccess from "@/features/teams/components/TeamInsightsAccess";
 import { useThemePreference } from "../features/settings/hooks/useThemePreference";
+
+const TeamSelectionPage = lazy(() => import("../pages/TeamSelectionPage"));
+const ProfilePage = lazy(() => import("../pages/ProfilePage"));
+const SettingsPage = lazy(() => import("../pages/SettingsPage"));
+const UsersPage = lazy(() => import("../pages/UsersPage"));
+const TaskDetailsPage = lazy(() => import("@/pages/TaskDetailsPage"));
+const MyWorkPage = lazy(() => import("@/pages/MyWorkPage"));
+const ProjectDetails = lazy(
+  () => import("../features/projects/components/ProjectDetails"),
+);
+const ProjectsView = lazy(
+  () => import("../features/projects/components/ProjectsView"),
+);
+const WorkspaceLayout = lazy(
+  () => import("../layout/workspace/WorkspaceLayout"),
+);
+const TeamOverview = lazy(
+  () => import("../features/teams/components/TeamOverview"),
+);
+const TeamMembersPage = lazy(
+  () => import("../features/teams/components/MembersView"),
+);
+const AppLayout = lazy(() => import("../layout/AppLayout"));
+const TeamActivity = lazy(
+  () => import("../features/teams/components/TeamActivity"),
+);
+const TeamInsightsPage = lazy(
+  () => import("../features/teams/components/TeamInsightsPage"),
+);
+const TeamOverdueTasksPage = lazy(
+  () => import("@/features/teams/components/TeamOverdueTasksPage"),
+);
+const TeamInsightsAccess = lazy(
+  () => import("@/features/teams/components/TeamInsightsAccess"),
+);
 
 export default function AppRoutes() {
   useThemePreference();
 
   return (
     <BrowserRouter>
-      <Routes>
-        <Route
-          path="/login"
-          element={
-            <PublicRoute>
-              <AuthPage />
-            </PublicRoute>
-          }
-        />
-        <Route
-          element={
-            <ProtectedRoute>
-              <AppLayout />
-            </ProtectedRoute>
-          }
-        >
+      <RouteContent>
+        <Routes>
           <Route
-            path="/teams"
+            path="/login"
             element={
-              <ProtectedRoute>
-                <TeamSelectionPage />
-              </ProtectedRoute>
+              <PublicRoute>
+                <AuthPage />
+              </PublicRoute>
             }
           />
-          <Route path="/my-work" element={<MyWorkPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
-          <Route path="/settings" element={<SettingsPage />} />
-          <Route path="/users" element={<UsersPage />} />
-          <Route path="/users/:userId" element={<ProfilePage />} />
-
           <Route
-            path="/teams/:teamKey"
             element={
               <ProtectedRoute>
-                <WorkspaceLayout />
+                <AppLayout />
               </ProtectedRoute>
             }
           >
-            <Route index element={<TeamOverview />} />
-            <Route path="projects" element={<ProjectsView />} />
-            <Route path="members" element={<TeamMembersPage />} />
-            <Route path="activity" element={<TeamActivity />} />
-            <Route element={<TeamInsightsAccess />}>
-              <Route path="insights" element={<TeamInsightsPage />} />
-              <Route
-                path="insights/overdue"
-                element={<TeamOverdueTasksPage />}
-              />
-            </Route>
-            <Route path="projects/:projectKey" element={<ProjectDetails />} />
+            <Route
+              path="/teams"
+              element={
+                <ProtectedRoute>
+                  <TeamSelectionPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="/my-work" element={<MyWorkPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/users" element={<UsersPage />} />
+            <Route path="/users/:userId" element={<ProfilePage />} />
 
             <Route
-              path="projects/:projectKey/tasks/:taskNumber"
-              element={<TaskDetailsPage />}
-            />
+              path="/teams/:teamKey"
+              element={
+                <ProtectedRoute>
+                  <WorkspaceLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<TeamOverview />} />
+              <Route path="projects" element={<ProjectsView />} />
+              <Route path="members" element={<TeamMembersPage />} />
+              <Route path="activity" element={<TeamActivity />} />
+              <Route element={<TeamInsightsAccess />}>
+                <Route path="insights" element={<TeamInsightsPage />} />
+                <Route
+                  path="insights/overdue"
+                  element={<TeamOverdueTasksPage />}
+                />
+              </Route>
+              <Route path="projects/:projectKey" element={<ProjectDetails />} />
+
+              <Route
+                path="projects/:projectKey/tasks/:taskNumber"
+                element={<TaskDetailsPage />}
+              />
+            </Route>
           </Route>
-        </Route>
 
-        <Route path="/" element={<Navigate to="/teams" replace />} />
+          <Route path="/" element={<Navigate to="/teams" replace />} />
 
-        <Route path="*" element={<ErrorPage />} />
-      </Routes>
+          <Route path="*" element={<ErrorPage />} />
+        </Routes>
+      </RouteContent>
     </BrowserRouter>
   );
 }
