@@ -27,7 +27,7 @@ export default function TeamInsightsPage() {
 
   return (
     <div className="space-y-6 flex flex-1 flex-col min-h-0 h-fit">
-      <header className="rounded-2xl border border-border/60 bg-linear-to-br from-background via-background to-muted/20 p-5 shadow-sm sm:p-6">
+      <header className="rounded-xl border border-border bg-card p-5 shadow-panel sm:p-6">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
           Team Insights
         </h1>

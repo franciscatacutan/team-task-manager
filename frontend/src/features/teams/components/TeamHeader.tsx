@@ -30,7 +30,7 @@ export default function TeamHeader({
 
   if (isLoading) {
     return (
-      <header className="rounded-2xl border border-border/60 bg-background/95 p-4 shadow-sm">
+      <header className="rounded-2xl border border-border bg-card p-4 shadow-sm">
         <div className="flex items-start justify-between gap-6">
           <div className="flex-1 space-y-3">
             <div className="h-8 w-72 animate-pulse rounded-md bg-muted" />
@@ -45,12 +45,12 @@ export default function TeamHeader({
   }
 
   return (
-    <header className="rounded-xl border border-border/60 bg-background/95 p-4 shadow-sm shadow-slate-900/5">
+    <header className="rounded-xl border border-border bg-card p-4 shadow-panel">
       <div className="relative flex flex-col gap-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0 flex-1">
-            <div className="mb-3 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded-full border border-border/70 bg-muted/25 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            <div className="mb-3 flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center text-xs font-medium text-muted-foreground">
                 <Users className="mr-1.5 h-3.5 w-3.5" />
                 Team
               </span>
@@ -94,18 +94,16 @@ export default function TeamHeader({
           </div>
         </div>
 
-        <div className="grid gap-4 border-t border-border/50 pt-3 lg:grid-cols-[minmax(12rem,0.65fr)_minmax(0,2fr)] lg:items-start">
+        <div className="grid gap-4 border-t border-border pt-3 lg:grid-cols-[minmax(12rem,0.65fr)_minmax(0,2fr)] lg:items-start">
           <div className="flex min-w-0 items-center gap-3">
-            <Avatar className="h-8 w-8 border border-border/60">
+            <Avatar className="h-8 w-8 border border-border">
               <AvatarFallback className="text-xs font-medium">
                 {getInitials(team.owner)}
               </AvatarFallback>
             </Avatar>
 
             <div className="min-w-0 space-y-0.5">
-              <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                Owner
-              </p>
+              <p className="text-xs font-medium text-muted-foreground">Owner</p>
               <p className="truncate text-sm font-medium text-foreground">
                 {ownerName}
               </p>
@@ -177,8 +175,8 @@ function HeaderDetail({
   icon?: HeaderIcon;
 }) {
   return (
-    <div className="min-w-0 border-l border-border/60 pl-3">
-      <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+    <div className="min-w-0 border-l border-border pl-3">
+      <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
         {Icon ? <Icon className="h-3.5 w-3.5" /> : null}
         <span>{label}</span>
       </div>

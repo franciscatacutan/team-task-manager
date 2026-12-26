@@ -35,7 +35,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "../../../components/ui/tabs";
-import { BarChart3, Kanban, LayoutList, ListCheck } from "lucide-react";
+import { BarChart3, Kanban, LayoutList, History } from "lucide-react";
 import { CreateTaskModal } from "../../tasks/components/CreateTaskModal";
 import ProjectActivity from "../../projects/components/ProjectActivity";
 import ProjectInsightsDashboard from "../../projects/components/ProjectInsightsDashboard";
@@ -384,10 +384,10 @@ export default function ProjectDetails() {
         onValueChange={handleViewChange}
         className="list-fill flex min-w-0 flex-col flex-1 min-h-0"
       >
-        <TabsList className="grid group-data-horizontal/tabs:h-auto w-full grid-cols-2 gap-1 rounded-xl border border-border/60 bg-background/70 p-1 shadow-sm sm:inline-flex sm:w-fit">
+        <TabsList className="grid group-data-horizontal/tabs:h-auto w-full grid-cols-2 gap-1 rounded-xl border border-border bg-card p-1 shadow-panel sm:inline-flex sm:w-fit">
           <TabsTrigger
             value="board"
-            className=" flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground text-muted-foreground hover:bg-muted transition-all "
+            className=" flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-accent data-[state=active]:text-accent-foreground text-muted-foreground hover:bg-muted transition-colors "
           >
             <Kanban className="h-4 w-4" />
             Board
@@ -395,7 +395,7 @@ export default function ProjectDetails() {
 
           <TabsTrigger
             value="list"
-            className="flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground text-muted-foreground hover:bg-muted transition-all "
+            className="flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-accent data-[state=active]:text-accent-foreground text-muted-foreground hover:bg-muted transition-colors "
           >
             <LayoutList className="h-4 w-4" />
             List
@@ -403,16 +403,16 @@ export default function ProjectDetails() {
 
           <TabsTrigger
             value="activity"
-            className=" flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground text-muted-foreground hover:bg-muted transition-all "
+            className=" flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-accent data-[state=active]:text-accent-foreground text-muted-foreground hover:bg-muted transition-colors "
           >
-            <ListCheck className="h-4 w-4" />
+            <History className="h-4 w-4" />
             Activity
           </TabsTrigger>
 
           {permissions.canViewInsights && (
             <TabsTrigger
               value="insights"
-              className=" flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground text-muted-foreground hover:bg-muted transition-all "
+              className=" flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-accent data-[state=active]:text-accent-foreground text-muted-foreground hover:bg-muted transition-colors "
             >
               <BarChart3 className="h-4 w-4" />
               Insights

@@ -1,5 +1,5 @@
 import {
-  Activity,
+  History,
   BarChart3,
   FolderKanban,
   LayoutDashboard,
@@ -25,7 +25,7 @@ export default function TeamNavigation({
     { path: base, label: "Overview", icon: LayoutDashboard, end: true },
     { path: `${base}/projects`, label: "Projects", icon: FolderKanban },
     { path: `${base}/members`, label: "Members", icon: Users },
-    { path: `${base}/activity`, label: "Activity", icon: Activity },
+    { path: `${base}/activity`, label: "Activity", icon: History },
     ...(canAccessInsights
       ? [{ path: `${base}/insights`, label: "Insights", icon: BarChart3 }]
       : []),

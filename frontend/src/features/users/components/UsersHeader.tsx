@@ -12,7 +12,7 @@ export default function UsersHeader({ users }: Props) {
     return users.filter((user) => user.role === role).length;
   }
   return (
-    <section className="rounded-3xl border border-border/60 bg-linear-to-br from-background via-background to-muted/20 p-5 shadow-sm sm:p-6">
+    <section className="rounded-xl border border-border bg-card p-5 shadow-panel sm:p-6">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
@@ -31,7 +31,7 @@ export default function UsersHeader({ users }: Props) {
         <div className="flex-1 grid gap-3 sm:grid-cols-3">
           <Card
             size="sm"
-            className="border-border/60 bg-background/95 shadow-sm"
+            className="border-border/60 bg-background/95 shadow-panel"
           >
             <CardHeader className="gap-2">
               <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
@@ -46,7 +46,7 @@ export default function UsersHeader({ users }: Props) {
 
           <Card
             size="sm"
-            className="border-border/60 bg-background/95 shadow-sm"
+            className="border-border/60 bg-background/95 shadow-panel"
           >
             <CardHeader className="gap-2">
               <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
@@ -61,7 +61,7 @@ export default function UsersHeader({ users }: Props) {
 
           <Card
             size="sm"
-            className="border-border/60 bg-background/95 shadow-sm"
+            className="border-border/60 bg-background/95 shadow-panel"
           >
             <CardHeader className="gap-2">
               <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">

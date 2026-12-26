@@ -80,9 +80,9 @@ export default function UsersList({
     <>
       {isLoading ? (
         <div className="list-fill flex flex-col">
-          <div className="list-frame flex h-full min-h-0 overflow-hidden rounded-2xl border border-border/60 bg-background shadow-sm">
+          <div className="list-frame flex h-full min-h-0 overflow-hidden rounded-xl border border-border bg-card shadow-panel">
             <Table scrollLabel="Users table">
-              <TableHeader className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b">
+              <TableHeader className="sticky top-0 z-10 bg-muted border-b border-border">
                 <TableRow className="hover:bg-transparent">
                   {SORT_COLUMNS.map(([field, label]) => (
                     <TableHead key={field} className="px-4 py-3">
@@ -111,9 +111,9 @@ export default function UsersList({
         </div>
       ) : users.length > 0 ? (
         <div className="list-fill flex flex-col h-full min-h-0">
-          <div className="list-frame flex min-h-0 min-w-0 flex-1 overflow-hidden rounded-2xl border border-border/60 bg-background shadow-sm">
+          <div className="list-frame flex min-h-0 min-w-0 flex-1 overflow-hidden rounded-xl border border-border bg-card shadow-panel">
             <Table scrollLabel="Users table">
-              <TableHeader className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b">
+              <TableHeader className="sticky top-0 z-10 bg-muted border-b border-border">
                 <TableRow className="hover:bg-transparent">
                   {SORT_COLUMNS.map(([field, label]) => (
                     <SortHeader
@@ -141,7 +141,7 @@ export default function UsersList({
                   return (
                     <TableRow
                       key={user.id}
-                      className="group transition-colors hover:bg-muted/40"
+                      className="group transition-colors hover:bg-accent/50"
                     >
                       <TableCell className="px-4 py-3">
                         <div className="truncate">

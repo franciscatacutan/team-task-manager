@@ -73,9 +73,9 @@ export default function TaskList({
     <>
       {isLoading ? (
         <div className="list-fill flex flex-col">
-          <div className="list-frame flex h-full min-h-0 overflow-hidden rounded-2xl border border-border/60 bg-background shadow-sm">
+          <div className="list-frame flex h-full min-h-0 overflow-hidden rounded-xl border border-border bg-card shadow-panel">
             <Table scrollLabel="Tasks table">
-              <TableHeader className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b">
+              <TableHeader className="sticky top-0 z-10 bg-muted border-b border-border">
                 <TableRow className="hover:bg-transparent">
                   {SORT_COLUMNS.map(([field, label]) => (
                     <TableHead
@@ -107,9 +107,9 @@ export default function TaskList({
         </div>
       ) : tasks.length > 0 ? (
         <div className="list-fill flex flex-col h-full min-h-0">
-          <div className="list-frame flex min-h-0 min-w-0 flex-1 overflow-hidden rounded-2xl border border-border/60 bg-background shadow-sm">
+          <div className="list-frame flex min-h-0 min-w-0 flex-1 overflow-hidden rounded-xl border border-border bg-card shadow-panel">
             <Table scrollLabel="Tasks table">
-              <TableHeader className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b">
+              <TableHeader className="sticky top-0 z-10 bg-muted border-b border-border">
                 <TableRow className="hover:bg-transparent">
                   {SORT_COLUMNS.map(([field, label]) => (
                     <SortHeader
@@ -129,7 +129,7 @@ export default function TaskList({
                   <TableRow
                     key={task.taskNumber}
                     onClick={() => openTask(task.taskNumber)}
-                    className="group cursor-pointer transition-colors hover:bg-muted/40"
+                    className="group cursor-pointer transition-colors hover:bg-accent/50"
                   >
                     <TableCell className="px-4 py-3">
                       <div className="truncate text-muted-foreground">

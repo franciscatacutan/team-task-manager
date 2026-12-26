@@ -30,11 +30,11 @@ export default function NavItem({
       aria-label={label}
       className={({ isActive }) =>
         cn(
-          "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
           collapsed && "justify-center px-0",
           isActive
-            ? "bg-muted/70 font-medium text-foreground shadow-sm"
-            : "text-foreground/75 hover:bg-muted/35 hover:text-foreground",
+            ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground inset-ring-1 inset-ring-primary/15"
+            : "text-sidebar-foreground hover:bg-background hover:text-foreground",
         )
       }
     >

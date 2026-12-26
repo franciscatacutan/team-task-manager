@@ -7,13 +7,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from "@/components/ui/card";
+import AuthIllustration from "@/features/auth/components/AuthIllustration";
 import { Input } from "@/components/ui/input";
 import FormField from "@/common/components/FormFieldWrapper";
 import { useSessionFormSubmission } from "@/common/hooks/useSessionFormSubmission";
@@ -123,21 +117,27 @@ function AuthForm({ inviteToken }: { inviteToken?: string }) {
   }
   const errors = form.formState.errors;
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-main-layout bg-cover bg-center px-4 py-8">
-      <Card className="w-full max-w-md rounded-2xl border-border/60 shadow-xl">
-        <CardHeader className="space-y-2 text-center">
-          <CardTitle className="text-2xl font-semibold">
-            <h1>{isRegister ? "Create your account" : "Welcome back"}</h1>
-          </CardTitle>
-          <CardDescription>
+    <main className="grid min-h-dvh bg-background lg:grid-cols-[44%_56%]">
+      <section className="flex min-w-0 flex-col px-6 py-8 lg:px-12 lg:py-10">
+        <div className="flex items-center gap-3 text-lg font-semibold tracking-tight">
+          <img
+            alt=""
+            className="size-8"
+            src={import.meta.env.BASE_URL + "team-task-manager.svg"}
+          />{" "}
+          Team Task Manager
+        </div>
+        <div className="mx-auto my-auto w-full max-w-[22.5rem] py-10">
+          <h1 className="text-[2.0625rem] font-semibold leading-tight tracking-tight">
+            {isRegister ? "Create your account" : "Welcome back"}
+          </h1>
+          <p className="mt-2 mb-8 text-muted-foreground">
             {invited
               ? "Use the email address your team manager invited."
               : isRegister
-                ? "Enter your details to get started"
-                : "Sign in to continue"}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+                ? "Set up your profile to join your team."
+                : "Sign in to your workspace."}
+          </p>
           <form
             noValidate
             aria-label={isRegister ? "Create account" : "Sign in"}
@@ -147,9 +147,12 @@ function AuthForm({ inviteToken }: { inviteToken?: string }) {
             }}
             className="space-y-4"
           >
-            <fieldset disabled={busy} className="min-w-0 space-y-4">
+            <fieldset
+              disabled={busy}
+              className="min-w-0 space-y-3 [&_input]:h-11.5 [&_input]:shadow-xs"
+            >
               {isRegister && (
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-4 min-[380px]:grid-cols-2">
                   <FormField
                     label="First name"
                     required
@@ -195,6 +198,7 @@ function AuthForm({ inviteToken }: { inviteToken?: string }) {
                     {...form.register("email")}
                     {...control}
                     type="email"
+                    placeholder="name@example.com"
                     aria-required="true"
                     autoComplete={isRegister ? "email" : "username"}
                     maxLength={150}
@@ -294,7 +298,11 @@ function AuthForm({ inviteToken }: { inviteToken?: string }) {
                 {serverError}
               </p>
             )}
-            <Button type="submit" className="h-11 w-full" disabled={busy}>
+            <Button
+              type="submit"
+              className="h-11.5 w-full text-[15px] font-semibold"
+              disabled={busy}
+            >
               {busy ? (
                 <>
                   <Loader2 aria-hidden="true" className="animate-spin" />
@@ -307,7 +315,7 @@ function AuthForm({ inviteToken }: { inviteToken?: string }) {
               )}
             </Button>
           </form>
-          <div className="mt-4 text-center text-sm">
+          <div className="mt-4 text-center text-sm text-muted-foreground">
             {invited || openRegistration ? (
               <>
                 {isRegister
@@ -316,6 +324,7 @@ function AuthForm({ inviteToken }: { inviteToken?: string }) {
                 <Button
                   type="button"
                   variant="link"
+                  className="px-1 font-semibold"
                   disabled={busy}
                   onClick={() =>
                     invited
@@ -332,8 +341,9 @@ function AuthForm({ inviteToken }: { inviteToken?: string }) {
               </p>
             ) : null}
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </section>
+      <AuthIllustration />
     </main>
   );
 }
