@@ -190,7 +190,7 @@ export default function ProfilePage() {
           user={profileUser}
           isLoading={isLoading}
           isSelf={isSelf}
-          canEditProfile={canEditProfile}
+          canEditProfile={import.meta.env.MODE !== "demo" && canEditProfile}
           teamCount={totalElements}
           editUser={(user) => {
             if (user && currentUser && canEditUser(currentUser, user))

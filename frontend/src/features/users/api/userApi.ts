@@ -115,7 +115,10 @@ type TokenPayload = {
   sub: string;
 };
 
-export const getUserFromToken = (): TokenPayload | null => {
+export const getUserFromToken = ():
+  TokenPayload | Pick<TokenPayload, "role"> | null => {
+  // Demo permissions use the visitor role without issuing or storing a token.
+  if (import.meta.env.MODE === "demo") return { role: "USER" };
   const token = authStorage.getToken();
   if (!token) return null;
 

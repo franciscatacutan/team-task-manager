@@ -101,9 +101,19 @@ export default function TopBar() {
             </DropdownMenu>
           )}
 
-          <NotificationCenter />
+          {import.meta.env.MODE !== "demo" && <NotificationCenter />}
 
-          <UserMenu onLogout={logout} isLoggingOut={isLoggingOut} />
+          {import.meta.env.MODE === "demo" ? (
+            <button
+              type="button"
+              className="rounded-full bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground hover:opacity-90"
+              onClick={() => void logout()}
+            >
+              Reset demo
+            </button>
+          ) : (
+            <UserMenu onLogout={logout} isLoggingOut={isLoggingOut} />
+          )}
         </div>
       </div>
 

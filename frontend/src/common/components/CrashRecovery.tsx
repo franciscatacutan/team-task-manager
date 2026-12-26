@@ -50,7 +50,9 @@ export default function CrashRecovery() {
             variant="outline"
             className="h-10 rounded-xl sm:flex-1"
           >
-            <a href="/teams">Open workspace</a>
+            <a href={import.meta.env.MODE === "demo" ? "#/teams" : "/teams"}>
+              Open workspace
+            </a>
           </Button>
         </div>
       </section>
