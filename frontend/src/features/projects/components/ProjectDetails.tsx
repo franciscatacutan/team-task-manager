@@ -66,6 +66,12 @@ function getPaginationOptions(view: ProjectView) {
   return view === "list" ? [10, 20, 40] : [12, 24, 36];
 }
 
+const boardSortOptions = BASE_SORT_OPTIONS.map((option) =>
+  option.value === "lastActivityAt"
+    ? { ...option, label: "Last activity" }
+    : option,
+);
+
 export default function ProjectDetails() {
   const { teamKey, projectKey } = useParams<{
     teamKey: string;
@@ -117,7 +123,7 @@ export default function ProjectDetails() {
   const sort = `${sortField},${sortOrder}`;
 
   const sortOptions =
-    view === "board" ? BASE_SORT_OPTIONS : TASK_LIST_SORT_OPTIONS;
+    view === "board" ? boardSortOptions : TASK_LIST_SORT_OPTIONS;
   const hasActiveFilters =
     search.trim().length > 0 ||
     statusFilter.length > 0 ||
@@ -337,8 +343,9 @@ export default function ProjectDetails() {
   }
 
   return (
-    <div className="list-layout flex flex-col h-full min-h-0 gap-6 ">
+    <div className="list-layout flex flex-col h-full min-h-0 gap-3">
       <ProjectHeader
+        key={JSON.stringify([teamKey, projectKey])}
         teamKey={teamKey}
         project={project}
         onCreateTask={() => setOpen(true)}
@@ -353,6 +360,7 @@ export default function ProjectDetails() {
       />
       {(visibleView === "board" || visibleView === "list") && (
         <Toolbar
+          compact
           search={{
             label: "Search tasks",
             value: search,
