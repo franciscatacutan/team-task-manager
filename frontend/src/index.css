@@ -106,7 +106,7 @@
 /*  ---break--- */
 
 @theme inline {
-  --background-image-main-layout: url("./common/assets/bg.png");
+  --background-image-main-layout: url("./common/assets/bg.webp");
   --font-sans: "Geist Variable", sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);

@@ -1,3 +1,4 @@
+import RouteContent from "../../routes/RouteContent";
 import { Navigate, Outlet, useParams } from "react-router";
 import Sidebar from "../../features/teams/components/TeamSidebar";
 import { useTeam } from "@/features/teams/hooks/useTeam";
@@ -35,7 +36,9 @@ export default function WorkspaceLayout() {
         className="flex min-h-0 min-w-0 flex-1 flex-col overflow-auto"
       >
         <div className="flex-1 min-h-0 p-4 sm:p-5 lg:p-6">
-          <Outlet context={{ team }} />
+          <RouteContent>
+            <Outlet context={{ team }} />
+          </RouteContent>
         </div>
       </section>
     </div>

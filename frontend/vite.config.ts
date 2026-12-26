@@ -12,6 +12,24 @@ export default defineConfig({
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          // Group the entry's static dependencies first so shared workspace code stays lazy.
+          groups: [
+            {
+              name: "react",
+              test: /node_modules\/(react|react-dom|scheduler)\//,
+              priority: 2,
+            },
+            { name: "shell", test: /src\/main\.tsx$/, priority: 1 },
+            { name: "workspace", minShareCount: 3 },
+          ],
+        },
+      },
+    },
+  },
   server: {
     host: "localhost",
     port: 5173,
