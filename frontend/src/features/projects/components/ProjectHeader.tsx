@@ -1,12 +1,11 @@
 import { formatUserName } from "@/common/utils/formatUserName";
 import { CheckCircle2, ChevronDown, Archive } from "lucide-react";
-import { useId, useState, type ReactNode } from "react";
+import { useId, useState } from "react";
 
 import EditableField from "@/common/components/EditableField";
 import CreateButton from "@/common/components/CreateButton";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { HeaderDetail, HeaderOwner } from "@/common/components/HeaderDetails";
 import { displayDate, formatActualDates } from "@/common/utils/dateFormatter";
-import { getInitials } from "@/common/utils/getInitials";
 import { useUpdateProject } from "../hooks/useUpdateProject";
 import type { Project } from "../types/project.types";
 import {
@@ -37,7 +36,6 @@ export default function ProjectHeader({
   const detailsId = useId();
   const updateProject = useUpdateProject(teamKey, project.key);
   const owner = project.owner ?? project.createdBy;
-  const ownerName = formatUserName(owner, "Unknown user");
   const createdByName = formatUserName(project.createdBy, "Unknown user");
   const completedByName = formatUserName(project.completedBy, "Unknown user");
   const deletedByName = formatUserName(project.deletedBy, "Unknown user");
@@ -122,19 +120,7 @@ export default function ProjectHeader({
           disabled={!permissions.canEditProjectDetails}
         />
         <div className="grid gap-4 lg:grid-cols-[minmax(12rem,0.65fr)_minmax(0,2fr)] lg:items-start">
-          <div className="flex min-w-0 items-center gap-3">
-            <Avatar className="h-8 w-8 border border-border">
-              <AvatarFallback className="text-xs font-medium">
-                {getInitials(owner)}
-              </AvatarFallback>
-            </Avatar>
-
-            <div className="min-w-0 space-y-0.5">
-              <p className="text-xs font-medium text-muted-foreground">Owner</p>
-              <p className="text-sm font-medium text-foreground">{ownerName}</p>
-              <p className="text-xs text-muted-foreground">{owner.email}</p>
-            </div>
-          </div>
+          <HeaderOwner owner={owner} />
 
           <div className="grid gap-x-5 gap-y-3 sm:grid-cols-2 xl:grid-cols-3">
             <HeaderDetail
@@ -211,8 +197,6 @@ export default function ProjectHeader({
   );
 }
 
-type HeaderIcon = typeof CheckCircle2;
-
 function formatDateRange(
   start?: string | null,
   end?: string | null,
@@ -223,32 +207,4 @@ function formatDateRange(
     end,
     endFallback,
   )}`;
-}
-
-function HeaderDetail({
-  label,
-  value,
-  helper,
-  action,
-  icon: Icon,
-}: {
-  label: string;
-  value: string;
-  helper?: string;
-  action?: ReactNode;
-  icon?: HeaderIcon;
-}) {
-  return (
-    <div className="min-w-0 border-l border-border pl-3">
-      <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-        {Icon ? <Icon className="h-3.5 w-3.5" /> : null}
-        <span>{label}</span>
-      </div>
-      <p className="mt-0.5 text-sm font-medium text-foreground">{value}</p>
-      {action}
-      {helper ? (
-        <p className="text-xs text-muted-foreground">{helper}</p>
-      ) : null}
-    </div>
-  );
 }

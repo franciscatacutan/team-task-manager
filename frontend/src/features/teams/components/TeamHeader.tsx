@@ -1,9 +1,8 @@
 import { formatUserName } from "@/common/utils/formatUserName";
 import { Clock3, Archive, Users } from "lucide-react";
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { HeaderDetail, HeaderOwner } from "@/common/components/HeaderDetails";
 import { displayDate } from "@/common/utils/dateFormatter";
-import { getInitials } from "@/common/utils/getInitials";
 import EditableField from "@/common/components/EditableField";
 import { useUpdateTeam } from "../hooks/useUpdateTeam";
 import type { TeamPermissions } from "../utils/teamPermissions";
@@ -24,7 +23,6 @@ export default function TeamHeader({
   permissions,
 }: Props) {
   const updateTeam = useUpdateTeam(teamKey);
-  const ownerName = formatUserName(team.owner);
   const createdByName = formatUserName(team.createdBy);
   const deletedByName = formatUserName(team.deletedBy);
   const isDeleted = Boolean(team.deletedAt);
@@ -93,52 +91,25 @@ export default function TeamHeader({
         </div>
 
         <div className="grid gap-4 border-t border-border pt-3 lg:grid-cols-[minmax(12rem,0.65fr)_minmax(0,2fr)] lg:items-start">
-          <div className="flex min-w-0 items-center gap-3">
-            <Avatar className="h-8 w-8 border border-border">
-              <AvatarFallback className="text-xs font-medium">
-                {getInitials(team.owner)}
-              </AvatarFallback>
-            </Avatar>
-
-            <div className="min-w-0 space-y-0.5">
-              <p className="text-xs font-medium text-muted-foreground">Owner</p>
-              <p className="truncate text-sm font-medium text-foreground">
-                {ownerName}
-              </p>
-              {team.owner?.email ? (
-                <p className="truncate text-xs text-muted-foreground">
-                  {team.owner.email}
-                </p>
-              ) : null}
-            </div>
-          </div>
+          <HeaderOwner owner={team.owner} truncate />
 
           <div className="grid gap-x-5 gap-y-3 sm:grid-cols-2 xl:grid-cols-3">
             <HeaderDetail
+              truncate
               label="Created"
               value={displayDate(team.createdAt)}
               helper={createdByName ? `by ${createdByName}` : "Creator unset"}
             />
             <HeaderDetail
+              truncate
               label="Last activity"
               value={displayDate(team.lastActivityAt)}
               helper={`Updated ${displayDate(team.updatedAt)}`}
               icon={Clock3}
             />
-            {/* <HeaderDetail
-              label="Members updated"
-              value={displayDate(team.membershipChangedAt, "No change yet")}
-              helper="Membership changes"
-              icon={UserPlus}
-            />
-            <HeaderDetail
-              label="Owner changed"
-              value={displayDate(team.ownerChangedAt, "No change yet")}
-              helper="Ownership changes"
-              icon={ShieldCheck} 
-            />*/}
             {isDeleted ? (
               <HeaderDetail
+                truncate
                 label="Archived"
                 value={displayDate(team.deletedAt, "No date")}
                 helper={deletedByName ? `by ${deletedByName}` : "Archived"}
@@ -149,34 +120,5 @@ export default function TeamHeader({
         </div>
       </div>
     </header>
-  );
-}
-
-type HeaderIcon = typeof Clock3;
-
-function HeaderDetail({
-  label,
-  value,
-  helper,
-  icon: Icon,
-}: {
-  label: string;
-  value: string;
-  helper?: string;
-  icon?: HeaderIcon;
-}) {
-  return (
-    <div className="min-w-0 border-l border-border pl-3">
-      <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-        {Icon ? <Icon className="h-3.5 w-3.5" /> : null}
-        <span>{label}</span>
-      </div>
-      <p className="mt-0.5 truncate text-sm font-medium text-foreground">
-        {value}
-      </p>
-      {helper ? (
-        <p className="truncate text-xs text-muted-foreground">{helper}</p>
-      ) : null}
-    </div>
   );
 }
