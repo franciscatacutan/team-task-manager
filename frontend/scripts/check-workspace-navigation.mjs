@@ -176,7 +176,7 @@ try {
   const drawer = () =>
     page.getByRole("dialog", { name: "Workspace navigation", exact: true });
   await page.goto(base + "/teams/TEAM/projects/PROJECT/tasks/7");
-  await page.getByRole("button", { name: "Edit name", exact: true }).waitFor();
+  await page.getByRole("button", { name: /^Edit name: / }).waitFor();
   let bounds = await page
     .getByRole("region", { name: "Workspace content", exact: true })
     .boundingBox();
@@ -228,7 +228,7 @@ try {
   await drawer()
     .getByRole("combobox", { name: /Switch team/ })
     .click();
-  await page.getByRole("button", { name: "Create Team", exact: true }).click();
+  await page.getByRole("button", { name: "Create team", exact: true }).click();
   const create = page.getByRole("dialog", { name: "Create Team", exact: true });
   await create.waitFor();
   await create.getByRole("button", { name: "Cancel", exact: true }).click();
@@ -327,11 +327,10 @@ try {
   assert.equal(await handle().getAttribute("aria-pressed"), "true");
   await settle();
   await page.keyboard.press("ArrowRight");
-  await page.waitForFunction(() =>
-    document
-      .querySelector("[role=status]")
-      ?.textContent?.includes("IN_PROGRESS"),
-  );
+  await page
+    .getByRole("status")
+    .filter({ hasText: "Move to In Progress." })
+    .waitFor();
   await page.keyboard.press("Space");
 
   await page
@@ -344,10 +343,11 @@ try {
   await settle();
   assert.deepEqual(writes, [{ status: "IN_PROGRESS" }]);
 
-  assert.equal(
-    await handle().evaluate((el) => el === document.activeElement),
-    true,
-    "Keyboard drag must restore focus after the confirmed task moves columns",
+  // The drop animation finishes before the focus restoration frame.
+  await page.waitForFunction(() =>
+    document.activeElement?.matches(
+      '[data-board-status="IN_PROGRESS"] [data-task-handle="7"]',
+    ),
   );
   const dragRect = await handle().boundingBox(),
     dropRect = await page

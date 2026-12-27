@@ -35,7 +35,9 @@ describe("editable field server value synchronization", () => {
     await user.type(screen.getByRole("textbox"), " draft");
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Edit name" })).toHaveFocus();
+    expect(
+      screen.getByRole("button", { name: "Edit name: Original name" }),
+    ).toHaveFocus();
     await user.click(screen.getByText("Original name"));
     expect(screen.getByRole("textbox")).toHaveValue("Original name");
     expect(onSave).not.toHaveBeenCalled();
@@ -112,7 +114,7 @@ describe("confirmed inline saves", () => {
     const save = vi.fn();
     render(<EditableField value="Name" onSave={save} />);
     const user = userEvent.setup();
-    screen.getByRole("button", { name: "Edit name" }).focus();
+    screen.getByRole("button", { name: "Edit name: Name" }).focus();
     await user.keyboard("[Enter]");
     await user.type(screen.getByRole("textbox"), " changed");
     await user.keyboard("[Enter]");
@@ -152,7 +154,9 @@ describe("inline editing keyboard and focus behavior", () => {
       if (key === "click") await user.click(cancel);
       else await user.keyboard(key);
       expect(save).not.toHaveBeenCalled();
-      expect(screen.getByRole("button", { name: "Edit name" })).toHaveFocus();
+      expect(
+        screen.getByRole("button", { name: "Edit name: Name" }),
+      ).toHaveFocus();
       expect(screen.getByText("Name")).toBeVisible();
     },
   );
@@ -169,7 +173,7 @@ describe("inline editing keyboard and focus behavior", () => {
     await user.keyboard(key);
     expect(save).toHaveBeenCalledExactlyOnceWith("Name draft");
     expect(
-      await screen.findByRole("button", { name: "Edit name" }),
+      await screen.findByRole("button", { name: "Edit name: Name" }),
     ).toHaveFocus();
   });
 
@@ -207,7 +211,9 @@ describe("inline editing keyboard and focus behavior", () => {
     const user = userEvent.setup();
     const save = vi.fn();
     render(<EditableField multiline value="Details" onSave={save} />);
-    await user.click(screen.getByText("Details"));
+    await user.click(
+      screen.getByRole("button", { name: "Edit description: Details" }),
+    );
     const input = screen.getByRole("textbox", { name: "Edit description" });
     await user.keyboard("[End][Enter]More");
     expect(input).toHaveValue("Details\nMore");

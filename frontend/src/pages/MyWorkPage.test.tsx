@@ -74,7 +74,7 @@ it("links matching task numbers to their own teams and restores the selected pag
   const user = openMyWork();
   expect(
     await screen.findByRole("link", {
-      name: "Open task #1: Write the release notes",
+      name: "Open task #1 Write the release notes",
     }),
   ).toHaveAttribute("href", "/teams/CORE/projects/PORTAL/tasks/1");
   expect(screen.getByText(/Assigned to you/)).toBeVisible();

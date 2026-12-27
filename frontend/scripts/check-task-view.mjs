@@ -155,9 +155,7 @@ try {
     await page.setViewportSize({ width: 1440, height: 1000 });
   }
   async function editName(container, name) {
-    await container
-      .getByRole("button", { name: "Edit name", exact: true })
-      .click();
+    await container.getByRole("button", { name: /^Edit name: / }).click();
     await container
       .getByRole("textbox", { name: "Edit name", exact: true })
       .fill(name);
@@ -165,7 +163,7 @@ try {
     await container.getByText(name, { exact: true }).waitFor();
   }
   await page.goto(taskUrl);
-  await page.getByRole("button", { name: "Edit name", exact: true }).waitFor();
+  await page.getByRole("button", { name: /^Edit name: / }).waitFor();
   await editName(page, "Renamed from page");
   await page.getByPlaceholder("Write a comment...").fill("Page comment");
   await page.getByRole("button", { name: "Post", exact: true }).click();
@@ -219,10 +217,10 @@ try {
   await dialog.getByRole("button", { name: "Close", exact: true }).click();
   task = { ...task, readOnly: true };
   await page.goto(taskUrl);
-  await page.getByRole("button", { name: "Edit name", exact: true }).waitFor();
+  await page.getByRole("button", { name: /^Edit name: / }).waitFor();
   assert.equal(
     await page
-      .getByRole("button", { name: "Edit name", exact: true })
+      .getByRole("button", { name: /^Edit name: / })
       .getAttribute("aria-disabled"),
     "true",
   );
@@ -233,12 +231,12 @@ try {
   await page.goto(taskUrl);
   await page.getByText("Task unavailable", { exact: true }).waitFor();
   assert.equal(
-    await page.getByRole("button", { name: "Edit name", exact: true }).count(),
+    await page.getByRole("button", { name: /^Edit name: / }).count(),
     0,
   );
   unavailable = false;
   await page.getByRole("button", { name: "Retry", exact: true }).click();
-  await page.getByRole("button", { name: "Edit name", exact: true }).waitFor();
+  await page.getByRole("button", { name: /^Edit name: / }).waitFor();
   assert.equal(writes.filter((item) => item.method === "PATCH").length, 2);
   assert.equal(
     writes.filter((item) => item.path.endsWith("/activities")).length,

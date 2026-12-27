@@ -96,7 +96,7 @@ export default function EditableField({
         role="button"
         tabIndex={disabled ? -1 : 0}
         aria-disabled={disabled}
-        aria-label={label}
+        aria-label={`${label}: ${value || placeholder}`}
         onClick={() => {
           if (!disabled) {
             setDraft(value);

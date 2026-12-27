@@ -102,6 +102,7 @@ export default function ProjectDueDateControl({
               {(control) => (
                 <DatePicker
                   {...control}
+                  aria-label="Due date"
                   value={draft ? parseISO(draft) : undefined}
                   onChange={(date) =>
                     changeDraft(date ? format(date, "yyyy-MM-dd") : null)

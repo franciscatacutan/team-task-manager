@@ -65,7 +65,6 @@ export function KpiTile({
   return to ? (
     <Link
       to={to}
-      aria-label={`View overdue tasks (${value})`}
       className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       {card}

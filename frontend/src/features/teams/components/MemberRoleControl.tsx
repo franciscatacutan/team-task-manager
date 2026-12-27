@@ -96,7 +96,7 @@ function MemberRoleEditor({ teamKey, member, disabled }: Props) {
           aria-describedby={isSaving || failure ? feedbackId : undefined}
           aria-busy={isSaving}
           className={cn(
-            "w-28 rounded-full px-3 text-xs font-semibold shadow-none hover:brightness-95 dark:bg-muted dark:hover:bg-accent",
+            "w-28 max-md:min-h-11 rounded-full px-3 text-xs font-semibold shadow-none hover:brightness-95 dark:bg-muted dark:hover:bg-accent",
             TEAM_ROLE_STYLES[confirmedRole],
             confirmedRole === "ADMIN" &&
               "dark:bg-info/10 dark:hover:bg-info/20",
@@ -106,7 +106,7 @@ function MemberRoleEditor({ teamKey, member, disabled }: Props) {
         </SelectTrigger>
         <SelectContent position="popper" align="start">
           {(["ADMIN", "MEMBER"] as const).map((role) => (
-            <SelectItem key={role} value={role}>
+            <SelectItem key={role} value={role} className="max-md:min-h-11">
               {TEAM_ROLE_LABEL[role]}
             </SelectItem>
           ))}
