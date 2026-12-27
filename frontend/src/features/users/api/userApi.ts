@@ -1,4 +1,3 @@
-// import type { BaseQueryParams } from "@/common/types/baseQuery.types";
 import { apiClient } from "../../../api/apiClients";
 import { authStorage } from "../../auth/utils/authStorage";
 import type { UserRole } from "../types/userRole";
@@ -63,15 +62,6 @@ export const updateUserByAdmin = async (
     payload,
   );
   return data;
-};
-
-export const updateUserRole = async (
-  userId: string,
-  payload: {
-    role: UserRole;
-  },
-): Promise<void> => {
-  await apiClient.patch(`/admin/users/${userId}/role`, payload);
 };
 
 export const resetUserPasswordByAdmin = async (
