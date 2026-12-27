@@ -70,11 +70,11 @@ export const TaskStatusStyles: Record<TaskStatus, string> = {
 
 export const TASK_LIST_SORT_OPTIONS: { label: string; value: SortField }[] = [
   ...BASE_SORT_OPTIONS,
-  { label: "Name", value: "name" },
+  { label: "Task #", value: "taskNumber" },
   { label: "Priority", value: "priority" },
   { label: "Status", value: "status" },
   { label: "Assignee", value: "assignee" },
   { label: "Support", value: "support" },
-  { label: "Planned Start Date", value: "plannedStartDate" },
-  { label: "Planned Due Date", value: "plannedDueDate" },
+  { label: "Start date", value: "plannedStartDate" },
+  { label: "Due date", value: "plannedDueDate" },
 ];

@@ -90,7 +90,7 @@ export default function ProfileHeader({
                       </Badge>
                       <div className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/80 px-3 py-1 text-xs text-muted-foreground">
                         <Shield className="h-3.5 w-3.5" />
-                        Global Access
+                        Account role
                       </div>
                     </>
                   )}

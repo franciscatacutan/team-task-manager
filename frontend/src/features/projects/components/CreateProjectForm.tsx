@@ -60,6 +60,7 @@ export function CreateProjectForm({
     >
       <FormField
         label="Name"
+        framed={false}
         required
         hint="At least 3 characters."
         error={form.formState.errors.name?.message}
@@ -73,7 +74,7 @@ export function CreateProjectForm({
             aria-required="true"
             maxLength={100}
             placeholder="Enter project name..."
-            className="border-none px-0 py-0 text-sm shadow-none focus-visible:ring-0"
+            className="h-11 sm:h-10 text-sm"
           />
         )}
       </FormField>

@@ -1,4 +1,10 @@
-import { ArrowLeftRight, Minus, Plus, Users } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { ArrowLeftRight, ChevronDown, Minus, Plus, Users } from "lucide-react";
 
 import { Button } from "../../../components/ui/button";
 import type { TeamPermissions } from "../utils/teamPermissions";
@@ -56,21 +62,34 @@ export default function MembersHeader({
           {import.meta.env.MODE !== "demo" && permissions.canAddMember && (
             <PendingInvitationsDialog key={teamKey} teamKey={teamKey} />
           )}
-          {permissions.canRemoveMember && (
-            <Button className="rounded-xl" onClick={setRemoveMembersOpen}>
-              <Minus className="h-4 w-4" />
-              Remove members
-            </Button>
-          )}
-          {permissions.canTransferOwnership && (
-            <Button
-              variant="outline"
-              className="rounded-xl"
-              onClick={setTransferOpen}
-            >
-              <ArrowLeftRight className="h-4 w-4" />
-              Transfer ownership
-            </Button>
+          {permissions.canTransferOwnership ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" className="rounded-xl">
+                  Manage <ChevronDown />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {permissions.canRemoveMember && (
+                  <DropdownMenuItem onSelect={setRemoveMembersOpen}>
+                    <Minus /> Remove members
+                  </DropdownMenuItem>
+                )}
+                <DropdownMenuItem onSelect={setTransferOpen}>
+                  <ArrowLeftRight /> Transfer ownership
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            permissions.canRemoveMember && (
+              <Button
+                variant="outline"
+                className="rounded-xl"
+                onClick={setRemoveMembersOpen}
+              >
+                <Minus /> Remove members
+              </Button>
+            )
           )}
         </div>
       </div>

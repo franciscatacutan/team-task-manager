@@ -45,43 +45,45 @@ export default function ProjectHeader({
   return (
     <header className="shrink-0 rounded-xl border border-border bg-card p-3 shadow-panel">
       <div className="flex flex-wrap items-center gap-2">
-        <div className="min-w-0 basis-full [overflow-wrap:anywhere] md:min-w-48 md:flex-1">
-          <EditableField
-            displayClassName="w-full text-xl font-semibold leading-tight tracking-normal text-foreground sm:text-2xl"
-            inputClassName="w-full text-xl font-semibold tracking-normal sm:text-2xl"
-            value={project.name}
-            maxLength={100}
-            onSave={(value) => updateProject.mutateAsync({ name: value })}
-            disabled={!permissions.canEditProjectDetails}
-          />
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          {permissions.canChangeProjectStatus ? (
-            <ProjectStatusControl
-              key={`${teamKey}/${project.key}`}
-              teamKey={teamKey}
-              projectKey={project.key}
-              status={project.status}
+        <div className="flex w-full min-w-0 items-center justify-between gap-2 md:mr-auto md:w-auto md:max-w-full md:justify-start">
+          <div className="min-w-0 [overflow-wrap:anywhere]">
+            <EditableField
+              displayClassName="w-full text-xl font-semibold leading-tight tracking-normal text-foreground sm:text-2xl"
+              inputClassName="w-full text-xl font-semibold tracking-normal sm:text-2xl"
+              value={project.name}
+              maxLength={100}
+              onSave={(value) => updateProject.mutateAsync({ name: value })}
+              disabled={!permissions.canEditProjectDetails}
             />
-          ) : (
-            <span className={ProjectStatusStyles[project.status]}>
-              {ProjectStatusLabel[project.status]}
-            </span>
-          )}
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {permissions.canChangeProjectStatus ? (
+              <ProjectStatusControl
+                key={`${teamKey}/${project.key}`}
+                teamKey={teamKey}
+                projectKey={project.key}
+                status={project.status}
+              />
+            ) : (
+              <span className={ProjectStatusStyles[project.status]}>
+                {ProjectStatusLabel[project.status]}
+              </span>
+            )}
 
-          {isDeleted ? (
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-quiet">
-              <Archive className="h-3 w-3" />
-              Archived
-            </span>
-          ) : null}
+            {isDeleted ? (
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-quiet">
+                <Archive className="h-3 w-3" />
+                Archived
+              </span>
+            ) : null}
+          </div>
         </div>
         <button
           type="button"
           aria-expanded={expanded}
           aria-controls={detailsId}
           onClick={() => setExpanded(!expanded)}
-          className="inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+          className="inline-flex h-11 md:h-9 items-center gap-1 rounded-lg px-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
         >
           Project details{" "}
           <ChevronDown
@@ -89,21 +91,12 @@ export default function ProjectHeader({
             className={expanded ? "size-4 rotate-180" : "size-4"}
           />
         </button>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2 md:ml-0">
           {permissions.canCreateTask && (
             <CreateButton
               entity="task"
               className="flex-1 sm:flex-none"
               onClick={onCreateTask}
-            />
-          )}
-
-          {permissions.canDeleteProject && (
-            <DeleteProjectButton
-              teamKey={teamKey}
-              projectKey={project.key}
-              projectName={project.name}
-              onProjectDeleted={onProjectDeleted}
             />
           )}
         </div>
@@ -198,6 +191,16 @@ export default function ProjectHeader({
               />
             ) : null}
           </div>
+        </div>
+        <div className="flex justify-end empty:hidden">
+          {permissions.canDeleteProject && (
+            <DeleteProjectButton
+              teamKey={teamKey}
+              projectKey={project.key}
+              projectName={project.name}
+              onProjectDeleted={onProjectDeleted}
+            />
+          )}
         </div>
       </div>
     </header>

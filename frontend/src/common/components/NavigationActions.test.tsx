@@ -1,3 +1,5 @@
+import { FilterPopover } from "./toolbar/FilterPopover";
+import { projectTaskFilters } from "@/features/tasks/constants/taskFilter.constants";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useLocation } from "react-router";
@@ -180,4 +182,30 @@ it("sorts with both Enter and Space and exposes the confirmed sort direction", a
     "aria-sort",
     "descending",
   );
+});
+
+it("exposes task filter selection to keyboard users and limits legacy statuses to archived data", async () => {
+  const user = userEvent.setup();
+  const onChange = vi.fn();
+  const filters = (selected: string[], archived = false) => (
+    <FilterPopover
+      config={projectTaskFilters(archived)}
+      values={{ statusFilter: selected }}
+      onChange={onChange}
+    />
+  );
+  const { rerender } = render(filters([]));
+  await user.click(screen.getByRole("button", { name: "Filter" }));
+  expect(screen.queryByText("Previous status unavailable")).toBeNull();
+  const todo = screen.getByRole("button", { name: "To Do", pressed: false });
+  todo.focus();
+  await user.keyboard(" ");
+  expect(onChange).toHaveBeenCalledWith("statusFilter", ["TODO"]);
+  rerender(filters(["TODO"], true));
+  expect(screen.getByText("Previous status unavailable")).toBeVisible();
+  expect(
+    screen.getByRole("button", { name: "To Do", pressed: true }),
+  ).toHaveFocus();
+  await user.keyboard("{Enter}");
+  expect(onChange).toHaveBeenLastCalledWith("statusFilter", []);
 });

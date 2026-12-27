@@ -1,3 +1,4 @@
+import { SortControl } from "@/common/components/toolbar/SortControl";
 import { getInitials } from "@/common/utils/getInitials";
 import UserProfileLink from "@/features/users/components/UserProfileLink";
 import { SortHeader } from "@/common/components/toolbar/SortHeader";
@@ -39,6 +40,12 @@ import {
   type PaginationProps,
 } from "../../../common/components/pagination/Pagination";
 
+const memberColumns = [
+  ["user.lastName", "Name"],
+  ["role", "Role"],
+  ["user.email", "Email"],
+  ["joinedAt", "Joined date"],
+];
 interface Props {
   canViewProfile?: (member: TeamMember) => boolean;
   permissions: TeamPermissions;
@@ -114,16 +121,20 @@ export default function MembersList({
   }
   return (
     <section className="list-fill flex flex-col h-full min-h-0 gap-6">
-      <div className="list-frame flex flex-1 min-h-0 min-w-0 rounded-xl border border-border bg-card shadow-panel overflow-hidden">
-        <Table scrollLabel="Team members table">
-          <TableHeader className="sticky top-0 z-30 bg-muted px-4 border-b border-border">
+      <div className="list-frame flex max-md:flex-col flex-1 min-h-0 min-w-0 rounded-xl border border-border bg-card shadow-panel overflow-hidden">
+        <div className="md:hidden p-2 border-b">
+          <SortControl
+            field={sort.split(",")[0]}
+            order={sort.endsWith(",asc") ? "asc" : "desc"}
+            options={memberColumns.map(([value, label]) => ({ label, value }))}
+            onFieldChange={handleSort}
+            onToggleOrder={() => handleSort(sort.split(",")[0])}
+          />
+        </div>
+        <Table className="max-md:block" scrollLabel="Team members table">
+          <TableHeader className="max-md:hidden sticky top-0 z-30 bg-muted px-4 border-b border-border">
             <TableRow>
-              {[
-                ["user.lastName", "Name"],
-                ["role", "Role"],
-                ["user.email", "Email"],
-                ["joinedAt", "Joined Date"],
-              ].map(([field, label]) => (
+              {memberColumns.map(([field, label]) => (
                 <SortHeader
                   key={field}
                   label={label}
@@ -140,11 +151,14 @@ export default function MembersList({
               )}
             </TableRow>
           </TableHeader>
-          <TableBody>
+          <TableBody className="max-md:block">
             {members.map((member) => {
               const role = member.teamRole ?? "MEMBER";
               return (
-                <TableRow key={member.id} className="hover:bg-accent/50">
+                <TableRow
+                  key={member.id}
+                  className="hover:bg-accent/50 max-md:grid max-md:grid-cols-[minmax(0,1fr)_auto] max-md:items-center max-md:gap-2 max-md:p-3 max-md:[&>td]:p-0"
+                >
                   <TableCell className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <Avatar className="h-8 w-8 ring-1 ring-border/60">
@@ -169,7 +183,7 @@ export default function MembersList({
                     </div>
                   </TableCell>
 
-                  <TableCell className="px-4 py-3">
+                  <TableCell className="px-4 py-3 max-md:row-start-3">
                     {role !== "OWNER" && permissions.canChangeRole ? (
                       <MemberRoleControl
                         teamKey={teamKey}
@@ -188,15 +202,16 @@ export default function MembersList({
                     )}
                   </TableCell>
 
-                  <TableCell className="px-4 py-3 text-sm text-muted-foreground">
+                  <TableCell className="px-4 py-3 text-sm text-muted-foreground max-md:col-span-2 max-md:row-start-2 max-md:whitespace-normal max-md:[overflow-wrap:anywhere]">
                     {member.email}
                   </TableCell>
-                  <TableCell className="px-4 py-3 text-sm text-muted-foreground">
+                  <TableCell className="px-4 py-3 text-sm text-muted-foreground max-md:col-span-2 max-md:row-start-4 max-md:text-xs">
+                    <span className="md:hidden">Joined </span>
                     {formatDate(member.joinedAt)}
                   </TableCell>
 
                   {canShowActions && (
-                    <TableCell className="px-4 py-3 text-right">
+                    <TableCell className="px-4 py-3 text-right max-md:row-start-1 max-md:col-start-2">
                       {member.teamRole !== "OWNER" &&
                         (permissions.canTransferOwnership ||
                           (permissions.canRemoveMember &&
@@ -207,7 +222,7 @@ export default function MembersList({
                                 aria-label={`Actions for ${member.firstName} ${member.lastName}`}
                                 size="sm"
                                 variant="ghost"
-                                className="h-8 w-8 rounded-full p-0"
+                                className="size-11 md:size-8 rounded-full p-0"
                               >
                                 <MoreHorizontal className="h-4 w-4" />
                               </Button>

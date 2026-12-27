@@ -1,3 +1,4 @@
+import { format, isValid } from "date-fns";
 import { isAxiosError } from "axios";
 import type { ReactNode } from "react";
 import {
@@ -347,7 +348,7 @@ function LogGroupHeader({ date }: { date: string }) {
   return (
     <div className="flex items-center gap-2.5">
       <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-        {formatDate(date)}
+        {date ? formatDate(date) : "Date unavailable"}
       </h3>
       <div className="h-px flex-1 bg-border/60" />
     </div>
@@ -543,7 +544,11 @@ function scopeMetadata({
 function groupByDate<T extends { occurredAt: string }>(items: T[]) {
   return Object.entries(
     items.reduce<Record<string, T[]>>((groups, item) => {
-      const key = new Date(item.occurredAt).toDateString();
+      const timestamp = new Date(item.occurredAt);
+      const key =
+        item.occurredAt && isValid(timestamp)
+          ? format(timestamp, "yyyy-MM-dd")
+          : "";
 
       if (!groups[key]) {
         groups[key] = [];

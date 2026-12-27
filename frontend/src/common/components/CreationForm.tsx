@@ -54,7 +54,10 @@ export default function CreationForm({
         data-slot="creation-form-body"
         className="min-h-0 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5"
       >
-        <fieldset disabled={pending} className="min-w-0 space-y-5">
+        <fieldset
+          disabled={pending}
+          className="min-w-0 space-y-5 [&_button[aria-haspopup]]:h-11 sm:[&_button[aria-haspopup]]:h-10 [&_button[aria-haspopup]]:border-input [&_.line-clamp-2]:line-clamp-1"
+        >
           {typeof children === "function" ? children(pending) : children}
         </fieldset>
       </div>

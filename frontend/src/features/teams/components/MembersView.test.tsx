@@ -1,3 +1,4 @@
+import userEvent from "@testing-library/user-event";
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import MembersView from "./MembersView";
@@ -49,14 +50,14 @@ describe("members page global viewing and recovery actions", () => {
       screen.queryByRole("button", { name: "Pending invites" }),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Transfer ownership" }),
+      screen.queryByRole("button", { name: "Manage" }),
     ).not.toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Add members" }),
     ).not.toBeInTheDocument();
   });
 
-  it("offers ownership recovery to a nonmember super admin without general membership actions", () => {
+  it("offers ownership recovery to a nonmember super admin without general membership actions", async () => {
     vi.mocked(getUserFromToken).mockReturnValue({
       role: "SUPER_ADMIN",
       exp: 9999999999,
@@ -70,18 +71,20 @@ describe("members page global viewing and recovery actions", () => {
     expect(
       screen.queryByRole("button", { name: "Pending invites" }),
     ).not.toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Transfer ownership" }),
-    ).toBeInTheDocument();
+
     expect(
       screen.queryByRole("button", { name: "Add members" }),
     ).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Manage" }));
     expect(
-      screen.queryByRole("button", { name: "Remove members" }),
+      screen.getByRole("menuitem", { name: "Transfer ownership" }),
+    ).toBeVisible();
+    expect(
+      screen.queryByRole("menuitem", { name: "Remove members" }),
     ).not.toBeInTheDocument();
   });
 
-  it("shows owner controls to an owner without a global admin role", () => {
+  it("shows owner controls to an owner without a global admin role", async () => {
     vi.mocked(getUserFromToken).mockReturnValue({
       role: "USER",
       exp: 9999999999,
@@ -91,17 +94,19 @@ describe("members page global viewing and recovery actions", () => {
       data: { userId: "owner", role: "OWNER" },
     } as ReturnType<typeof useTeamMe>);
     render(<MembersView />);
-    expect(
-      screen.getByRole("button", { name: "Transfer ownership" }),
-    ).toBeInTheDocument();
+
     expect(
       screen.getByRole("button", { name: "Pending invites" }),
     ).toBeVisible();
     expect(
       screen.getByRole("button", { name: "Add members" }),
     ).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Manage" }));
     expect(
-      screen.getByRole("button", { name: "Remove members" }),
+      screen.getByRole("menuitem", { name: "Transfer ownership" }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("menuitem", { name: "Remove members" }),
     ).toBeInTheDocument();
   });
 
@@ -121,7 +126,7 @@ describe("members page global viewing and recovery actions", () => {
       screen.queryByRole("button", { name: "Pending invites" }),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Transfer ownership" }),
+      screen.queryByRole("button", { name: "Manage" }),
     ).not.toBeInTheDocument();
   });
 });

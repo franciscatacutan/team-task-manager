@@ -16,7 +16,7 @@ export default function SearchBar({ search, searchChange, label }: Props) {
         placeholder={`${label}...`}
         value={search}
         onChange={(e) => searchChange(e.target.value)}
-        className="h-10 rounded-xl border-border/70 bg-background pl-9 shadow-none"
+        className="h-10 rounded-xl border-input bg-background pl-9 shadow-none"
       />
     </div>
   );

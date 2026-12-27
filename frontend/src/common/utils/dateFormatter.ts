@@ -3,7 +3,9 @@ import { parseISO } from "date-fns";
 export function formatDateTimeShort(date?: string | null) {
   if (!date) return "—";
 
-  return new Date(date).toLocaleString(undefined, {
+  const timestamp = new Date(date);
+  if (Number.isNaN(timestamp.getTime())) return "—";
+  return timestamp.toLocaleString(undefined, {
     month: "short",
     day: "numeric",
     year: "numeric",

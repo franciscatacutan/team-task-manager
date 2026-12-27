@@ -34,7 +34,7 @@ function AddMembersEditor({
   const users = useAvailableUsers(teamKey, { search: debouncedSearch });
   return (
     <MemberBatchDialog
-      name="Add member"
+      name="Add members"
       description="Invite a user and assign their role"
       onOpenChange={onOpenChange}
     >
