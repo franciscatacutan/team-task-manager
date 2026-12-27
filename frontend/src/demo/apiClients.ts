@@ -20,6 +20,10 @@ import {
 } from "./queries";
 import type { Task } from "@/features/tasks/types/task.types";
 import type { AddMembersInput } from "@/features/teams/types/team.types";
+import {
+  hasValidTaskDateOrder,
+  TASK_DATE_ORDER_ERROR,
+} from "@/features/tasks/types/createTaskSchema";
 import { canTransition } from "@/features/tasks/utils/taskTransitions";
 
 const storageKey = "ttm:portfolio:v1";
@@ -269,6 +273,12 @@ function dispatch(config: InternalAxiosRequestConfig) {
   if (section === "insights" && get) return insights(team, project, number, q);
   if (section !== "tasks") return fail();
   if (number === "assignees" && get) return page(team.members, q);
+  function validateTaskDates(task?: Task) {
+    const start = data.plannedStartDate ?? task?.plannedStartDay;
+    const due = data.plannedDueDate ?? task?.plannedDueDay;
+    if (start && due && !hasValidTaskDateOrder(start, due))
+      fail(TASK_DATE_ORDER_ERROR, 409);
+  }
   if (!number) {
     if (get)
       return page(
@@ -283,6 +293,7 @@ function dispatch(config: InternalAxiosRequestConfig) {
         q,
       );
     if (!post) return fail();
+    validateTaskDates();
     const task: Task = {
       ...data,
       taskNumber: project.tasks.length + 1,
@@ -312,6 +323,7 @@ function dispatch(config: InternalAxiosRequestConfig) {
   if (remove && !action)
     Object.assign(task, { deletedAt: now, deletedBy: visitor, readOnly: true });
   else if (patch && !action) {
+    validateTaskDates(task);
     Object.assign(task, data);
     task.plannedStartDay = task.plannedStartDate?.slice(0, 10);
     task.plannedDueDay = task.plannedDueDate?.slice(0, 10);
