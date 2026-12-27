@@ -23,7 +23,7 @@ export function visible(t: { deletedAt?: string | null }, q: Params) {
   );
 }
 export function page<T extends object>(rows: T[], q: Params) {
-  const { page = 0, size = 20, search = "" } = q;
+  const { search = "" } = q;
   const items = rows.filter((r) =>
     [
       "name",
@@ -70,12 +70,15 @@ export function page<T extends object>(rows: T[], q: Params) {
         (dir === "desc" ? -1 : 1),
     );
   }
+  const page = q.all ? 0 : (q.page ?? 0);
+  const size = q.all ? items.length : (q.size ?? 20);
   return {
-    content: items.slice(page * size, (page + 1) * size),
+    content: q.all ? items : items.slice(page * size, (page + 1) * size),
     page,
     size,
     totalElements: items.length,
-    totalPages: Math.ceil(items.length / size),
+    totalPages: q.all ? 1 : Math.ceil(items.length / size),
+    first: page === 0,
     last: (page + 1) * size >= items.length,
   };
 }
