@@ -50,7 +50,9 @@ export default function TopBar() {
               width={26}
               height={26}
             />
-            <span className="hidden sm:inline">Team Task Manager</span>
+            <span className="hidden sm:inline md:max-lg:hidden">
+              Team Task Manager
+            </span>
           </Link>
           <NavLink
             to="/my-work"

@@ -1,5 +1,6 @@
 import { SortControl } from "@/common/components/toolbar/SortControl";
 import { getInitials } from "@/common/utils/getInitials";
+import { USER_ROLE_LABEL } from "@/features/users/constants/user.constants";
 import UserProfileLink from "@/features/users/components/UserProfileLink";
 import { SortHeader } from "@/common/components/toolbar/SortHeader";
 import { useState } from "react";
@@ -120,9 +121,9 @@ export default function MembersList({
     );
   }
   return (
-    <section className="list-fill flex flex-col h-full min-h-0 gap-6">
-      <div className="list-frame flex max-md:flex-col flex-1 min-h-0 min-w-0 rounded-xl border border-border bg-card shadow-panel overflow-hidden">
-        <div className="md:hidden p-2 border-b">
+    <section className="@container list-fill flex flex-col h-full min-h-0 gap-6">
+      <div className="list-frame flex @max-3xl:flex-col flex-1 min-h-0 min-w-0 rounded-xl border border-border bg-card shadow-panel overflow-hidden">
+        <div className="@3xl:hidden p-2 border-b">
           <SortControl
             field={sort.split(",")[0]}
             order={sort.endsWith(",asc") ? "asc" : "desc"}
@@ -131,8 +132,8 @@ export default function MembersList({
             onToggleOrder={() => handleSort(sort.split(",")[0])}
           />
         </div>
-        <Table className="max-md:block" scrollLabel="Team members table">
-          <TableHeader className="max-md:hidden sticky top-0 z-30 bg-muted px-4 border-b border-border">
+        <Table className="@max-3xl:block" scrollLabel="Team members table">
+          <TableHeader className="@max-3xl:hidden sticky top-0 z-30 bg-muted px-4 border-b border-border">
             <TableRow>
               {memberColumns.map(([field, label]) => (
                 <SortHeader
@@ -151,13 +152,13 @@ export default function MembersList({
               )}
             </TableRow>
           </TableHeader>
-          <TableBody className="max-md:block">
+          <TableBody className="@max-3xl:block">
             {members.map((member) => {
               const role = member.teamRole ?? "MEMBER";
               return (
                 <TableRow
                   key={member.id}
-                  className="hover:bg-accent/50 max-md:grid max-md:grid-cols-[minmax(0,1fr)_auto] max-md:items-center max-md:gap-2 max-md:p-3 max-md:[&>td]:p-0"
+                  className="hover:bg-accent/50 @max-3xl:grid @max-md:grid-cols-[minmax(0,1fr)_auto] @md:@max-3xl:grid-cols-[minmax(0,1fr)_auto_auto] @max-3xl:items-center @max-3xl:gap-2 @max-3xl:p-3 @max-3xl:[&>td]:p-0"
                 >
                   <TableCell className="px-4 py-3">
                     <div className="flex items-center gap-3">
@@ -168,7 +169,7 @@ export default function MembersList({
                       </Avatar>
 
                       <div className="min-w-0">
-                        <div className="truncate font-medium text-foreground">
+                        <div className="truncate font-medium text-foreground @max-3xl:whitespace-normal @max-3xl:[overflow-wrap:anywhere]">
                           <UserProfileLink
                             user={member}
                             enabled={canViewProfile(member)}
@@ -176,14 +177,14 @@ export default function MembersList({
                         </div>
                         {member.globalRole && (
                           <div className="truncate text-xs text-muted-foreground">
-                            {member.globalRole}
+                            {USER_ROLE_LABEL[member.globalRole]}
                           </div>
                         )}
                       </div>
                     </div>
                   </TableCell>
 
-                  <TableCell className="px-4 py-3 max-md:row-start-3">
+                  <TableCell className="px-4 py-3 @max-md:row-start-3 @md:@max-3xl:row-start-1 @md:@max-3xl:col-start-2">
                     {role !== "OWNER" && permissions.canChangeRole ? (
                       <MemberRoleControl
                         teamKey={teamKey}
@@ -202,16 +203,16 @@ export default function MembersList({
                     )}
                   </TableCell>
 
-                  <TableCell className="px-4 py-3 text-sm text-muted-foreground max-md:col-span-2 max-md:row-start-2 max-md:whitespace-normal max-md:[overflow-wrap:anywhere]">
+                  <TableCell className="px-4 py-3 text-sm text-muted-foreground @max-md:col-span-2 @max-3xl:row-start-2 @max-3xl:whitespace-normal @max-3xl:[overflow-wrap:anywhere]">
                     {member.email}
                   </TableCell>
-                  <TableCell className="px-4 py-3 text-sm text-muted-foreground max-md:col-span-2 max-md:row-start-4 max-md:text-xs">
-                    <span className="md:hidden">Joined </span>
+                  <TableCell className="px-4 py-3 text-sm text-muted-foreground @max-md:col-span-2 @max-md:row-start-4 @md:@max-3xl:row-start-2 @md:@max-3xl:col-span-2 @md:@max-3xl:text-right @max-3xl:text-xs">
+                    <span className="@3xl:hidden">Joined </span>
                     {formatDate(member.joinedAt)}
                   </TableCell>
 
                   {canShowActions && (
-                    <TableCell className="px-4 py-3 text-right max-md:row-start-1 max-md:col-start-2">
+                    <TableCell className="px-4 py-3 text-right @max-3xl:row-start-1 @max-md:col-start-2 @md:@max-3xl:col-start-3">
                       {member.teamRole !== "OWNER" &&
                         (permissions.canTransferOwnership ||
                           (permissions.canRemoveMember &&
@@ -222,7 +223,7 @@ export default function MembersList({
                                 aria-label={`Actions for ${member.firstName} ${member.lastName}`}
                                 size="sm"
                                 variant="ghost"
-                                className="size-11 md:size-8 rounded-full p-0"
+                                className="size-11 @3xl:size-8 rounded-full p-0"
                               >
                                 <MoreHorizontal className="h-4 w-4" />
                               </Button>

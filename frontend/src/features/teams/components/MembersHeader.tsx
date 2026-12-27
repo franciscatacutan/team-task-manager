@@ -19,6 +19,15 @@ interface Props {
   permissions: TeamPermissions;
 }
 
+function directoryDescription(permissions: TeamPermissions) {
+  if (permissions.canAddMember && permissions.canChangeRole)
+    return "Manage team members and their roles.";
+  if (permissions.canAddMember) return "Add or remove team members.";
+  if (permissions.canTransferOwnership)
+    return "View team members or transfer ownership.";
+  return "View team members and their roles.";
+}
+
 export default function MembersHeader({
   teamKey,
   setRemoveMembersOpen,
@@ -39,7 +48,7 @@ export default function MembersHeader({
             Members
           </h1>
           <p className="text-sm text-muted-foreground">
-            Manage team roles, ownership, and membership.
+            {directoryDescription(permissions)}
           </p>
         </div>
 

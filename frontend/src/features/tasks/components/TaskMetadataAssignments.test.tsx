@@ -76,6 +76,27 @@ function mount(value = task, access = permissions) {
   );
 }
 beforeEach(() => vi.resetAllMocks());
+it.each([
+  ["2026-12-27T12:00:00", "Dec 27, 2026"],
+  [null, "-"],
+] as const)(
+  "shows the completion date separately from the planned deadline (%s)",
+  (actualCompletionDate, expected) => {
+    mount({
+      ...task,
+      status: actualCompletionDate ? "DONE" : "TODO",
+      plannedDueDay: "2026-12-30",
+      actualCompletionDate,
+    });
+    expect(
+      screen.getByText("Completed on").nextElementSibling,
+    ).toHaveTextContent(expected);
+    expect(
+      screen.getByText("Planned Due Date").nextElementSibling,
+    ).toHaveTextContent("Dec 30, 2026");
+  },
+);
+
 describe("task metadata support removal", () => {
   it("sends a null support relationship from the clear choice", async () => {
     vi.mocked(assignSupportUser).mockResolvedValue({

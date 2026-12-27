@@ -1,3 +1,4 @@
+import { useIsMobile } from "@/common/hooks/useIsMobile";
 import UserProfileLink from "./UserProfileLink";
 import { canLinkProfile } from "../utils/profileNavigation";
 import { canEditUser } from "../utils/userPermissions";
@@ -30,7 +31,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { USER_ROLE_LABEL, USER_ROLE_STYLES } from "../constants/user.constants";
+import {
+  USER_SORT_COLUMNS,
+  USER_ROLE_LABEL,
+  USER_ROLE_STYLES,
+} from "../constants/user.constants";
 
 interface Props {
   users: User[];
@@ -52,12 +57,15 @@ interface Props {
   hasActiveFilters: boolean;
 }
 
-const SORT_COLUMNS = [
-  ["firstName", "First Name"],
-  ["lastName", "Last Name"],
-  ["email", "Email"],
-  ["role", "Global Role"],
-];
+function roleBadge(user: User) {
+  return (
+    <div
+      className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${USER_ROLE_STYLES[user.role]}`}
+    >
+      {USER_ROLE_LABEL[user.role]}
+    </div>
+  );
+}
 
 export default function UsersList({
   users,
@@ -76,6 +84,101 @@ export default function UsersList({
   sortOrder,
   onSort,
 }: Props) {
+  const mobile = useIsMobile();
+  function actions(user: User) {
+    if (
+      !currentUser ||
+      user.id === currentUser.id ||
+      !canEditUser(currentUser, user)
+    )
+      return null;
+    return (
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            aria-label={`Actions for ${user.firstName} ${user.lastName}`}
+            size="sm"
+            variant="ghost"
+            className="size-11 md:size-8 rounded-full p-0"
+          >
+            <MoreHorizontal className="h-4 w-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-fit">
+          {!user.archivedAt && (
+            <>
+              <DropdownMenuItem
+                onClick={() => {
+                  editUser(user);
+                  onEditUser();
+                }}
+                className="text-muted-foreground"
+              >
+                <PencilLine className="h-3.5 w-3.5" />
+                Edit User
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+
+              <DropdownMenuItem
+                onClick={() => {
+                  resetPassword(user);
+                  onResetPassword();
+                }}
+                className="text-muted-foreground"
+              >
+                <KeyRound className="h-3.5 w-3.5" />
+                Reset password
+              </DropdownMenuItem>
+            </>
+          )}
+          {onAccountLifecycle && (
+            <>
+              {!user.archivedAt && <DropdownMenuSeparator />}
+              <DropdownMenuItem
+                variant={user.archivedAt ? "default" : "destructive"}
+                onSelect={() => onAccountLifecycle(user)}
+              >
+                {user.archivedAt ? <ArchiveRestore /> : <Archive />}
+                {user.archivedAt ? "Restore user" : "Archive user"}
+              </DropdownMenuItem>
+            </>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+  }
+  if (mobile && isLoading) return <p role="status">Loading users…</p>;
+  if (mobile && users.length)
+    return (
+      <ul
+        aria-label="Users"
+        className="list-frame divide-y rounded-xl border border-border bg-card text-sm shadow-panel"
+      >
+        {users.map((user) => (
+          <li
+            key={user.id}
+            className="flex items-start justify-between gap-2 p-3"
+          >
+            <div className="min-w-0 space-y-1.5 [overflow-wrap:anywhere]">
+              <UserProfileLink
+                user={user}
+                enabled={canLinkProfile(currentUser, user.id)}
+              />
+              <p className="text-xs text-muted-foreground">{user.email}</p>
+              <div className="flex flex-wrap items-center gap-2">
+                {roleBadge(user)}
+                {user.archivedAt && (
+                  <span className="text-xs font-medium text-muted-foreground">
+                    Archived
+                  </span>
+                )}
+              </div>
+            </div>
+            {actions(user)}
+          </li>
+        ))}
+      </ul>
+    );
   return (
     <>
       {isLoading ? (
@@ -84,7 +187,7 @@ export default function UsersList({
             <Table scrollLabel="Users table">
               <TableHeader className="sticky top-0 z-10 bg-muted border-b border-border">
                 <TableRow className="hover:bg-transparent">
-                  {SORT_COLUMNS.map(([field, label]) => (
+                  {USER_SORT_COLUMNS.map(({ value: field, label }) => (
                     <TableHead key={field} className="px-4 py-3">
                       <span className="inline-flex items-center gap-2">
                         {label}
@@ -98,7 +201,7 @@ export default function UsersList({
               <TableBody>
                 {Array.from({ length: 10 }).map((_, index) => (
                   <TableRow key={index} className="hover:bg-transparent">
-                    {SORT_COLUMNS.map(([key]) => (
+                    {USER_SORT_COLUMNS.map(({ value: key }) => (
                       <TableCell key={key} className="px-4 py-4">
                         <div className="h-4 w-40 animate-pulse rounded-md bg-muted" />
                       </TableCell>
@@ -115,11 +218,11 @@ export default function UsersList({
             <Table scrollLabel="Users table">
               <TableHeader className="sticky top-0 z-10 bg-muted border-b border-border">
                 <TableRow className="hover:bg-transparent">
-                  {SORT_COLUMNS.map(([field, label]) => (
+                  {USER_SORT_COLUMNS.map(({ value: field, label }) => (
                     <SortHeader
                       key={field}
                       label={label}
-                      field={field as SortField}
+                      field={field}
                       sortField={sortField}
                       order={sortOrder}
                       onSort={onSort}
@@ -133,11 +236,6 @@ export default function UsersList({
 
               <TableBody>
                 {users.map((user) => {
-                  const canManageUser =
-                    currentUser &&
-                    user.id !== currentUser.id &&
-                    canEditUser(currentUser, user);
-
                   return (
                     <TableRow
                       key={user.id}
@@ -169,80 +267,11 @@ export default function UsersList({
                       </TableCell>
 
                       <TableCell className="px-4 py-3">
-                        <div
-                          className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${USER_ROLE_STYLES[user.role]}`}
-                        >
-                          {USER_ROLE_LABEL[user.role]}
-                        </div>
+                        {roleBadge(user)}
                       </TableCell>
 
                       <TableCell className="px-5 py-3">
-                        {canManageUser && (
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                              <Button
-                                aria-label={`Actions for ${user.firstName} ${user.lastName}`}
-                                size="sm"
-                                variant="ghost"
-                                className="h-8 w-8 rounded-full p-0"
-                              >
-                                <MoreHorizontal className="h-4 w-4" />
-                              </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className="w-fit">
-                              {!user.archivedAt && (
-                                <>
-                                  <DropdownMenuItem
-                                    onClick={() => {
-                                      editUser(user);
-                                      onEditUser();
-                                    }}
-                                    className="text-muted-foreground"
-                                  >
-                                    <PencilLine className="h-3.5 w-3.5" />
-                                    Edit User
-                                  </DropdownMenuItem>
-                                  <DropdownMenuSeparator />
-
-                                  <DropdownMenuItem
-                                    onClick={() => {
-                                      resetPassword(user);
-                                      onResetPassword();
-                                    }}
-                                    className="text-muted-foreground"
-                                  >
-                                    <KeyRound className="h-3.5 w-3.5" />
-                                    Reset password
-                                  </DropdownMenuItem>
-                                </>
-                              )}
-                              {onAccountLifecycle && (
-                                <>
-                                  {!user.archivedAt && (
-                                    <DropdownMenuSeparator />
-                                  )}
-                                  <DropdownMenuItem
-                                    variant={
-                                      user.archivedAt
-                                        ? "default"
-                                        : "destructive"
-                                    }
-                                    onSelect={() => onAccountLifecycle(user)}
-                                  >
-                                    {user.archivedAt ? (
-                                      <ArchiveRestore />
-                                    ) : (
-                                      <Archive />
-                                    )}
-                                    {user.archivedAt
-                                      ? "Restore user"
-                                      : "Archive user"}
-                                  </DropdownMenuItem>
-                                </>
-                              )}
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                        )}
+                        {actions(user)}
                       </TableCell>
                     </TableRow>
                   );

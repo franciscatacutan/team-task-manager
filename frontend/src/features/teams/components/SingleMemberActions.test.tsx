@@ -179,6 +179,14 @@ function Directory({
   );
 }
 
+it("labels visible account roles without filling in hidden roles", async () => {
+  members = [{ ...owner, globalRole: "SUPER_ADMIN" }, first];
+  mount(<Directory />);
+  expect(await screen.findByText("Super Admin")).toBeVisible();
+  expect(screen.queryByText("USER")).toBeNull();
+  expect(screen.queryByText("User")).toBeNull();
+});
+
 describe("single removal safeguards", () => {
   it("locks duplicate submissions and every dismissal until the request settles", async () => {
     const request = deferred<RemoveMembersResult>();

@@ -51,6 +51,8 @@ export function page<T extends object>(rows: T[], q: Params) {
             assignee: "assignedUser",
             support: "supportUser",
             role: "teamRole",
+            "user.lastName": "lastName",
+            "user.email": "email",
           } as Record<string, string>
         )[key] ?? key,
       );

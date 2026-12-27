@@ -35,7 +35,11 @@ function AddMembersEditor({
   return (
     <MemberBatchDialog
       name="Add members"
-      description="Invite a user and assign their role"
+      description={
+        canAssignAdmin
+          ? "Select existing users and choose their team roles."
+          : "Select existing users to add as members."
+      }
       onOpenChange={onOpenChange}
     >
       {(onPendingChange) => (

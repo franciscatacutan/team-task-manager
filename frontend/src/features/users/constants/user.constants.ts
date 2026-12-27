@@ -1,6 +1,5 @@
 import type { SortField } from "@/common/types/sort.types";
 import type { UserRole } from "../types/userRole";
-import { BASE_SORT_OPTIONS } from "@/common/constants/sort.constants";
 
 export const USER_ROLE_LABEL: Record<UserRole, string> = {
   USER: "User",
@@ -14,7 +13,14 @@ export const USER_ROLE_STYLES: Record<UserRole, string> = {
   USER: "bg-muted text-quiet border-border",
 };
 
+export const USER_SORT_COLUMNS = [
+  { label: "First name", value: "firstName" },
+  { label: "Last name", value: "lastName" },
+  { label: "Email", value: "email" },
+  { label: "Global role", value: "role" },
+] as const;
+
 export const USER_LIST_SORT_OPTIONS: { label: string; value: SortField }[] = [
-  ...BASE_SORT_OPTIONS,
-  { label: "Role", value: "role" },
+  { label: "Created", value: "createdAt" },
+  ...USER_SORT_COLUMNS,
 ];

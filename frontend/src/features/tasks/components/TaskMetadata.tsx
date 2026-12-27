@@ -317,7 +317,7 @@ export default function TaskMetadata({
           }
         />
         <Row
-          label="Actual Due Date"
+          label="Completed on"
           value={
             <span className="flex w-fit max-w-full flex-wrap items-center rounded-lg bg-muted/25 px-3 py-2 text-left text-muted-foreground">
               <CalendarIcon className="mr-2 h-4 w-4" />

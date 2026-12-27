@@ -56,6 +56,7 @@ const privileged: User = {
   ...peer,
   id: "super",
   firstName: "Privileged",
+  email: "privileged@example.test",
   role: "SUPER_ADMIN",
 };
 const date = "2026-11-05T00:00:00Z";
@@ -346,6 +347,30 @@ describe("directory entry points and profile failures", () => {
       ).toBeVisible();
     },
   );
+  it("keeps profile links and permitted actions in compact user rows", async () => {
+    vi.stubGlobal("matchMedia", () => ({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+    state.viewer.role = "ADMIN";
+    mount("/users");
+    expect(screen.getByRole("list", { name: "Users" })).toBeVisible();
+    expect(screen.queryByRole("table")).toBeNull();
+    expect(peerLink()).toHaveTextContent("Peer Person");
+    expect(screen.getByText(peer.email)).toBeVisible();
+    expect(
+      screen.queryByRole("button", { name: "Actions for Privileged Person" }),
+    ).toBeNull();
+    expect(
+      screen.queryByRole("button", { name: "Actions for Viewer Person" }),
+    ).toBeNull();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Actions for Peer Person" }),
+    );
+    await userEvent.click(screen.getByRole("menuitem", { name: "Edit User" }));
+    expect(state.edit).toHaveBeenCalledExactlyOnceWith(peer);
+  });
   it("keeps directory edit/reset actions separate from navigation", async () => {
     state.viewer.role = "ADMIN";
     mount("/users");

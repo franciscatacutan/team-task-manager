@@ -28,7 +28,27 @@ export default function UsersHeader({ users }: Props) {
           </p>
         </div>
 
-        <div className="flex-1 grid gap-3 sm:grid-cols-3">
+        <div className="border-t pt-3 sm:hidden">
+          <p className="mb-2 text-xs text-muted-foreground">On this page</p>
+          <dl className="grid grid-cols-3 gap-2 text-xs text-muted-foreground">
+            {[
+              ["Users", users.length],
+              ["Admins", countByRole(users, "ADMIN")],
+              ["Super admins", countByRole(users, "SUPER_ADMIN")],
+            ].map(([label, count]) => (
+              <div
+                key={label}
+                className="flex flex-col-reverse justify-end gap-1"
+              >
+                <dt>{label}</dt>
+                <dd className="font-semibold text-base text-foreground">
+                  {count}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="hidden flex-1 gap-3 sm:grid sm:grid-cols-3">
           <Card
             size="sm"
             className="border-border/60 bg-background/95 shadow-panel"
