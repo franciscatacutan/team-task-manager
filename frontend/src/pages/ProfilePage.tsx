@@ -228,10 +228,12 @@ export default function ProfilePage() {
         <section className="list-fill flex min-h-0 h-full flex-col gap-3 rounded-2xl border border-border/60 bg-background p-5 shadow-xs">
           <div className="flex items-center justify-between gap-4">
             <div className="space-y-1">
-              <div className="text-lg">Teams</div>
+              <div className="text-lg">{isSelf ? "Your teams" : "Teams"}</div>
 
               <p className="text-sm text-muted-foreground">
-                Current workspaces you both belong to.
+                {isSelf
+                  ? "Workspaces you belong to."
+                  : "Current workspaces you both belong to."}
               </p>
             </div>
 

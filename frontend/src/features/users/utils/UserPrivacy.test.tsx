@@ -72,7 +72,7 @@ describe("viewer-aware profile UI", () => {
     header(limited);
     expect(screen.getByText("Teammate Person")).toBeInTheDocument();
     expect(screen.getByText(limited.email)).toBeInTheDocument();
-    expect(screen.queryByText("Global Access")).not.toBeInTheDocument();
+    expect(screen.queryByText("Account role")).not.toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Edit Profile" }),
     ).not.toBeInTheDocument();
@@ -80,7 +80,7 @@ describe("viewer-aware profile UI", () => {
   it("retains disclosed global-role badges", () => {
     header({ ...limited, role: "SUPER_ADMIN" });
     expect(screen.getByText("Super Admin")).toBeInTheDocument();
-    expect(screen.getByText("Global Access")).toBeInTheDocument();
+    expect(screen.getByText("Account role")).toBeInTheDocument();
   });
   it("never treats a limited teammate profile as editable", () => {
     expect(canEditUser(viewer, limited)).toBe(false);
@@ -123,7 +123,7 @@ describe("viewer-aware profile UI", () => {
   it("renders an authorized limited profile without edit controls", () => {
     profilePage();
     expect(screen.getByText(limited.email)).toBeInTheDocument();
-    expect(screen.queryByText("Global Access")).not.toBeInTheDocument();
+    expect(screen.queryByText("Account role")).not.toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Edit Profile" }),
     ).not.toBeInTheDocument();

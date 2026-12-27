@@ -53,9 +53,9 @@ export function DeleteTeam({ teamKey, teamName, onTeamDeleted }: Props) {
         <Button
           aria-label="Archive team"
           variant="ghost"
-          className=" hover:text-destructive hover:bg-destructive/10"
+          className="h-11 sm:h-9 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
         >
-          <Archive className="h-4 w-4" />
+          <Archive className="h-4 w-4" /> Archive team
         </Button>
       </AlertDialogTrigger>
 

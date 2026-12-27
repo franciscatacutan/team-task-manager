@@ -223,7 +223,7 @@ describe("conservative profile links", () => {
         await screen.findByRole("heading", { name: "Peer Person" }),
       ).toBeVisible();
       expect(screen.getByText(peer.email)).toBeVisible();
-      expect(screen.queryByText("Global Access")).not.toBeInTheDocument();
+      expect(screen.queryByText("Account role")).not.toBeInTheDocument();
       expect(
         screen.queryByRole("button", { name: "Edit Profile" }),
       ).not.toBeInTheDocument();
