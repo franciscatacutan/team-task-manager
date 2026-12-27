@@ -32,21 +32,14 @@ export default function TaskContent({
         permissions={permissions}
         onTaskDeleted={onTaskDeleted}
       />
-      <div
-        className={cn(
-          "flex-1 min-h-0 bg-muted/10",
-          page && "px-4 py-4 sm:px-6 sm:py-5",
-        )}
-      >
+      <div className="min-h-0 flex-1 overflow-y-auto [container-type:size] bg-muted/10 px-4 py-4 sm:px-6 sm:py-5">
         <div
           className={cn(
-            "flex h-full min-h-0 flex-col xl:grid xl:grid-cols-[minmax(0,1fr)_18rem] xl:gap-4",
-            page
-              ? "mx-auto max-w-6xl"
-              : "overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 xl:overflow-hidden",
+            "grid gap-4 [overflow-wrap:anywhere] xl:grid-cols-[minmax(0,1fr)_18rem]",
+            page && "mx-auto max-w-6xl",
           )}
         >
-          <div className="order-2 flex min-h-0 flex-col gap-4 xl:order-1">
+          <div className="order-2 min-w-0 space-y-4 xl:order-1">
             <TaskDescription
               teamKey={teamKey}
               projectKey={projectKey}
@@ -64,10 +57,9 @@ export default function TaskContent({
               teamKey={teamKey}
               projectKey={projectKey}
               taskNumber={task.taskNumber}
-              className="min-h-[22rem] xl:min-h-0 xl:flex-1"
             />
           </div>
-          <aside className="order-1 xl:order-2 xl:min-h-0 xl:overflow-y-auto">
+          <aside className="order-1 min-w-0 xl:order-2">
             <TaskMetadata
               task={task}
               teamKey={teamKey}

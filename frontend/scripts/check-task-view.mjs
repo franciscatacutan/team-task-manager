@@ -143,6 +143,17 @@ try {
         path: resolve(process.env.TTM_TEST_SCREENSHOTS, name),
       });
   }
+  async function checkShortHistory(container) {
+    await page.setViewportSize({ width: 1366, height: 720 });
+    const history = container.getByRole("region", { name: "Task history" });
+    await history.scrollIntoViewIfNeeded();
+    await history.getByText("Page comment", { exact: true }).waitFor();
+    assert.ok((await history.boundingBox()).height >= 200, "History collapsed");
+    await container.getByRole("combobox", { name: "Activity order" }).focus();
+    await page.keyboard.press("Tab");
+    assert.ok(await history.evaluate((el) => el === document.activeElement));
+    await page.setViewportSize({ width: 1440, height: 1000 });
+  }
   async function editName(container, name) {
     await container
       .getByRole("button", { name: "Edit name", exact: true })
@@ -160,6 +171,7 @@ try {
   await page.getByRole("button", { name: "Post", exact: true }).click();
   await page.getByText("Page comment", { exact: true }).waitFor();
   await screenshot("phase2j1-task-page-desktop.png");
+  await checkShortHistory(page);
   await page.goto(projectUrl);
   await page
     .getByRole("button", {
@@ -177,6 +189,7 @@ try {
     0,
   );
   await dialog.getByText("Page comment", { exact: true }).waitFor();
+  await checkShortHistory(dialog);
   await editName(dialog, "Renamed from dialog");
   await dialog.getByPlaceholder("Write a comment...").fill("Unsent draft");
   await screenshot("phase2j1-task-dialog-desktop.png");
