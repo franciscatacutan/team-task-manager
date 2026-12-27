@@ -12,7 +12,10 @@ export const getNotifications = async (
   params: NotificationInboxParams,
   signal?: AbortSignal,
 ): Promise<PageResponse<AppNotification>> => {
-  const response = await apiClient.get("/notifications", { params, signal });
+  const response = await apiClient.get<PageResponse<AppNotification>>(
+    "/notifications",
+    { params, signal },
+  );
   return response.data;
 };
 
@@ -28,7 +31,7 @@ export const getUnreadNotificationCount = async (
 export const markNotificationRead = async (
   notificationId: string,
 ): Promise<AppNotification> => {
-  const response = await apiClient.patch(
+  const response = await apiClient.patch<AppNotification>(
     `/notifications/${notificationId}/read`,
   );
   return response.data;
