@@ -1,4 +1,4 @@
-import type { DeletedFilter } from "../../../common/types/deletedFilter.types";
+import type { DeletedFilter } from "@/common/types/deletedFilter.types";
 
 import type { ProjectStatus } from "./project.types";
 

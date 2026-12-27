@@ -63,7 +63,7 @@ vi.mock("../hooks/useAvailableUsers", () => ({
     refetch: state.refetch,
   }),
 }));
-vi.mock("../../../common/components/MultiUserSelector", () => ({
+vi.mock("@/common/components/MultiUserSelector", () => ({
   default: ({
     users,
     selectedUsers,
@@ -104,7 +104,7 @@ vi.mock("../../../common/components/MultiUserSelector", () => ({
     </fieldset>
   ),
 }));
-vi.mock("../../../components/ui/select", () => ({
+vi.mock("@/components/ui/select", () => ({
   Select: ({
     value,
     onValueChange,

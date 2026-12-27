@@ -22,7 +22,7 @@ vi.mock("react-router", () => ({
 vi.mock("../hooks/useTask", () => ({
   useTask: () => ({ data: state.task, isLoading: state.loading }),
 }));
-vi.mock("../../teams/hooks/useTeamMe", () => ({
+vi.mock("@/features/teams/hooks/useTeamMe", () => ({
   useTeamMe: () => ({ data: { userId: "owner", role: "OWNER" } }),
 }));
 vi.mock("@/features/auth/hooks/useAuth", () => ({

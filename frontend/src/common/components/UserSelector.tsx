@@ -4,8 +4,8 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "../../components/ui/popover";
-import { cn } from "../../lib/utils";
+} from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
 import {
   Command,
   CommandEmpty,
@@ -13,10 +13,10 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "../../components/ui/command";
-import { Button } from "../../components/ui/button";
+} from "@/components/ui/command";
+import { Button } from "@/components/ui/button";
 import { useState, type ComponentProps } from "react";
-import { Avatar, AvatarFallback } from "../../components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 export interface SelectorUser {
   id: string;

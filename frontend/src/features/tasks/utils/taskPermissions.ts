@@ -1,6 +1,6 @@
-import { resolveRoles } from "../../../common/utils/roleHelpers";
-import type { NullableTeamRole } from "../../teams/types/team.types";
-import type { UserRole } from "../../users/types/userRole.types";
+import { resolveRoles } from "@/common/utils/roleHelpers";
+import type { NullableTeamRole } from "@/features/teams/types/team.types";
+import type { UserRole } from "@/features/users/types/userRole.types";
 
 export interface TaskPermissions {
   canEditTaskDetails: boolean;

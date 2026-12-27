@@ -1,23 +1,23 @@
 import { useRef, useState } from "react";
 import { ListTodo, Plus } from "lucide-react";
 import { Link, NavLink } from "react-router";
-import { Button } from "../components/ui/button";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "../components/ui/dropdown-menu";
+} from "@/components/ui/dropdown-menu";
 
-import { useAuth } from "../features/auth/hooks/useAuth";
+import { useAuth } from "@/features/auth/hooks/useAuth";
 
 import UserMenu from "./UserMenu";
-import { useWorkspaceContext } from "../common/hooks/useWorkspaceContext";
-import { CreateProjectModal } from "../features/projects/components/CreateProjectModal";
-import { CreateTaskModal } from "../features/tasks/components/CreateTaskModal";
-import { CreateTeamModal } from "../features/teams/components/CreateTeamModal";
-import AppBreadcrumbs from "../common/components/AppBreadcrumbs";
-import NotificationCenter from "../features/notifications/components/NotificationCenter";
+import { useWorkspaceContext } from "@/common/hooks/useWorkspaceContext";
+import { CreateProjectModal } from "@/features/projects/components/CreateProjectModal";
+import { CreateTaskModal } from "@/features/tasks/components/CreateTaskModal";
+import { CreateTeamModal } from "@/features/teams/components/CreateTeamModal";
+import AppBreadcrumbs from "@/common/components/AppBreadcrumbs";
+import NotificationCenter from "@/features/notifications/components/NotificationCenter";
 
 export default function TopBar() {
   const { logout, isLoggingOut } = useAuth();

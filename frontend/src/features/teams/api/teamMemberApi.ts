@@ -1,7 +1,7 @@
-import { apiClient } from "../../../api/apiClients";
-import type { BaseQueryParams } from "../../../common/types/baseQuery.types";
-import type { PageResponse } from "../../../common/types/pageResponse.types";
-import type { UserIdentity } from "../../users/types/user.types";
+import { apiClient } from "@/api/apiClients";
+import type { BaseQueryParams } from "@/common/types/baseQuery.types";
+import type { PageResponse } from "@/common/types/pageResponse.types";
+import type { UserIdentity } from "@/features/users/types/user.types";
 import type {
   AddMembersInput,
   AddMembersResult,

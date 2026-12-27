@@ -1,6 +1,6 @@
 import { Navigate } from "react-router";
 import type { JSX } from "react/jsx-dev-runtime";
-import { useAuth } from "../features/auth/hooks/useAuth";
+import { useAuth } from "@/features/auth/hooks/useAuth";
 
 type Props = {
   children: JSX.Element;

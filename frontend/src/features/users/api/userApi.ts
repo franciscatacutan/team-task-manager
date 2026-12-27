@@ -1,5 +1,5 @@
-import { apiClient } from "../../../api/apiClients";
-import { authStorage } from "../../auth/utils/authStorage";
+import { apiClient } from "@/api/apiClients";
+import { authStorage } from "@/features/auth/utils/authStorage";
 import type { UserRole } from "../types/userRole.types";
 import type {
   User,

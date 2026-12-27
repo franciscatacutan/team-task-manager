@@ -1,13 +1,13 @@
 import type { ActivityQueryParams } from "@/common/types/activity.types";
 import { isAxiosError } from "axios";
-import { apiClient } from "../../../api/apiClients";
-import type { BaseQueryParams } from "../../../common/types/baseQuery.types";
-import type { DeletedFilter } from "../../../common/types/deletedFilter.types";
+import { apiClient } from "@/api/apiClients";
+import type { BaseQueryParams } from "@/common/types/baseQuery.types";
+import type { DeletedFilter } from "@/common/types/deletedFilter.types";
 import type {
   ObservabilityAuditLog,
   ObservabilitySystemEvent,
-} from "../../../common/types/observability.types";
-import type { PageResponse } from "../../../common/types/pageResponse.types";
+} from "@/common/types/observability.types";
+import type { PageResponse } from "@/common/types/pageResponse.types";
 import type { ProjectInsights } from "../types/projectInsights.types";
 import type { CreateProjectInput } from "../types/createProjectSchema";
 import type {

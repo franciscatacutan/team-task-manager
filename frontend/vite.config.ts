@@ -36,8 +36,7 @@ export default defineConfig(({ mode, command }) => {
         ...(demo
           ? {
               "@/api/apiClients": demoModule("apiClients.ts"),
-              "../../../api/apiClients": demoModule("apiClients.ts"),
-              "./features/auth/context/AuthProvider":
+              "@/features/auth/context/AuthProvider":
                 demoModule("AuthProvider.tsx"),
             }
           : {}),

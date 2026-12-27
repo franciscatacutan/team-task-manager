@@ -1,4 +1,4 @@
-import type { UserRole } from "../../features/users/types/userRole.types";
+import type { UserRole } from "@/features/users/types/userRole.types";
 
 export function getBasePermissions(globalRole?: UserRole) {
   const isSuperAdmin = globalRole === "SUPER_ADMIN";

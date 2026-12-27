@@ -12,7 +12,7 @@ vi.mock("../api/taskApi", () => ({
   updateTask: vi.fn(),
   updateTaskStatus: vi.fn(),
 }));
-vi.mock("../../teams/components/TeamMemberSelector", () => ({
+vi.mock("@/features/teams/components/TeamMemberSelector", () => ({
   default: ({
     placeholder,
     onChange,

@@ -12,8 +12,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "../../../components/ui/table";
-import { formatDate } from "../../../common/utils/dateFormatter";
+} from "@/components/ui/table";
+import { formatDate } from "@/common/utils/dateFormatter";
 import {
   TaskStatusLabel,
   TaskStatusStyles,

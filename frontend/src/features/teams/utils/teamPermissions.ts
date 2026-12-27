@@ -1,5 +1,5 @@
-import { resolveRoles } from "../../../common/utils/roleHelpers";
-import type { UserRole } from "../../users/types/userRole.types";
+import { resolveRoles } from "@/common/utils/roleHelpers";
+import type { UserRole } from "@/features/users/types/userRole.types";
 import type { NullableTeamRole } from "../types/team.types";
 
 export interface TeamPermissions {

@@ -5,18 +5,18 @@ import {
   useSearchParams,
 } from "react-router";
 import { useState } from "react";
-import { useDebounce } from "../../../common/hooks/useDebounce";
+import { useDebounce } from "@/common/hooks/useDebounce";
 import { useProjects } from "../hooks/useProjects";
 import { CreateProjectModal } from "./CreateProjectModal";
 import { ProjectsHeader } from "./ProjectsHeader";
 import {
   DELETED_FILTER,
   type DeletedFilter,
-} from "../../../common/types/deletedFilter.types";
-import { useTeamMe } from "../../teams/hooks/useTeamMe";
+} from "@/common/types/deletedFilter.types";
+import { useTeamMe } from "@/features/teams/hooks/useTeamMe";
 import { getProjectPermissions } from "../utils/projectPermissions";
-import { getUserFromToken } from "../../users/api/userApi";
-import { Pagination } from "../../../common/components/pagination/Pagination";
+import { getUserFromToken } from "@/features/users/api/userApi";
+import { Pagination } from "@/common/components/pagination/Pagination";
 import ProjectsBoard from "./ProjectsBoard";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AlertCircle, LayoutGrid, LayoutList, RefreshCw } from "lucide-react";

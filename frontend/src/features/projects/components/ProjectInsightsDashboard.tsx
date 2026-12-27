@@ -12,14 +12,9 @@ import {
   TimerReset,
 } from "lucide-react";
 
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "../../../components/ui/card";
-import { formatDate } from "../../../common/utils/dateFormatter";
-import { cn } from "../../../lib/utils";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { formatDate } from "@/common/utils/dateFormatter";
+import { cn } from "@/lib/utils";
 import type { ProjectInsights } from "../types/projectInsights.types";
 import {
   ProjectStatusLabel,

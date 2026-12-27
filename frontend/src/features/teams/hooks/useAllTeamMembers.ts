@@ -1,6 +1,6 @@
 import { queryKeys } from "@/common/query/queryKeys";
 import { useQuery } from "@tanstack/react-query";
-import type { PageResponse } from "../../../common/types/pageResponse.types";
+import type { PageResponse } from "@/common/types/pageResponse.types";
 import { getTeamMembers } from "../api/teamMemberApi";
 import type { TeamMember } from "../types/team.types";
 

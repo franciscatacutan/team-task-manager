@@ -2,8 +2,8 @@ import { getInitials } from "@/common/utils/getInitials";
 import { useMemo, useState, type ComponentPropsWithoutRef } from "react";
 import { Check, ChevronsUpDown, Users, X } from "lucide-react";
 
-import { Avatar, AvatarFallback } from "../../components/ui/avatar";
-import { Badge } from "../../components/ui/badge";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import {
   Command,
   CommandEmpty,
@@ -11,14 +11,14 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "../../components/ui/command";
+} from "@/components/ui/command";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "../../components/ui/popover";
-import { cn } from "../../lib/utils";
-import type { UserIdentity } from "../../features/users/types/user.types";
+} from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import type { UserIdentity } from "@/features/users/types/user.types";
 
 interface Props extends Pick<
   ComponentPropsWithoutRef<"div">,

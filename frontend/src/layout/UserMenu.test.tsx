@@ -3,7 +3,7 @@ import { MemoryRouter } from "react-router";
 import { expect, it, vi } from "vitest";
 import UserMenu from "./UserMenu";
 
-vi.mock("../features/auth/hooks/useCurrentUser", () => ({
+vi.mock("@/features/auth/hooks/useCurrentUser", () => ({
   useCurrentUser: () => ({ data: { firstName: "Avery", lastName: "Brooks" } }),
 }));
 

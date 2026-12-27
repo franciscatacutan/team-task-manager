@@ -6,10 +6,10 @@ import { SortHeader } from "@/common/components/toolbar/SortHeader";
 import { useState } from "react";
 import { MoreHorizontal } from "lucide-react";
 
-import { formatDate } from "../../../common/utils/dateFormatter";
+import { formatDate } from "@/common/utils/dateFormatter";
 
-import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
-import { Button } from "../../../components/ui/button";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 
 import {
   DropdownMenu,
@@ -17,7 +17,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "../../../components/ui/dropdown-menu";
+} from "@/components/ui/dropdown-menu";
 
 import {
   Table,
@@ -26,12 +26,12 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "../../../components/ui/table";
+} from "@/components/ui/table";
 
 import MemberRoleControl from "./MemberRoleControl";
 import RemoveMemberModal from "./RemoveMemberModal";
 import { TEAM_ROLE_STYLES, TEAM_ROLE_LABEL } from "../constants/team.constants";
-import { cn } from "../../../lib/utils";
+import { cn } from "@/lib/utils";
 import TransferOwnershipModal from "./TransferOwnershipModal";
 import type { TeamPermissions } from "../../teams/utils/teamPermissions";
 import { useTeamMe } from "../../teams/hooks/useTeamMe";
@@ -39,7 +39,7 @@ import type { TeamMember } from "../types/team.types";
 import {
   Pagination,
   type PaginationProps,
-} from "../../../common/components/pagination/Pagination";
+} from "@/common/components/pagination/Pagination";
 
 const memberColumns = [
   ["user.lastName", "Name"],

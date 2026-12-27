@@ -2,9 +2,9 @@ import { keepPreviousDataInScope } from "@/common/query/queryCache";
 import { queryKeys } from "@/common/query/queryKeys";
 import { useQuery } from "@tanstack/react-query";
 import { getTeams } from "../api/teamApi";
-import type { DeletedFilter } from "../../../common/types/deletedFilter.types";
+import type { DeletedFilter } from "@/common/types/deletedFilter.types";
 import type { Team } from "../types/team.types";
-import type { PageResponse } from "../../../common/types/pageResponse.types";
+import type { PageResponse } from "@/common/types/pageResponse.types";
 
 export const useTeams = (
   params: {

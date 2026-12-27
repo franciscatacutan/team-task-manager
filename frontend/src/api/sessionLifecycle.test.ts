@@ -11,8 +11,8 @@ import {
   type InternalAxiosRequestConfig,
 } from "axios";
 import { apiClient, AuthSessionChangedError } from "./apiClients";
-import { refresh, logout } from "../features/auth/api/auth.api";
-import { authStorage } from "../features/auth/utils/authStorage";
+import { refresh, logout } from "@/features/auth/api/auth.api";
+import { authStorage } from "@/features/auth/utils/authStorage";
 
 const originalAdapter = apiClient.defaults.adapter;
 const adapter = vi.fn();

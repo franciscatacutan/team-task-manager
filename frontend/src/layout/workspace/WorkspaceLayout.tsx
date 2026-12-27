@@ -1,6 +1,6 @@
-import RouteContent from "../../routes/RouteContent";
+import RouteContent from "@/routes/RouteContent";
 import { Navigate, Outlet, useParams } from "react-router";
-import Sidebar from "../../features/teams/components/TeamSidebar";
+import Sidebar from "@/features/teams/components/TeamSidebar";
 import { useTeam } from "@/features/teams/hooks/useTeam";
 import WorkspaceSkeleton from "./WorkspaceSkeleton";
 import WorkspaceError from "./WorkspaceError";

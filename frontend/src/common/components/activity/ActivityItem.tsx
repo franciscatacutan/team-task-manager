@@ -8,10 +8,10 @@ import {
 } from "../../utils/activityFormatter";
 import { formatDateTimeShort } from "../../utils/dateFormatter";
 
-import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
-import { Badge } from "../../../components/ui/badge";
-import { Button } from "../../../components/ui/button";
-import { cn } from "../../../lib/utils";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 import type { ActivityRecord } from "@/common/types/activity.types";
 export type { ActivityRecord } from "@/common/types/activity.types";

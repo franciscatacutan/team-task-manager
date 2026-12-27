@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import MembersView from "./MembersView";
 import { useTeamMe } from "../hooks/useTeamMe";
-import { getUserFromToken } from "../../users/api/userApi";
+import { getUserFromToken } from "@/features/users/api/userApi";
 
 const workspace = vi.hoisted(() => ({
   team: { key: "TEAM-A", deletedAt: null as string | null },
@@ -16,7 +16,7 @@ vi.mock("react-router", () => ({
   useOutletContext: () => workspace,
 }));
 vi.mock("../hooks/useTeamMe", () => ({ useTeamMe: vi.fn() }));
-vi.mock("../../users/api/userApi", () => ({ getUserFromToken: vi.fn() }));
+vi.mock("@/features/users/api/userApi", () => ({ getUserFromToken: vi.fn() }));
 vi.mock("../hooks/useTeamMembers", () => ({
   useTeamMembers: () => ({
     data: { content: [], totalPages: 0, totalElements: 0 },

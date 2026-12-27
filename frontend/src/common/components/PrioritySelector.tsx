@@ -5,9 +5,9 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../../components/ui/select";
+} from "@/components/ui/select";
 
-import { cn } from "../../lib/utils";
+import { cn } from "@/lib/utils";
 
 import {
   type TaskPriority,
@@ -15,7 +15,7 @@ import {
   TASK_PRIORITY_LABEL,
   TASK_PRIORITY_STYLES,
   TASK_PRIORITY_ORDER,
-} from "../../features/tasks/constants/taskPriority.constants";
+} from "@/features/tasks/constants/taskPriority.constants";
 
 interface Props extends Pick<
   ComponentProps<typeof SelectTrigger>,

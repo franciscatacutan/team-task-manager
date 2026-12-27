@@ -2,19 +2,19 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { AlertCircle, LayoutGrid, LayoutList, RefreshCw } from "lucide-react";
 
-import { useTeams } from "../features/teams/hooks/useTeams";
-import { useDebounce } from "../common/hooks/useDebounce";
+import { useTeams } from "@/features/teams/hooks/useTeams";
+import { useDebounce } from "@/common/hooks/useDebounce";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-import { CreateTeamModal } from "../features/teams/components/CreateTeamModal";
+import { CreateTeamModal } from "@/features/teams/components/CreateTeamModal";
 import {
   DELETED_FILTER,
   type DeletedFilter,
-} from "../common/types/deletedFilter.types";
+} from "@/common/types/deletedFilter.types";
 
-import { getTeamPermissions } from "../features/teams/utils/teamPermissions";
-import { getUserFromToken } from "../features/users/api/userApi";
+import { getTeamPermissions } from "@/features/teams/utils/teamPermissions";
+import { getUserFromToken } from "@/features/users/api/userApi";
 
 import { useBoardListView } from "@/common/hooks/useBoardListView";
 import { BASE_SORT_OPTIONS } from "@/common/constants/sort.constants";
