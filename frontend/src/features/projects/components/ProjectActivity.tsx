@@ -1,7 +1,7 @@
 import { useActivityFeedState } from "@/common/hooks/useActivityFeedState";
 
 import { useProjectActivity } from "../hooks/useProjectActivities";
-import { ActivityFeed } from "../../../common/components/activity/ActivityFeed";
+import { ActivityFeed } from "@/common/components/activity/ActivityFeed";
 
 interface Props {
   teamKey: string;

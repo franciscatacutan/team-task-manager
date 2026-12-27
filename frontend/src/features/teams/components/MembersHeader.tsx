@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ArrowLeftRight, ChevronDown, Minus, Plus, Users } from "lucide-react";
 
-import { Button } from "../../../components/ui/button";
+import { Button } from "@/components/ui/button";
 import type { TeamPermissions } from "../utils/teamPermissions";
 import PendingInvitationsDialog from "./PendingInvitationsDialog";
 

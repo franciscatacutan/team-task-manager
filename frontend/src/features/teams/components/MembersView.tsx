@@ -4,7 +4,7 @@ import { useOutletContext, useParams } from "react-router";
 import { useState } from "react";
 
 import { useTeamMembers } from "../hooks/useTeamMembers";
-import { useDebounce } from "../../../common/hooks/useDebounce";
+import { useDebounce } from "@/common/hooks/useDebounce";
 import MembersHeader from "./MembersHeader";
 import InviteMemberDialog from "./InviteMemberDialog";
 import MembersToolbar from "./MembersToolbar";
@@ -12,10 +12,10 @@ import MembersList from "./MembersList";
 import AddMembersModal from "./AddMembersModal";
 import TransferOwnershipModal from "./TransferOwnershipModal";
 import { getTeamPermissions } from "../utils/teamPermissions";
-import { getUserFromToken } from "../../users/api/userApi";
+import { getUserFromToken } from "@/features/users/api/userApi";
 import { useTeamMe } from "../hooks/useTeamMe";
 import RemoveMultiMembersModal from "./RemoveMultiMemberModal";
-import type { TeamRole } from "../types/team.type";
+import type { TeamRole } from "../types/team.types";
 import type { WorkspaceOutletContext } from "@/layout/workspace/WorkspaceLayout";
 
 export default function MembersPage() {

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import type { UserIdentity } from "../types/userType";
+import type { UserIdentity } from "../types/user.types";
 
 /** A name link is independent from administrative row actions. */
 export default function UserProfileLink({

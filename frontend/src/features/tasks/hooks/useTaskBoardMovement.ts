@@ -14,11 +14,11 @@ import { CSS } from "@dnd-kit/utilities";
 import { authStorage } from "@/features/auth/utils/authStorage";
 import { useReducedMotion } from "@/common/hooks/useReducedMotion";
 import type { Task } from "../types/task.types";
+import { canTransition } from "../utils/taskTransitions";
 import {
-  canTransition,
   TaskStatusLabel,
   type TaskStatus,
-} from "../utils/task.constants";
+} from "../constants/taskStatus.constants";
 import { dropStatus } from "../utils/taskBoardMovement";
 import { taskMutationError } from "../utils/taskMutationError";
 

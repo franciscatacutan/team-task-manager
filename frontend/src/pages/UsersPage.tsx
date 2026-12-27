@@ -1,11 +1,11 @@
 import { useState } from "react";
 
-import { useCurrentUser } from "../features/auth/hooks/useCurrentUser";
-import { useUsers } from "../features/users/hooks/useUsers";
-import type { User } from "../features/users/types/userType";
-import type { UserRole } from "../features/users/types/userRole";
-import EditUserDialog from "../features/users/components/EditUserDialog";
-import ResetUserPasswordDialog from "../features/users/components/ResetUserPasswordDialog";
+import { useCurrentUser } from "@/features/auth/hooks/useCurrentUser";
+import { useUsers } from "@/features/users/hooks/useUsers";
+import type { User } from "@/features/users/types/user.types";
+import type { UserRole } from "@/features/users/types/userRole.types";
+import EditUserDialog from "@/features/users/components/EditUserDialog";
+import ResetUserPasswordDialog from "@/features/users/components/ResetUserPasswordDialog";
 import AccountLifecycleDialog from "@/features/users/components/AccountLifecycleDialog";
 import type { DeletedFilter } from "@/common/types/deletedFilter.types";
 

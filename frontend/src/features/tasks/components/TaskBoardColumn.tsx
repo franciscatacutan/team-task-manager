@@ -3,12 +3,12 @@ import { Ban, Check, LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Task } from "../types/task.types";
+import { canTransition } from "../utils/taskTransitions";
 import {
-  canTransition,
   TaskStatusLabel,
   TaskStatusStyles,
   type TaskStatus,
-} from "../utils/task.constants";
+} from "../constants/taskStatus.constants";
 import { useInfiniteTasks } from "../hooks/useInfiniteTasks";
 import type { TaskBoardParams } from "./TaskBoard";
 import DraggableTaskCard from "./DraggableTaskCard";

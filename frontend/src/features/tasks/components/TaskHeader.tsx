@@ -1,10 +1,13 @@
 import ArchiveBadge from "@/common/components/ArchiveBadge";
-import EditableField from "../../../common/components/EditableField";
-import PriorityBadge from "../../../common/components/PriorityBadge";
+import EditableField from "@/common/components/EditableField";
+import PriorityBadge from "@/common/components/PriorityBadge";
 import { useUpdateTask } from "../hooks/useUpdateTask";
 import type { Task } from "../types/task.types";
 import type { TaskPermissions } from "../utils/taskPermissions";
-import { TaskStatusLabel, TaskStatusStyles } from "../utils/task.constants";
+import {
+  TaskStatusLabel,
+  TaskStatusStyles,
+} from "../constants/taskStatus.constants";
 import DeleteTaskButton from "./DeleteTaskButton";
 
 interface Props {

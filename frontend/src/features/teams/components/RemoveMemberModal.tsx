@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { authStorage } from "@/features/auth/utils/authStorage";
-import type { TeamMember, RemoveMembersResult } from "../types/team.type";
+import type { TeamMember, RemoveMembersResult } from "../types/team.types";
 import { useRemoveMembers } from "../hooks/useRemoveMembers";
 import { useMemberBatchSubmission } from "../hooks/useMemberBatchSubmission";
 import MemberBatchFeedback from "./MemberBatchFeedback";

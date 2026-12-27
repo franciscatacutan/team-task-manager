@@ -15,7 +15,7 @@ import {
 import { apiClient } from "@/api/apiClients";
 import { authStorage } from "@/features/auth/utils/authStorage";
 import { queryKeys } from "@/common/query/queryKeys";
-import type { User } from "../types/userType";
+import type { User } from "../types/user.types";
 import { canLinkProfile } from "../utils/profileNavigation";
 import UsersList from "./UsersList";
 import MembersView from "@/features/teams/components/MembersView";

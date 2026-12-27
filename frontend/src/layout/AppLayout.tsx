@@ -1,5 +1,5 @@
 import DemoBanner from "@/demo/DemoBanner";
-import RouteContent from "../routes/RouteContent";
+import RouteContent from "@/routes/RouteContent";
 import { Outlet } from "react-router";
 import TopBar from "./TopBar";
 

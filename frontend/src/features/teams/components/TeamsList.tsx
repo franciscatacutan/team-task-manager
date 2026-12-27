@@ -2,7 +2,7 @@ import CreateButton from "@/common/components/CreateButton";
 import { Link } from "react-router";
 import ArchiveBadge from "@/common/components/ArchiveBadge";
 import { ArrowUpDown } from "lucide-react";
-import type { Team } from "../types/team.type";
+import type { Team } from "../types/team.types";
 import type { SortField } from "@/common/types/sort.types";
 
 import {

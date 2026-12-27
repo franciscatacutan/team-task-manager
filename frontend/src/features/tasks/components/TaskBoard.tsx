@@ -11,13 +11,12 @@ import {
   type CollisionDetection,
 } from "@dnd-kit/core";
 import type { Task, TaskQueryParams } from "../types/task.types";
+import { allowedTransitions, canTransition } from "../utils/taskTransitions";
 import {
-  allowedTransitions,
-  canTransition,
   isTaskStatus,
   TaskStatusLabel,
   type TaskStatus,
-} from "../utils/task.constants";
+} from "../constants/taskStatus.constants";
 import {
   dropStatus,
   statusKeyboardCoordinates,

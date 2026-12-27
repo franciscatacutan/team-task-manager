@@ -1,7 +1,7 @@
 import CreateButton from "@/common/components/CreateButton";
 import TeamCard from "./TeamCard";
 import { Button } from "@/components/ui/button";
-import type { Team } from "../types/team.type";
+import type { Team } from "../types/team.types";
 
 interface Props {
   teams: Team[];

@@ -3,8 +3,8 @@ import {
   isProjectStatus,
   ProjectStatusLabel,
   ProjectStatusStyles,
-} from "../../features/projects/utils/project.constants";
-import { TaskStatusStyles } from "../../features/tasks/utils/task.constants";
+} from "@/features/projects/constants/projectStatus.constants";
+import { TaskStatusStyles } from "@/features/tasks/constants/taskStatus.constants";
 
 type ActivityLike = {
   message: string;

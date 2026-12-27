@@ -1,6 +1,10 @@
 import type { KeyboardCoordinateGetter, Over } from "@dnd-kit/core";
 import type { Task } from "../types/task.types";
-import { canTransition, isTaskStatus, type TaskStatus } from "./task.constants";
+import { canTransition } from "./taskTransitions";
+import {
+  isTaskStatus,
+  type TaskStatus,
+} from "../constants/taskStatus.constants";
 
 export function dropStatus(over: Pick<Over, "id" | "data"> | null) {
   const value: unknown = over?.data.current?.status ?? over?.id;

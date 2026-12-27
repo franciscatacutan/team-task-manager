@@ -20,12 +20,7 @@ import {
   Users,
 } from "lucide-react";
 
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "../../../components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { TeamInsights } from "../types/teamInsights.types";
 
 interface Props {

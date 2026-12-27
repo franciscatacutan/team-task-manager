@@ -9,8 +9,8 @@ import { useCreateTeam } from "../hooks/useCreateTeam";
 import {
   createTeamSchema,
   type CreateTeamInput,
-} from "../types/createTeamSchema.types";
-import type { Team } from "../types/team.type";
+} from "../types/createTeamSchema";
+import type { Team } from "../types/team.types";
 interface Props {
   onSuccess?: (team: Team) => void;
   onCancel?: () => void;

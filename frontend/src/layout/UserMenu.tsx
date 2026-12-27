@@ -1,16 +1,16 @@
 import { getInitials } from "@/common/utils/getInitials";
 import { useNavigate } from "react-router";
 import { LogOut, Settings, Shield, User } from "lucide-react";
-import { Avatar, AvatarFallback } from "../components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   DropdownMenuContent,
   DropdownMenuTrigger,
   DropdownMenuSeparator,
   DropdownMenuItem,
   DropdownMenu,
-} from "../components/ui/dropdown-menu";
-import { Button } from "../components/ui/button";
-import { useCurrentUser } from "../features/auth/hooks/useCurrentUser";
+} from "@/components/ui/dropdown-menu";
+import { Button } from "@/components/ui/button";
+import { useCurrentUser } from "@/features/auth/hooks/useCurrentUser";
 
 interface Props {
   onLogout: () => Promise<void>;

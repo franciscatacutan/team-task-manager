@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import {
   ProjectStatusLabel,
   ProjectStatusStyles,
-} from "../utils/project.constants";
+} from "../constants/projectStatus.constants";
 
 interface Props {
   value: ProjectStatus;

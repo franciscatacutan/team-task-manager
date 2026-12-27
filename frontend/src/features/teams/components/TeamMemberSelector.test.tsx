@@ -14,7 +14,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import TeamMemberSelector from "./TeamMemberSelector";
 import { getTeamMembers } from "../api/teamMemberApi";
-import type { TeamMember } from "../types/team.type";
+import type { TeamMember } from "../types/team.types";
 vi.mock("../api/teamMemberApi", () => ({ getTeamMembers: vi.fn() }));
 const members = Array.from(
   { length: 21 },

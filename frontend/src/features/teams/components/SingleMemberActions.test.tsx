@@ -28,8 +28,8 @@ import {
 import { getTeamMe } from "../api/teamApi";
 import { useTeamMembers } from "../hooks/useTeamMembers";
 import { getTeamPermissions } from "../utils/teamPermissions";
-import type { RemoveMembersResult, TeamMember } from "../types/team.type";
-import type { UserRole } from "@/features/users/types/userRole";
+import type { RemoveMembersResult, TeamMember } from "../types/team.types";
+import type { UserRole } from "@/features/users/types/userRole.types";
 import MembersList from "./MembersList";
 import MemberRoleControl from "./MemberRoleControl";
 import RemoveMemberModal from "./RemoveMemberModal";

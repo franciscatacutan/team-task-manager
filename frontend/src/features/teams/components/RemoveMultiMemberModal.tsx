@@ -11,7 +11,7 @@ import type {
   RemoveMembersResult,
   TeamMember,
   TeamRole,
-} from "../types/team.type";
+} from "../types/team.types";
 import MemberBatchFeedback from "./MemberBatchFeedback";
 import MemberBatchDialog from "./MemberBatchDialog";
 import { memberBatchError } from "../utils/memberBatchError";

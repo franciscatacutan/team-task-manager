@@ -8,44 +8,39 @@ import {
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import ProjectAssigneeFilter from "@/features/tasks/components/ProjectAssigneeFilter";
-import { isTaskPriority } from "@/features/tasks/constants/task.constants";
+import { isTaskPriority } from "@/features/tasks/constants/taskPriority.constants";
 import type { TaskQueryParams } from "@/features/tasks/types/task.types";
 
 import { useProject } from "../hooks/useProject";
 
-import TaskBoard from "../../tasks/components/TaskBoard";
+import TaskBoard from "@/features/tasks/components/TaskBoard";
 import { TaskModal } from "@/features/tasks";
 
-import type { Task } from "../../tasks/types/task.types";
-import { getTaskPermissions } from "../../tasks/utils/taskPermissions";
+import type { Task } from "@/features/tasks/types/task.types";
+import { getTaskPermissions } from "@/features/tasks/utils/taskPermissions";
 import {
   isTaskStatus,
-  TASK_LIST_SORT_OPTIONS,
   type TaskStatus,
-} from "../../tasks/utils/task.constants";
+} from "@/features/tasks/constants/taskStatus.constants";
+import { TASK_LIST_SORT_OPTIONS } from "@/features/tasks/constants/taskSort.constants";
 
 import ProjectHeader from "../../projects/components/ProjectHeader";
-import { useDebounce } from "../../../common/hooks/useDebounce";
-import TaskList from "../../tasks/components/TaskList";
-import { useUpdateTaskStatus } from "../../tasks/hooks/useUpdateTaskStatus";
-import { useTasks } from "../../tasks/hooks/useTasks";
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "../../../components/ui/tabs";
+import { useDebounce } from "@/common/hooks/useDebounce";
+import TaskList from "@/features/tasks/components/TaskList";
+import { useUpdateTaskStatus } from "@/features/tasks/hooks/useUpdateTaskStatus";
+import { useTasks } from "@/features/tasks/hooks/useTasks";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BarChart3, Kanban, LayoutList, History } from "lucide-react";
-import { CreateTaskModal } from "../../tasks/components/CreateTaskModal";
+import { CreateTaskModal } from "@/features/tasks/components/CreateTaskModal";
 import ProjectActivity from "../../projects/components/ProjectActivity";
 import ProjectInsightsDashboard from "../../projects/components/ProjectInsightsDashboard";
 import ProjectObservabilityLogs from "../../projects/components/ProjectObservabilityLogs";
 import { getProjectPermissions } from "../../projects/utils/projectPermissions";
-import { useTeamMe } from "../../teams/hooks/useTeamMe";
+import { useTeamMe } from "@/features/teams/hooks/useTeamMe";
 import {
   DELETED_FILTER,
   type DeletedFilter,
-} from "../../../common/types/deletedFilter.types";
+} from "@/common/types/deletedFilter.types";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useProjectInsights } from "../hooks/useProjectInsights";
 import { BASE_SORT_OPTIONS } from "@/common/constants/sort.constants";

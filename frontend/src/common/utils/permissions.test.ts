@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { getTeamPermissions } from "../../features/teams/utils/teamPermissions";
-import { getProjectPermissions } from "../../features/projects/utils/projectPermissions";
-import { getTaskPermissions } from "../../features/tasks/utils/taskPermissions";
+import { getTeamPermissions } from "@/features/teams/utils/teamPermissions";
+import { getProjectPermissions } from "@/features/projects/utils/projectPermissions";
+import { getTaskPermissions } from "@/features/tasks/utils/taskPermissions";
 
 describe("global viewing and team-scoped editing", () => {
   it.each(["ADMIN", "SUPER_ADMIN"] as const)(

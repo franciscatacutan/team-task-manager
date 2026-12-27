@@ -15,7 +15,7 @@ import { useIsMobile } from "@/common/hooks/useIsMobile";
 import { cn } from "@/lib/utils";
 import { getTeamPermissions } from "../utils/teamPermissions";
 import { useTeamMe } from "../hooks/useTeamMe";
-import type { Team } from "../types/team.type";
+import type { Team } from "../types/team.types";
 import TeamSwitcher from "./TeamSwitcher";
 import TeamNavigation from "./TeamNavigation";
 

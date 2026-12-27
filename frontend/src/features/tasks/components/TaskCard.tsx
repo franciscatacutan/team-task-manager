@@ -2,10 +2,10 @@ import { getInitials } from "@/common/utils/getInitials";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import ArchiveBadge from "@/common/components/ArchiveBadge";
-import PriorityBadge from "../../../common/components/PriorityBadge";
-import { formatDate } from "../../../common/utils/dateFormatter";
-import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
-import { Card, CardContent } from "../../../components/ui/card";
+import PriorityBadge from "@/common/components/PriorityBadge";
+import { formatDate } from "@/common/utils/dateFormatter";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Card, CardContent } from "@/components/ui/card";
 import { CalendarDays, CircleDashed } from "lucide-react";
 
 import type { Task } from "../types/task.types";

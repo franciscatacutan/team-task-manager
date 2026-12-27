@@ -1,9 +1,9 @@
 import { Link } from "react-router";
 import ArchiveBadge from "@/common/components/ArchiveBadge";
 import { Users, ArrowUpRight, CalendarDays } from "lucide-react";
-import { Card, CardContent } from "../../../components/ui/card";
-import type { Team } from "../types/team.type";
-import { formatDate } from "../../../common/utils/dateFormatter";
+import { Card, CardContent } from "@/components/ui/card";
+import type { Team } from "../types/team.types";
+import { formatDate } from "@/common/utils/dateFormatter";
 
 interface Props {
   team: Team;

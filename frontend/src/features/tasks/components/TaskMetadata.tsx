@@ -1,30 +1,30 @@
 import { getInitials } from "@/common/utils/getInitials";
 import type { Task, UpdateTaskInput } from "../types/task.types";
-import TeamMemberSelector from "../../teams/components/TeamMemberSelector";
+import TeamMemberSelector from "@/features/teams/components/TeamMemberSelector";
 import { useState } from "react";
-import type { TaskPriority } from "../constants/task.constants";
+import type { TaskPriority } from "../constants/taskPriority.constants";
 import { taskMutationError } from "../utils/taskMutationError";
 
 import { useAssignUser } from "../hooks/useAssignUser";
 import { useAssignSupportUser } from "../hooks/useAssignSupportUser";
-import PrioritySelect from "../../../common/components/PrioritySelector";
+import PrioritySelect from "@/common/components/PrioritySelector";
 import { useUpdateTask } from "../hooks/useUpdateTask";
-import DatePicker from "../../../common/components/DatePicker";
-import StatusSelect from "../../../common/components/TaskStatusSelector";
+import DatePicker from "@/common/components/DatePicker";
+import StatusSelect from "@/common/components/TaskStatusSelector";
 import {
   TaskStatusLabel,
   TaskStatusStyles,
   type TaskStatus,
-} from "../utils/task.constants";
+} from "../constants/taskStatus.constants";
 import { useUpdateTaskStatus } from "../hooks/useUpdateTaskStatus";
 import { format, parseISO } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import type { TaskPermissions } from "../utils/taskPermissions";
-import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   TASK_PRIORITY_LABEL,
   TASK_PRIORITY_STYLES,
-} from "../constants/task.constants";
+} from "../constants/taskPriority.constants";
 
 interface Props {
   permissions: TaskPermissions;

@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { canEditUser } from "./userPermissions";
-import type { UserProfile } from "../types/userType";
+import type { UserProfile } from "../types/user.types";
 import ProfileHeader from "../components/ProfileHeader";
 import ProfilePage from "@/pages/ProfilePage";
 import { useUser } from "../hooks/useUser";

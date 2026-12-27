@@ -1,6 +1,6 @@
 import CreationDialog from "@/common/components/CreationDialog";
 import { CreateTeamForm } from "./CreateTeamForm";
-import type { Team } from "../types/team.type";
+import type { Team } from "../types/team.types";
 
 interface Props {
   open: boolean;

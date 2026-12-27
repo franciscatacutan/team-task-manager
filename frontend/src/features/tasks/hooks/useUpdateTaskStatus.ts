@@ -8,7 +8,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { getTask, updateTaskStatus } from "../api/taskApi";
 import { authStorage } from "@/features/auth/utils/authStorage";
 import { AuthSessionChangedError } from "@/features/auth/utils/sessionCoordinator";
-import type { TaskStatus } from "../utils/task.constants";
+import type { TaskStatus } from "../constants/taskStatus.constants";
 
 interface Params {
   taskNumber: number;

@@ -3,9 +3,9 @@ import { useNavigate } from "react-router";
 import { ChevronsUpDown, Check } from "lucide-react";
 
 import { useAllTeams } from "../hooks/useAllTeams";
-import { Button } from "../../../components/ui/button";
-import { cn } from "../../../lib/utils";
-import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 import {
   Popover,
@@ -20,10 +20,10 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "../../../components/ui/command";
+} from "@/components/ui/command";
 import { CreateTeamModal } from "./CreateTeamModal";
 import { useState } from "react";
-import { Separator } from "../../../components/ui/separator";
+import { Separator } from "@/components/ui/separator";
 
 interface Props {
   teamKey: string;

@@ -1,6 +1,6 @@
 import { browserSession } from "../utils/sessionCoordinator";
 import { authStorage } from "../utils/authStorage";
-import { apiClient, refreshAuthSession } from "../../../api/apiClients";
+import { apiClient, refreshAuthSession } from "@/api/apiClients";
 import type { AuthResponse } from "../types/auth.types";
 
 export const login = async (payload: { email: string; password: string }) => {

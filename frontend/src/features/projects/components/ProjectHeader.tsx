@@ -1,9 +1,9 @@
 import { CheckCircle2, ChevronDown, Archive } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 
-import EditableField from "../../../common/components/EditableField";
+import EditableField from "@/common/components/EditableField";
 import CreateButton from "@/common/components/CreateButton";
-import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { displayDate, formatActualDates } from "@/common/utils/dateFormatter";
 import { getInitials } from "@/common/utils/getInitials";
 import { useUpdateProject } from "../hooks/useUpdateProject";
@@ -11,7 +11,7 @@ import type { Project } from "../types/project.types";
 import {
   ProjectStatusLabel,
   ProjectStatusStyles,
-} from "../utils/project.constants";
+} from "../constants/projectStatus.constants";
 import type { ProjectPermissions } from "../utils/projectPermissions";
 import { DeleteProjectButton } from "./DeleteProjectButton";
 import ProjectStatusControl from "./ProjectStatusControl";

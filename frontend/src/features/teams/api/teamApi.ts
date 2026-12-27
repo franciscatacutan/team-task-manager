@@ -1,18 +1,18 @@
 import type { ActivityQueryParams } from "@/common/types/activity.types";
-import { apiClient } from "../../../api/apiClients";
-import type { BaseQueryParams } from "../../../common/types/baseQuery.types";
+import { apiClient } from "@/api/apiClients";
+import type { BaseQueryParams } from "@/common/types/baseQuery.types";
 import type {
   ObservabilityAuditLog,
   ObservabilitySystemEvent,
-} from "../../../common/types/observability.types";
-import type { PageResponse } from "../../../common/types/pageResponse.types";
-import type { DeletedFilter } from "../../../common/types/deletedFilter.types";
+} from "@/common/types/observability.types";
+import type { PageResponse } from "@/common/types/pageResponse.types";
+import type { DeletedFilter } from "@/common/types/deletedFilter.types";
 import type {
   Team,
   TeamActivity,
   TeamMe,
   TeamMember,
-} from "../types/team.type";
+} from "../types/team.types";
 import type {
   TeamInsights,
   TeamOverdueTask,

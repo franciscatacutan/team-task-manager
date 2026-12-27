@@ -2,14 +2,14 @@ import { Link } from "react-router";
 import ArchiveBadge from "@/common/components/ArchiveBadge";
 import { ArrowUpRight, CalendarDays, FolderKanban } from "lucide-react";
 
-import { formatDateTimeShort } from "../../../common/utils/dateFormatter";
-import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
-import { Card, CardContent } from "../../../components/ui/card";
+import { formatDateTimeShort } from "@/common/utils/dateFormatter";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Card, CardContent } from "@/components/ui/card";
 import type { Project } from "../types/project.types";
 import {
   ProjectStatusLabel,
   ProjectStatusStyles,
-} from "../utils/project.constants";
+} from "../constants/projectStatus.constants";
 
 interface Props {
   project: Project;

@@ -1,7 +1,7 @@
 import { keepPreviousDataInScope } from "@/common/query/queryCache";
 import { queryKeys } from "@/common/query/queryKeys";
 import { hashKey, useQuery } from "@tanstack/react-query";
-import type { PageResponse } from "../../../common/types/pageResponse.types";
+import type { PageResponse } from "@/common/types/pageResponse.types";
 import { getTasks } from "../api/taskApi";
 import type { Task, TaskQueryParams } from "../types/task.types";
 

@@ -3,23 +3,18 @@ import { useState } from "react";
 import { useNavigate, useOutletContext, useParams } from "react-router";
 import { History, FolderKanban, CircleDot, Users } from "lucide-react";
 
-import { Button } from "../../../components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "../../../components/ui/card";
-import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
-import { formatDate } from "../../../common/utils/dateFormatter";
-import { ActivityItem } from "../../../common/components/activity/ActivityItem";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { formatDate } from "@/common/utils/dateFormatter";
+import { ActivityItem } from "@/common/components/activity/ActivityItem";
 import {
   ProjectStatusLabel,
   ProjectStatusStyles,
-} from "../../projects/utils/project.constants";
-import { CreateProjectModal } from "../../projects/components/CreateProjectModal";
-import { getUserFromToken } from "../../users/api/userApi";
-import { useProjects } from "../../projects/hooks/useProjects";
+} from "@/features/projects/constants/projectStatus.constants";
+import { CreateProjectModal } from "@/features/projects/components/CreateProjectModal";
+import { getUserFromToken } from "@/features/users/api/userApi";
+import { useProjects } from "@/features/projects/hooks/useProjects";
 import { useTeamActivities } from "../hooks/useTeamActivities";
 import { useTeamMe } from "../hooks/useTeamMe";
 import { useTeamMembers } from "../hooks/useTeamMembers";

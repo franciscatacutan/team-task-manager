@@ -2,7 +2,7 @@ import { LoaderCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { MoveFeedback } from "../hooks/useTaskBoardMovement";
-import { TaskStatusLabel } from "../utils/task.constants";
+import { TaskStatusLabel } from "../constants/taskStatus.constants";
 
 export default function TaskMovementFeedback({
   feedback,

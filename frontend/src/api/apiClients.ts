@@ -12,8 +12,8 @@ declare module "axios" {
     skipSessionRefresh?: boolean;
   }
 }
-import { authStorage } from "../features/auth/utils/authStorage";
-import type { AuthResponse } from "../features/auth/types/auth.types";
+import { authStorage } from "@/features/auth/utils/authStorage";
+import type { AuthResponse } from "@/features/auth/types/auth.types";
 
 /*
  * Create an Axios instance with a base URL

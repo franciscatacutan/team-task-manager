@@ -11,7 +11,7 @@ import ProjectsList from "@/features/projects/components/ProjectsList";
 import TaskList from "@/features/tasks/components/TaskList";
 import TeamOverviewCard from "@/features/teams/components/TeamOverviewCard";
 import { SortHeader } from "./toolbar/SortHeader";
-import type { Team } from "@/features/teams/types/team.type";
+import type { Team } from "@/features/teams/types/team.types";
 import type { Project } from "@/features/projects/types/project.types";
 import type { Task } from "@/features/tasks/types/task.types";
 const owner = {

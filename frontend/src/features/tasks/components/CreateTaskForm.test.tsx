@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { CreateTaskForm } from "./CreateTaskForm";
 import { createTask } from "../api/taskApi";
 vi.mock("../api/taskApi", () => ({ createTask: vi.fn() }));
-vi.mock("../../teams/components/TeamMemberSelector", () => ({
+vi.mock("@/features/teams/components/TeamMemberSelector", () => ({
   default: ({
     placeholder,
     onChange,
@@ -21,14 +21,14 @@ vi.mock("../../teams/components/TeamMemberSelector", () => ({
     </button>
   ),
 }));
-vi.mock("../../../common/components/PrioritySelector", () => ({
+vi.mock("@/common/components/PrioritySelector", () => ({
   default: ({ onChange }: { onChange: (value: string) => void }) => (
     <button type="button" onClick={() => onChange("CRITICAL")}>
       Choose Critical
     </button>
   ),
 }));
-vi.mock("../../../common/components/DatePicker", () => ({
+vi.mock("@/common/components/DatePicker", () => ({
   default: ({ onChange }: { onChange: (value: Date) => void }) => (
     <button
       type="button"

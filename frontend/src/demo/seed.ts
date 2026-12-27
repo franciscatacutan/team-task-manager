@@ -1,5 +1,5 @@
-import type { User } from "@/features/users/types/userType";
-import type { Team, TeamMember } from "@/features/teams/types/team.type";
+import type { User } from "@/features/users/types/user.types";
+import type { Team, TeamMember } from "@/features/teams/types/team.types";
 import type { Project } from "@/features/projects/types/project.types";
 import type { Task } from "@/features/tasks/types/task.types";
 import type {

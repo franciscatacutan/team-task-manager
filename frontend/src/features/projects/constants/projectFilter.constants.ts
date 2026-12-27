@@ -1,5 +1,5 @@
 import type { FilterGroup } from "@/common/types/filter.types";
-import { ProjectStatusLabel } from "../utils/project.constants";
+import { ProjectStatusLabel } from "./projectStatus.constants";
 
 export const PROJECT_STATUS_FILTER: FilterGroup[] = [
   {

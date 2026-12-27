@@ -19,8 +19,8 @@ import {
   type Params,
 } from "./queries";
 import type { Task } from "@/features/tasks/types/task.types";
-import type { AddMembersInput } from "@/features/teams/types/team.type";
-import { canTransition } from "@/features/tasks/utils/task.constants";
+import type { AddMembersInput } from "@/features/teams/types/team.types";
+import { canTransition } from "@/features/tasks/utils/taskTransitions";
 
 const storageKey = "ttm:portfolio:v1";
 function load() {

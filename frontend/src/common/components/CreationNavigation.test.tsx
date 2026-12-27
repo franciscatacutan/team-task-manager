@@ -11,8 +11,8 @@ import CreateButton from "./CreateButton";
 import { getProject } from "@/features/projects/api/projectApi";
 import { queryKeys } from "@/common/query/queryKeys";
 import type { Project } from "@/features/projects/types/project.types";
-import type { UserRole } from "@/features/users/types/userRole";
-import type { NullableTeamRole } from "@/features/teams/types/team.type";
+import type { UserRole } from "@/features/users/types/userRole.types";
+import type { NullableTeamRole } from "@/features/teams/types/team.types";
 
 const state = vi.hoisted(() => ({
   globalRole: "SUPER_ADMIN" as UserRole,

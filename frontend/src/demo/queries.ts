@@ -2,7 +2,7 @@ import type { Task, TaskQueryParams } from "@/features/tasks/types/task.types";
 import type { TeamInsights } from "@/features/teams/types/teamInsights.types";
 import type { ProjectInsights } from "@/features/projects/types/projectInsights.types";
 import { day, type DemoProject, type DemoTeam, visitor } from "./seed";
-import { TASK_PRIORITIES } from "@/features/tasks/constants/task.constants";
+import { TASK_PRIORITIES } from "@/features/tasks/constants/taskPriority.constants";
 
 export type Params = Omit<TaskQueryParams, "deletedFilter" | "sort"> &
   Partial<Pick<TaskQueryParams, "deletedFilter">> & {

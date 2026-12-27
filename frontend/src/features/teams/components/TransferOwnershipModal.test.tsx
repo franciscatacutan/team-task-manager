@@ -18,7 +18,7 @@ import {
   vi,
 } from "vitest";
 import TransferOwnershipModal from "./TransferOwnershipModal";
-import type { TeamMember } from "../types/team.type";
+import type { TeamMember } from "../types/team.types";
 import { apiClient } from "@/api/apiClients";
 import { authStorage } from "@/features/auth/utils/authStorage";
 

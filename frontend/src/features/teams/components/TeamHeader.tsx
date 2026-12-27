@@ -3,11 +3,11 @@ import { Clock3, Archive, Users } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { displayDate } from "@/common/utils/dateFormatter";
 import { getInitials } from "@/common/utils/getInitials";
-import EditableField from "../../../common/components/EditableField";
+import EditableField from "@/common/components/EditableField";
 import { useUpdateTeam } from "../hooks/useUpdateTeam";
 import type { TeamPermissions } from "../utils/teamPermissions";
 import { DeleteTeam } from "./DeleteTeamModal";
-import type { Team } from "../types/team.type";
+import type { Team } from "../types/team.types";
 
 interface Props {
   teamKey: string;

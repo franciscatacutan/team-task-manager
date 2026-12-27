@@ -1,7 +1,7 @@
 import { mutationKeys } from "@/common/query/queryKeys";
 import { useQueryClient } from "@tanstack/react-query";
 import { removeMembers } from "../api/teamMemberApi";
-import type { RemoveMembersInput } from "../types/team.type";
+import type { RemoveMembersInput } from "../types/team.types";
 import { invalidateMembershipChange } from "@/common/query/queryCache";
 import { useAppMutation } from "@/common/query/useAppMutation";
 

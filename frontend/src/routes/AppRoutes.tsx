@@ -8,41 +8,41 @@ import {
   Navigate,
 } from "react-router";
 
-import AuthPage from "../pages/AuthPage";
-import ErrorPage from "../pages/ErrorPage";
+import AuthPage from "@/pages/AuthPage";
+import ErrorPage from "@/pages/ErrorPage";
 
 import ProtectedRoute from "./ProtectedRoute";
 import PublicRoute from "./PublicRoute";
 
-import { useThemePreference } from "../features/settings/hooks/useThemePreference";
+import { useThemePreference } from "@/features/settings/hooks/useThemePreference";
 
-const TeamSelectionPage = lazy(() => import("../pages/TeamSelectionPage"));
-const ProfilePage = lazy(() => import("../pages/ProfilePage"));
-const SettingsPage = lazy(() => import("../pages/SettingsPage"));
-const UsersPage = lazy(() => import("../pages/UsersPage"));
+const TeamSelectionPage = lazy(() => import("@/pages/TeamSelectionPage"));
+const ProfilePage = lazy(() => import("@/pages/ProfilePage"));
+const SettingsPage = lazy(() => import("@/pages/SettingsPage"));
+const UsersPage = lazy(() => import("@/pages/UsersPage"));
 const TaskDetailsPage = lazy(() => import("@/pages/TaskDetailsPage"));
 const MyWorkPage = lazy(() => import("@/pages/MyWorkPage"));
 const ProjectDetails = lazy(
-  () => import("../features/projects/components/ProjectDetails"),
+  () => import("@/features/projects/components/ProjectDetails"),
 );
 const ProjectsView = lazy(
-  () => import("../features/projects/components/ProjectsView"),
+  () => import("@/features/projects/components/ProjectsView"),
 );
 const WorkspaceLayout = lazy(
-  () => import("../layout/workspace/WorkspaceLayout"),
+  () => import("@/layout/workspace/WorkspaceLayout"),
 );
 const TeamOverview = lazy(
-  () => import("../features/teams/components/TeamOverview"),
+  () => import("@/features/teams/components/TeamOverview"),
 );
 const TeamMembersPage = lazy(
-  () => import("../features/teams/components/MembersView"),
+  () => import("@/features/teams/components/MembersView"),
 );
-const AppLayout = lazy(() => import("../layout/AppLayout"));
+const AppLayout = lazy(() => import("@/layout/AppLayout"));
 const TeamActivity = lazy(
-  () => import("../features/teams/components/TeamActivity"),
+  () => import("@/features/teams/components/TeamActivity"),
 );
 const TeamInsightsPage = lazy(
-  () => import("../features/teams/components/TeamInsightsPage"),
+  () => import("@/features/teams/components/TeamInsightsPage"),
 );
 const TeamOverdueTasksPage = lazy(
   () => import("@/features/teams/components/TeamOverdueTasksPage"),

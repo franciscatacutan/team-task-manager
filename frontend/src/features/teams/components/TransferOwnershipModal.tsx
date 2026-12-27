@@ -16,7 +16,7 @@ import { requestError } from "@/common/utils/requestError";
 import { authStorage } from "@/features/auth/utils/authStorage";
 import { useTransferOwnership } from "../hooks/useTransferOwnership";
 import { useTeamMembers } from "../hooks/useTeamMembers";
-import type { TeamMember } from "../types/team.type";
+import type { TeamMember } from "../types/team.types";
 
 interface Props {
   teamKey: string;

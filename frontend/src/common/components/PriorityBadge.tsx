@@ -1,9 +1,9 @@
-import type { TaskPriority } from "../../features/tasks/constants/task.constants";
-import { cn } from "../../lib/utils";
+import type { TaskPriority } from "@/features/tasks/constants/taskPriority.constants";
+import { cn } from "@/lib/utils";
 import {
   TASK_PRIORITY_LABEL,
   TASK_PRIORITY_STYLES,
-} from "../../features/tasks/constants/task.constants";
+} from "@/features/tasks/constants/taskPriority.constants";
 
 interface Props {
   priority: TaskPriority;

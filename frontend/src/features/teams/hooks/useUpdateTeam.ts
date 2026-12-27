@@ -5,7 +5,7 @@ import {
 } from "@/common/query/queryCache";
 import { queryKeys, mutationKeys } from "@/common/query/queryKeys";
 import { useQueryClient } from "@tanstack/react-query";
-import type { UpdateTeamInput } from "../types/team.type";
+import type { UpdateTeamInput } from "../types/team.types";
 import { updateTeam } from "../api/teamApi";
 
 export function useUpdateTeam(teamKey: string) {

@@ -12,12 +12,12 @@ import { getMyWork } from "@/features/tasks/api/taskApi";
 import {
   TASK_PRIORITY_LABEL,
   TASK_PRIORITY_STYLES,
-} from "@/features/tasks/constants/task.constants";
+} from "@/features/tasks/constants/taskPriority.constants";
 import type { MyWorkItem } from "@/features/tasks/types/task.types";
 import {
   TaskStatusLabel,
   TaskStatusStyles,
-} from "@/features/tasks/utils/task.constants";
+} from "@/features/tasks/constants/taskStatus.constants";
 
 const PAGE_SIZE = 20;
 

@@ -1,6 +1,9 @@
 import type { FilterGroup } from "@/common/types/filter.types";
-import { TaskStatusLabel } from "../utils/task.constants";
-import { TASK_PRIORITY_LABEL, TASK_PRIORITY_ORDER } from "./task.constants";
+import { TaskStatusLabel } from "./taskStatus.constants";
+import {
+  TASK_PRIORITY_LABEL,
+  TASK_PRIORITY_ORDER,
+} from "./taskPriority.constants";
 
 export function projectTaskFilters(includeArchived: boolean): FilterGroup[] {
   return [
