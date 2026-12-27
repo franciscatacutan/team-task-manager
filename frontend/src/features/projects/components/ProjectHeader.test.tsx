@@ -44,6 +44,8 @@ it("keeps archived project details reachable with the keyboard without exposing 
   expect(toggle).toHaveAttribute("aria-expanded", "true");
   expect(screen.getByText("Release checklist")).toBeVisible();
   expect(screen.getByText("maya@example.com")).toBeVisible();
+  expect(screen.getByText("Maya Reyes")).not.toHaveClass("truncate");
+  expect(screen.getByText("by Maya Reyes")).not.toHaveClass("truncate");
   expect(
     screen.queryByRole("button", { name: /create task/i }),
   ).not.toBeInTheDocument();

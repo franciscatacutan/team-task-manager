@@ -1,6 +1,6 @@
+import { getInitials } from "@/common/utils/getInitials";
 import {
   useEffect,
-  useMemo,
   useRef,
   useState,
   type FormEvent,
@@ -137,11 +137,6 @@ function SettingsEditor({
     },
   });
 
-  const initials = useMemo(() => {
-    if (!user) return "U";
-    return `${user.firstName?.[0] ?? ""}${user.lastName?.[0] ?? ""}` || "U";
-  }, [user]);
-
   useEffect(() => {
     if (emailError || passwordError)
       feedbackRef.current?.scrollIntoView({ block: "nearest" });
@@ -211,7 +206,7 @@ function SettingsEditor({
         <header className="flex flex-col gap-4 rounded-xl border border-border/60 bg-background p-5 shadow-sm lg:flex-row lg:items-center lg:justify-between">
           <div className="flex min-w-0 items-center gap-4">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-primary/10 text-base font-semibold text-primary">
-              {initials}
+              {getInitials(user, "U")}
             </div>
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">

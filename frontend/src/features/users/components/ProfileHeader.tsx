@@ -1,3 +1,4 @@
+import { getInitials } from "@/common/utils/getInitials";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Shield, UserRound, UsersRound } from "lucide-react";
 import type { UserProfile } from "../types/user.types";
@@ -58,8 +59,7 @@ export default function ProfileHeader({
             <div className="flex min-w-0 flex-1 items-start gap-5">
               <Avatar className="h-20 w-20 shrink-0 border-4 border-background shadow-md ring-1 ring-border/60">
                 <AvatarFallback className="bg-primary/10 text-lg font-semibold text-primary">
-                  {user?.firstName?.[0]}
-                  {user?.lastName?.[0]}
+                  {getInitials(user, "")}
                 </AvatarFallback>
               </Avatar>
 
