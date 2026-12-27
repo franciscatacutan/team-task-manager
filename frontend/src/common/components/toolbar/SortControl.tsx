@@ -1,3 +1,4 @@
+import { ChevronDown, ArrowDown, ArrowUp } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -38,15 +39,16 @@ export function SortControl<T extends string>({
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <div className="inline-flex h-10 rounded-xl border border-border/70 bg-background shadow-sm hover:shadow-md transition overflow-hidden">
+      <div className="inline-flex h-10 rounded-lg border border-input bg-background shadow-xs">
         <PopoverTrigger asChild>
           <Button
             variant="ghost"
-            className="flex-1 h-full px-4 rounded-none border-r border-border/60 hover:bg-muted/50"
+            className="flex-1 h-full px-2 rounded-r-none border-r border-input hover:bg-muted/50"
           >
             <span className="text-sm font-medium">
               {active?.label ?? "Sort"}
             </span>
+            <ChevronDown aria-hidden="true" className="size-4" />
           </Button>
         </PopoverTrigger>
 
@@ -55,11 +57,9 @@ export function SortControl<T extends string>({
           variant="ghost"
           aria-label={order === "asc" ? "Sort descending" : "Sort ascending"}
           onClick={onToggleOrder}
-          className="h-full px-3 rounded-none border-r border-border/60 hover:bg-muted/50"
+          className="h-full px-2 rounded-l-none hover:bg-muted/50"
         >
-          <span className="text-sm leading-none">
-            {order === "asc" ? "↑" : "↓"}
-          </span>
+          {order === "asc" ? <ArrowUp /> : <ArrowDown />}
         </Button>
       </div>
 

@@ -1,3 +1,4 @@
+import { useIsMobile } from "@/common/hooks/useIsMobile";
 import CreateButton from "@/common/components/CreateButton";
 import ArchiveBadge from "@/common/components/ArchiveBadge";
 import { Link, useNavigate } from "react-router";
@@ -47,7 +48,7 @@ const SORT_COLUMNS = [
   ["plannedStartDate", "Start"],
   ["plannedDueDate", "Due"],
   ["createdAt", "Created"],
-  ["lastActivityAt", "Last Activity"],
+  ["lastActivityAt", "Last activity"],
 ];
 
 export default function TaskList({
@@ -64,6 +65,66 @@ export default function TaskList({
   onSort,
 }: Props) {
   const navigate = useNavigate();
+  const mobile = useIsMobile();
+  if (mobile && isLoading) return <p role="status">Loading tasks…</p>;
+  if (mobile && tasks.length)
+    return (
+      <ul
+        aria-label="Tasks"
+        className="list-frame divide-y rounded-xl border bg-card shadow-panel"
+      >
+        {tasks.map((task) => (
+          <li key={task.taskNumber}>
+            <Link
+              className="block space-y-2 p-3 hover:bg-accent/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+              to={
+                "/teams/" +
+                teamKey +
+                "/projects/" +
+                projectKey +
+                "/tasks/" +
+                task.taskNumber
+              }
+            >
+              <div className="font-medium text-sm [overflow-wrap:anywhere]">
+                <span className="text-muted-foreground">
+                  #{task.taskNumber}{" "}
+                </span>
+                {task.name}{" "}
+                <ArchiveBadge
+                  archived={Boolean(task.deletedAt || task.readOnly)}
+                />
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className={TaskStatusStyles[task.status]}>
+                  {TaskStatusLabel[task.status]}
+                </span>
+                <span className={TASK_PRIORITY_STYLES[task.priority]}>
+                  {TASK_PRIORITY_LABEL[task.priority]}
+                </span>
+              </div>
+              <div className="text-xs text-muted-foreground [overflow-wrap:anywhere]">
+                {task.assignedUser
+                  ? [
+                      task.assignedUser.firstName,
+                      task.assignedUser.lastName,
+                    ].join(" ")
+                  : "Unassigned"}
+              </div>
+              <div className="flex flex-wrap justify-between gap-2 text-xs text-muted-foreground">
+                <span>
+                  Start{" "}
+                  {formatDate(task.plannedStartDay ?? task.plannedStartDate)}
+                </span>
+                <span>
+                  Due {formatDate(task.plannedDueDay ?? task.plannedDueDate)}
+                </span>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    );
 
   function openTask(taskNumber: number) {
     navigate(`/teams/${teamKey}/projects/${projectKey}/tasks/${taskNumber}`);

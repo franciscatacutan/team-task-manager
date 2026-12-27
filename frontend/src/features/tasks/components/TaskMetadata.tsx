@@ -35,7 +35,7 @@ interface Props {
 
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
   return (
-    <div className="grid gap-1.5 border-b border-border/50 py-2.5 last:border-b-0 first:pt-0 last:pb-0 sm:grid-cols-[5.75rem_minmax(0,1fr)] sm:items-center sm:gap-3">
+    <div className="grid gap-1.5 border-b border-border/50 py-2.5 last:border-b-0 first:pt-0 last:pb-0 @sm:grid-cols-[5.75rem_minmax(0,1fr)] @sm:items-center @sm:gap-3">
       <div className="text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
         {label}
       </div>
@@ -144,7 +144,7 @@ export default function TaskMetadata({
   }
 
   return (
-    <section className="rounded-2xl border border-border/60 bg-background p-4 shadow-xs">
+    <section className="@container rounded-2xl border border-border/60 bg-background p-4 shadow-xs">
       <div>
         <h2 className="text-sm font-semibold text-foreground">Details</h2>
       </div>

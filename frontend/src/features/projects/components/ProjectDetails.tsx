@@ -50,7 +50,7 @@ import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useProjectInsights } from "../hooks/useProjectInsights";
 import { BASE_SORT_OPTIONS } from "@/common/constants/sort.constants";
 import Toolbar from "@/common/components/toolbar/ToolBar";
-import { PROJECT_TASK_FILTERS } from "@/features/tasks/constants/taskFilter.constants";
+import { projectTaskFilters } from "@/features/tasks/constants/taskFilter.constants";
 import type { SortField, SortOrder } from "@/common/types/sort.types";
 import { Pagination } from "@/common/components/pagination/Pagination";
 import type { WorkspaceOutletContext } from "@/layout/workspace/WorkspaceLayout";
@@ -65,12 +65,6 @@ function isProjectView(value: string | null): value is ProjectView {
 function getPaginationOptions(view: ProjectView) {
   return view === "list" ? [10, 20, 40] : [12, 24, 36];
 }
-
-const boardSortOptions = BASE_SORT_OPTIONS.map((option) =>
-  option.value === "lastActivityAt"
-    ? { ...option, label: "Last activity" }
-    : option,
-);
 
 export default function ProjectDetails() {
   const { teamKey, projectKey } = useParams<{
@@ -99,12 +93,9 @@ export default function ProjectDetails() {
   const search = params.get("q") ?? "";
   const requestedSort = params.get("sort");
   const sortField =
-    requestedSort === "taskNumber"
-      ? requestedSort
-      : (TASK_LIST_SORT_OPTIONS.find(({ value }) => value === requestedSort)
-          ?.value ?? "lastActivityAt");
+    TASK_LIST_SORT_OPTIONS.find(({ value }) => value === requestedSort)
+      ?.value ?? "lastActivityAt";
   const sortOrder: SortOrder = params.get("order") === "asc" ? "asc" : "desc";
-  const statusFilter = params.getAll("status").filter(isTaskStatus);
   const priorityFilter = [
     ...new Set(params.getAll("priority").filter(isTaskPriority)),
   ];
@@ -123,14 +114,7 @@ export default function ProjectDetails() {
   const sort = `${sortField},${sortOrder}`;
 
   const sortOptions =
-    view === "board" ? boardSortOptions : TASK_LIST_SORT_OPTIONS;
-  const hasActiveFilters =
-    search.trim().length > 0 ||
-    statusFilter.length > 0 ||
-    priorityFilter.length > 0 ||
-    Boolean(assigneeId) ||
-    overdue ||
-    deletedFilter !== "ACTIVE";
+    view === "board" ? BASE_SORT_OPTIONS : TASK_LIST_SORT_OPTIONS;
 
   // ---------------- DATA ----------------
 
@@ -147,6 +131,18 @@ export default function ProjectDetails() {
   const effectiveDeletedFilter: DeletedFilter = isProjectReadOnly
     ? "ALL"
     : deletedFilter;
+  const includeArchived = effectiveDeletedFilter !== "ACTIVE";
+  const statusFilter = params
+    .getAll("status")
+    .filter(isTaskStatus)
+    .filter((status) => includeArchived || status !== "DELETED");
+  const hasActiveFilters =
+    search.trim().length > 0 ||
+    statusFilter.length > 0 ||
+    priorityFilter.length > 0 ||
+    Boolean(assigneeId) ||
+    overdue ||
+    deletedFilter !== "ACTIVE";
   const filterValues = {
     statusFilter,
     priorityFilter,
@@ -255,6 +251,9 @@ export default function ProjectDetails() {
       updateView({ overdue: value === "true" ? value : null, page: null });
     } else if (key === "deletedFilter") {
       updateView({
+        ...(value !== "DELETED" && value !== "ALL"
+          ? { status: statusFilter.filter((status) => status !== "DELETED") }
+          : {}),
         visibility: value === "DELETED" || value === "ALL" ? value : null,
         page: null,
       });
@@ -309,9 +308,11 @@ export default function ProjectDetails() {
   } = useProjectInsights(teamKey || "", projectKey || "", showInsights);
 
   // ------------------ FILTERS ------------------
-  const filterConfig = permissions.canViewDeleteTask
-    ? [...PROJECT_TASK_FILTERS, ...DELETED_FILTER]
-    : PROJECT_TASK_FILTERS;
+  const taskFilterGroups = projectTaskFilters(includeArchived);
+  const filterConfig =
+    permissions.canViewDeleteTask && !isProjectReadOnly
+      ? [...taskFilterGroups, ...DELETED_FILTER]
+      : taskFilterGroups;
 
   const filters = {
     config: filterConfig,
@@ -360,6 +361,8 @@ export default function ProjectDetails() {
       />
       {(visibleView === "board" || visibleView === "list") && (
         <Toolbar
+          mobileListSort
+          extraActiveCount={assigneeId ? 1 : 0}
           compact
           search={{
             label: "Search tasks",

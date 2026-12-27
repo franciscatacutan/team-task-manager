@@ -1,3 +1,4 @@
+import { useIsMobile } from "@/common/hooks/useIsMobile";
 import { type DeletedFilter } from "../../types/deletedFilter.types";
 import { FilterPopover } from "./FilterPopover";
 import SearchBar from "@/common/components/toolbar/SearchBar";
@@ -9,6 +10,8 @@ import type { ReactNode } from "react";
 type FilterValues = Record<string, string | string[] | undefined>;
 
 interface Props {
+  mobileListSort?: boolean;
+  extraActiveCount?: number;
   compact?: boolean;
   children?: ReactNode;
   search: {
@@ -37,6 +40,8 @@ interface Props {
 }
 
 export default function Toolbar({
+  mobileListSort,
+  extraActiveCount,
   compact = false,
   children,
   search,
@@ -44,6 +49,8 @@ export default function Toolbar({
   view,
   sort,
 }: Props) {
+  const mobile = useIsMobile();
+  const foldIntoFilters = mobile && !!filters;
   return (
     <section
       className={
@@ -61,10 +68,11 @@ export default function Toolbar({
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 max-md:justify-between">
           {filters && (
             <FilterPopover
               label="Filters"
+              extraActiveCount={foldIntoFilters ? extraActiveCount : 0}
               config={filters.config}
               values={filters.values}
               onChange={filters.onChange}
@@ -79,11 +87,13 @@ export default function Toolbar({
                 });
                 filters.onDeletedChange?.("ACTIVE");
               }}
-            />
+            >
+              {foldIntoFilters && children}
+            </FilterPopover>
           )}
 
-          {children}
-          {view === "board" && (
+          {!foldIntoFilters && children}
+          {(view === "board" || (mobile && mobileListSort)) && (
             <SortControl
               field={sort.field}
               order={sort.order}
