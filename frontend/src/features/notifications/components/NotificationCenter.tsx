@@ -198,10 +198,11 @@ export default function NotificationCenter() {
 
       <PopoverContent
         align="end"
-        className="w-[24rem] max-w-[calc(100vw-2rem)] gap-0 p-0"
+        collisionPadding={12}
+        className="w-[24rem] max-w-[calc(100vw-1.5rem)] max-h-[var(--radix-popover-content-available-height)] gap-0 overflow-y-auto p-0"
       >
         <PopoverHeader className="px-4 py-3">
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <PopoverTitle>Notifications</PopoverTitle>
               <p className="mt-0.5 text-xs text-muted-foreground">
@@ -289,7 +290,7 @@ export default function NotificationCenter() {
           </p>
         )}
         <div
-          className="max-h-[28rem] overflow-y-auto p-2 pt-0"
+          className="min-h-24 max-h-[28rem] overflow-y-auto overscroll-contain p-2 pt-0"
           aria-busy={notificationsQuery.isFetching || busy}
         >
           {notificationsQuery.isError ? (
@@ -394,15 +395,15 @@ function NotificationItem({
       <span className="min-w-0 flex-1">
         <span className="flex items-start justify-between gap-3">
           <span className="min-w-0">
-            <span className="flex min-w-0 items-center gap-2">
-              <span className="truncate text-sm font-medium text-foreground">
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="[overflow-wrap:anywhere] text-sm font-medium text-foreground">
                 {notification.title}
               </span>
               <span className="shrink-0 rounded-full border border-border/60 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.08em] text-foreground/75">
                 {eventLabel}
               </span>
             </span>
-            <span className="mt-0.5 line-clamp-2 text-xs leading-5 text-foreground/75">
+            <span className="mt-1 block [overflow-wrap:anywhere] text-xs leading-5 text-foreground/75">
               {notification.body}
             </span>
           </span>
