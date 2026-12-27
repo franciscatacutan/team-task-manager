@@ -43,9 +43,9 @@ export default function ProjectHeader({
   const isDeleted = Boolean(project.deletedAt || project.readOnly);
 
   return (
-    <header className="shrink-0 rounded-xl border border-border bg-card p-3 shadow-panel">
+    <header className="@container shrink-0 rounded-xl border border-border bg-card p-3 shadow-panel">
       <div className="flex flex-wrap items-center gap-2">
-        <div className="flex w-full min-w-0 items-center justify-between gap-2 md:mr-auto md:w-auto md:max-w-full md:justify-start">
+        <div className="flex w-full min-w-0 items-center justify-between gap-2 @2xl:w-auto @2xl:max-w-full @2xl:justify-start">
           <div className="min-w-0 [overflow-wrap:anywhere]">
             <EditableField
               displayClassName="w-full text-xl font-semibold leading-tight tracking-normal text-foreground sm:text-2xl"
@@ -78,24 +78,27 @@ export default function ProjectHeader({
             ) : null}
           </div>
         </div>
-        <button
-          type="button"
-          aria-expanded={expanded}
-          aria-controls={detailsId}
-          onClick={() => setExpanded(!expanded)}
-          className="inline-flex h-11 md:h-9 items-center gap-1 rounded-lg px-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-        >
-          Project details{" "}
-          <ChevronDown
-            aria-hidden="true"
-            className={expanded ? "size-4 rotate-180" : "size-4"}
-          />
-        </button>
-        <div className="ml-auto flex items-center gap-2 md:ml-0">
+        <div className="ml-auto flex w-full items-center justify-between gap-2 @2xl:w-auto">
+          <button
+            type="button"
+            aria-label="Project details"
+            aria-expanded={expanded}
+            aria-controls={detailsId}
+            onClick={() => setExpanded(!expanded)}
+            className="inline-flex h-11 @2xl:h-9 items-center gap-1 rounded-lg px-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            <span className="@max-[18rem]:hidden">Project details</span>
+            <span className="@min-[18rem]:hidden">Details</span>
+            <ChevronDown
+              aria-hidden="true"
+              className={expanded ? "size-4 rotate-180" : "size-4"}
+            />
+          </button>
+
           {permissions.canCreateTask && (
             <CreateButton
               entity="task"
-              className="flex-1 sm:flex-none"
+              className="w-auto shrink-0 @max-2xl:h-11"
               onClick={onCreateTask}
             />
           )}

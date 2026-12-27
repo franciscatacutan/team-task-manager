@@ -91,20 +91,14 @@ export default function UsersPage() {
   };
 
   const handleSort = (field: SortField) => {
-    setSortField((prevField) => {
-      if (prevField === field) {
-        setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
-        return prevField;
-      }
-
-      setSortOrder("desc");
-      return field;
-    });
+    setSortOrder(field === sortField && sortOrder === "desc" ? "asc" : "desc");
+    setSortField(field);
 
     setPage(0);
   };
 
   const handleToggleSortOrder = () => {
+    setPage(0);
     setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
   };
 
@@ -144,6 +138,7 @@ export default function UsersPage() {
         <UsersHeader users={users} />
 
         <Toolbar
+          mobileListSort
           search={{
             label: "Search users",
             value: search,
