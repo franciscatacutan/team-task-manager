@@ -19,7 +19,7 @@ import {
   vi,
 } from "vitest";
 import type { ReactNode } from "react";
-import type { TeamMember } from "../types/team.type";
+import type { TeamMember } from "../types/team.types";
 import { addMembers, removeMembers } from "../api/teamMemberApi";
 import { AddMemberForm } from "./AddMemberForm";
 import AddMembersModal from "./AddMembersModal";

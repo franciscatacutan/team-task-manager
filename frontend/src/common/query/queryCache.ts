@@ -4,7 +4,7 @@ import {
   type QueryKey,
 } from "@tanstack/react-query";
 import { authStorage } from "@/features/auth/utils/authStorage";
-import type { User } from "@/features/users/types/userType";
+import type { User } from "@/features/users/types/user.types";
 import { queryKeys as keys } from "./queryKeys";
 
 /** Cancel an older read before installing the server response; never mutate cached objects. */

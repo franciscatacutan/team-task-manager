@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { describe, expect, it } from "vitest";
 import { createTaskSchema } from "./createTaskSchema";
-import { TASK_PRIORITIES } from "../constants/task.constants";
+import { TASK_PRIORITIES } from "../constants/taskPriority.constants";
 
 const input = {
   name: "Task",

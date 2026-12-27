@@ -23,7 +23,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { SortHeader } from "@/common/components/toolbar/SortHeader";
-import type { User } from "../types/userType";
+import type { User } from "../types/user.types";
 import {
   DropdownMenu,
   DropdownMenuContent,

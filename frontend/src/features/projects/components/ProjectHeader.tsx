@@ -11,7 +11,7 @@ import type { Project } from "../types/project.types";
 import {
   ProjectStatusLabel,
   ProjectStatusStyles,
-} from "../utils/project.constants";
+} from "../constants/projectStatus.constants";
 import type { ProjectPermissions } from "../utils/projectPermissions";
 import { DeleteProjectButton } from "./DeleteProjectButton";
 import ProjectStatusControl from "./ProjectStatusControl";

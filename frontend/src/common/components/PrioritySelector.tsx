@@ -15,7 +15,7 @@ import {
   TASK_PRIORITY_LABEL,
   TASK_PRIORITY_STYLES,
   TASK_PRIORITY_ORDER,
-} from "../../features/tasks/constants/task.constants";
+} from "../../features/tasks/constants/taskPriority.constants";
 
 interface Props extends Pick<
   ComponentProps<typeof SelectTrigger>,

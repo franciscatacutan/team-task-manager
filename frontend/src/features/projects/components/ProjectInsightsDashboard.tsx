@@ -24,7 +24,7 @@ import type { ProjectInsights } from "../types/projectInsights.types";
 import {
   ProjectStatusLabel,
   ProjectStatusStyles,
-} from "../utils/project.constants";
+} from "../constants/projectStatus.constants";
 
 interface Props {
   insights?: ProjectInsights;

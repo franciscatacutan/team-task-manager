@@ -12,7 +12,7 @@ import type {
   TeamActivity,
   TeamMe,
   TeamMember,
-} from "../types/team.type";
+} from "../types/team.types";
 import type {
   TeamInsights,
   TeamOverdueTask,

@@ -1,6 +1,6 @@
 import { BASE_SORT_OPTIONS } from "@/common/constants/sort.constants";
 import type { SortField } from "@/common/types/sort.types";
-import type { TeamRole } from "../types/team.type";
+import type { TeamRole } from "../types/team.types";
 
 export const TEAM_ROLE_STYLES: Record<TeamRole, string> = {
   OWNER: "bg-review/10 text-review border-review/25",

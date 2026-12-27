@@ -11,7 +11,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { apiClient } from "@/api/apiClients";
 import { authStorage } from "@/features/auth/utils/authStorage";
-import type { User } from "../types/userType";
+import type { User } from "../types/user.types";
 import ResetUserPasswordDialog from "./ResetUserPasswordDialog";
 vi.mock("@/api/apiClients", () => ({ apiClient: { patch: vi.fn() } }));
 const target: User = {

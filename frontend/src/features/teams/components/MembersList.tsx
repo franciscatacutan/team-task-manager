@@ -35,7 +35,7 @@ import { cn } from "../../../lib/utils";
 import TransferOwnershipModal from "./TransferOwnershipModal";
 import type { TeamPermissions } from "../../teams/utils/teamPermissions";
 import { useTeamMe } from "../../teams/hooks/useTeamMe";
-import type { TeamMember } from "../types/team.type";
+import type { TeamMember } from "../types/team.types";
 import {
   Pagination,
   type PaginationProps,

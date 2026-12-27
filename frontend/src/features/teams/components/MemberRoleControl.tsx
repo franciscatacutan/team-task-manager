@@ -15,7 +15,7 @@ import { TEAM_ROLE_STYLES, TEAM_ROLE_LABEL } from "../constants/team.constants";
 import { useUpdateMemberRole } from "../hooks/useUpdateMemberRole";
 import { useMemberBatchSubmission } from "../hooks/useMemberBatchSubmission";
 import { cn } from "@/lib/utils";
-import type { TeamMember } from "../types/team.type";
+import type { TeamMember } from "../types/team.types";
 
 interface Props {
   teamKey: string;

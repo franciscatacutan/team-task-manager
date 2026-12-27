@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useLocation, useNavigate } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import TeamSidebar from "./TeamSidebar";
-import type { Team } from "../types/team.type";
+import type { Team } from "../types/team.types";
 const state = vi.hoisted(() => ({
   mobile: true,
   role: "USER",

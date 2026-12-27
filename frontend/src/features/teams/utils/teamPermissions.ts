@@ -1,6 +1,6 @@
 import { resolveRoles } from "../../../common/utils/roleHelpers";
-import type { UserRole } from "../../users/types/userRole";
-import type { NullableTeamRole } from "../types/team.type";
+import type { UserRole } from "../../users/types/userRole.types";
+import type { NullableTeamRole } from "../types/team.types";
 
 export interface TeamPermissions {
   canViewInsights: boolean;

@@ -8,7 +8,7 @@ import {
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import ProjectAssigneeFilter from "@/features/tasks/components/ProjectAssigneeFilter";
-import { isTaskPriority } from "@/features/tasks/constants/task.constants";
+import { isTaskPriority } from "@/features/tasks/constants/taskPriority.constants";
 import type { TaskQueryParams } from "@/features/tasks/types/task.types";
 
 import { useProject } from "../hooks/useProject";
@@ -20,9 +20,9 @@ import type { Task } from "../../tasks/types/task.types";
 import { getTaskPermissions } from "../../tasks/utils/taskPermissions";
 import {
   isTaskStatus,
-  TASK_LIST_SORT_OPTIONS,
   type TaskStatus,
-} from "../../tasks/utils/task.constants";
+} from "../../tasks/constants/taskStatus.constants";
+import { TASK_LIST_SORT_OPTIONS } from "../../tasks/constants/taskSort.constants";
 
 import ProjectHeader from "../../projects/components/ProjectHeader";
 import { useDebounce } from "../../../common/hooks/useDebounce";

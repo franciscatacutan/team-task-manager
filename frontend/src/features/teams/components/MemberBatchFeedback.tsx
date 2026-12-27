@@ -1,4 +1,4 @@
-import type { MemberBatchResult } from "../types/team.type";
+import type { MemberBatchResult } from "../types/team.types";
 
 export default function MemberBatchFeedback({
   result,

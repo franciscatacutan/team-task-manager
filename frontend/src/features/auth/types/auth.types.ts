@@ -1,4 +1,4 @@
-import type { User } from "../../users/types/userType";
+import type { User } from "../../users/types/user.types";
 
 export type AuthResponse = {
   token: string;

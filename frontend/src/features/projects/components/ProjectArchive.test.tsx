@@ -10,8 +10,8 @@ import {
 } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Project } from "../types/project.types";
-import type { UserRole } from "@/features/users/types/userRole";
-import type { NullableTeamRole } from "@/features/teams/types/team.type";
+import type { UserRole } from "@/features/users/types/userRole.types";
+import type { NullableTeamRole } from "@/features/teams/types/team.types";
 import type { ProjectPermissions } from "../utils/projectPermissions";
 import type { Task } from "../../tasks/types/task.types";
 import ProjectDetails from "./ProjectDetails";

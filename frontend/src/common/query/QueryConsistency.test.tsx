@@ -21,7 +21,7 @@ import { useAdminUpdateUser } from "@/features/users/hooks/useAdminUpdateUser";
 import { useUser } from "@/features/users/hooks/useUser";
 import { useUsers } from "@/features/users/hooks/useUsers";
 import * as users from "@/features/users/api/userApi";
-import type { User } from "@/features/users/types/userType";
+import type { User } from "@/features/users/types/user.types";
 import { useUpdateTask } from "@/features/tasks/hooks/useUpdateTask";
 import { useUpdateTaskStatus } from "@/features/tasks/hooks/useUpdateTaskStatus";
 import { useAssignUser } from "@/features/tasks/hooks/useAssignUser";
@@ -49,7 +49,7 @@ import { useTransferOwnership } from "@/features/teams/hooks/useTransferOwnershi
 import { useDeleteTeam } from "@/features/teams/hooks/UseDeleteTeam";
 import * as teams from "@/features/teams/api/teamApi";
 import * as members from "@/features/teams/api/teamMemberApi";
-import type { Team, TeamMember } from "@/features/teams/types/team.type";
+import type { Team, TeamMember } from "@/features/teams/types/team.types";
 import { useLogin } from "@/features/auth/hooks/useLogin";
 import { useRegister } from "@/features/auth/hooks/useRegister";
 import * as auth from "@/features/auth/api/auth.api";

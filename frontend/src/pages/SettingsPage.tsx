@@ -43,7 +43,7 @@ import {
 import { useSessionFormSubmission } from "@/common/hooks/useSessionFormSubmission";
 import QueryFailure from "@/common/components/QueryFailure";
 import { authStorage } from "@/features/auth/utils/authStorage";
-import type { User } from "@/features/users/types/userType";
+import type { User } from "@/features/users/types/user.types";
 
 type EmailFormValues = z.infer<typeof emailSchema>;
 type PasswordFormValues = z.infer<typeof passwordSchema>;

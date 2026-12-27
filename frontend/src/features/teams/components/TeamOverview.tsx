@@ -16,7 +16,7 @@ import { ActivityItem } from "../../../common/components/activity/ActivityItem";
 import {
   ProjectStatusLabel,
   ProjectStatusStyles,
-} from "../../projects/utils/project.constants";
+} from "../../projects/constants/projectStatus.constants";
 import { CreateProjectModal } from "../../projects/components/CreateProjectModal";
 import { getUserFromToken } from "../../users/api/userApi";
 import { useProjects } from "../../projects/hooks/useProjects";

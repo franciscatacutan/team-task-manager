@@ -3,7 +3,7 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import TaskBoard from "./TaskBoard";
 import type { Task } from "../types/task.types";
-import type { TaskStatus } from "../utils/task.constants";
+import type { TaskStatus } from "../constants/taskStatus.constants";
 const task = {
   taskNumber: 17,
   name: "Keyboard task",

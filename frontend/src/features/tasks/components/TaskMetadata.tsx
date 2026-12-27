@@ -2,7 +2,7 @@ import { getInitials } from "@/common/utils/getInitials";
 import type { Task, UpdateTaskInput } from "../types/task.types";
 import TeamMemberSelector from "../../teams/components/TeamMemberSelector";
 import { useState } from "react";
-import type { TaskPriority } from "../constants/task.constants";
+import type { TaskPriority } from "../constants/taskPriority.constants";
 import { taskMutationError } from "../utils/taskMutationError";
 
 import { useAssignUser } from "../hooks/useAssignUser";
@@ -15,7 +15,7 @@ import {
   TaskStatusLabel,
   TaskStatusStyles,
   type TaskStatus,
-} from "../utils/task.constants";
+} from "../constants/taskStatus.constants";
 import { useUpdateTaskStatus } from "../hooks/useUpdateTaskStatus";
 import { format, parseISO } from "date-fns";
 import { CalendarIcon } from "lucide-react";
@@ -24,7 +24,7 @@ import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
 import {
   TASK_PRIORITY_LABEL,
   TASK_PRIORITY_STYLES,
-} from "../constants/task.constants";
+} from "../constants/taskPriority.constants";
 
 interface Props {
   permissions: TaskPermissions;

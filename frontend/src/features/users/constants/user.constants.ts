@@ -1,5 +1,5 @@
 import type { SortField } from "@/common/types/sort.types";
-import type { UserRole } from "../types/userRole";
+import type { UserRole } from "../types/userRole.types";
 
 export const USER_ROLE_LABEL: Record<UserRole, string> = {
   USER: "User",

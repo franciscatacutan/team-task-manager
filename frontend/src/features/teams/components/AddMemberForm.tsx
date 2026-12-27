@@ -16,11 +16,11 @@ import {
 import MultiUserSelector from "@/common/components/MultiUserSelector";
 import { cn } from "@/lib/utils";
 import { authStorage } from "@/features/auth/utils/authStorage";
-import type { UserIdentity } from "@/features/users/types/userType";
+import type { UserIdentity } from "@/features/users/types/user.types";
 import { TEAM_ROLE_STYLES, TEAM_ROLE_LABEL } from "../constants/team.constants";
 import { useAddMembers } from "../hooks/useAddMembers";
 import { useMemberBatchSubmission } from "../hooks/useMemberBatchSubmission";
-import type { AddMembersResult } from "../types/team.type";
+import type { AddMembersResult } from "../types/team.types";
 import { memberBatchError } from "../utils/memberBatchError";
 import MemberBatchFeedback from "./MemberBatchFeedback";
 

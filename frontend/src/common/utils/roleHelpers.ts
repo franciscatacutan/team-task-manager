@@ -1,5 +1,5 @@
-import type { NullableTeamRole } from "../../features/teams/types/team.type";
-import type { UserRole } from "../../features/users/types/userRole";
+import type { NullableTeamRole } from "../../features/teams/types/team.types";
+import type { UserRole } from "../../features/users/types/userRole.types";
 
 export function resolveRoles(
   globalRole?: UserRole,

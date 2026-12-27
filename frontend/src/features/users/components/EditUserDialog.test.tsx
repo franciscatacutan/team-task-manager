@@ -20,7 +20,7 @@ import {
 import { apiClient } from "@/api/apiClients";
 import { authStorage } from "@/features/auth/utils/authStorage";
 import { queryKeys } from "@/common/query/queryKeys";
-import type { User } from "../types/userType";
+import type { User } from "../types/user.types";
 import EditUserDialog from "./EditUserDialog";
 vi.mock("@/api/apiClients", () => ({ apiClient: { patch: vi.fn() } }));
 const target: User = {

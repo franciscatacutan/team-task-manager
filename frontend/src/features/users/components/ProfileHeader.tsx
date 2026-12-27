@@ -1,6 +1,6 @@
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Shield, UserRound, UsersRound } from "lucide-react";
-import type { UserProfile } from "../types/userType";
+import type { UserProfile } from "../types/user.types";
 import { USER_ROLE_LABEL, USER_ROLE_STYLES } from "../constants/user.constants";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";

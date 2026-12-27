@@ -1,4 +1,4 @@
-import type { UserRole } from "../../users/types/userRole";
+import type { UserRole } from "../../users/types/userRole.types";
 import type { ActivityRecord } from "../../../common/types/activity.types";
 
 export interface Team {

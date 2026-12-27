@@ -15,7 +15,7 @@ import { queryKeys } from "@/common/query/queryKeys";
 import { authStorage } from "@/features/auth/utils/authStorage";
 import { changeAccountArchive, getAccountAccessReview } from "../api/userApi";
 import { USER_ROLE_LABEL } from "../constants/user.constants";
-import type { User } from "../types/userType";
+import type { User } from "../types/user.types";
 import { userMutationError } from "../utils/userMutationError";
 
 export default function AccountLifecycleDialog({

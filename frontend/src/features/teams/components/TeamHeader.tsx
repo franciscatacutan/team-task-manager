@@ -7,7 +7,7 @@ import EditableField from "../../../common/components/EditableField";
 import { useUpdateTeam } from "../hooks/useUpdateTeam";
 import type { TeamPermissions } from "../utils/teamPermissions";
 import { DeleteTeam } from "./DeleteTeamModal";
-import type { Team } from "../types/team.type";
+import type { Team } from "../types/team.types";
 
 interface Props {
   teamKey: string;

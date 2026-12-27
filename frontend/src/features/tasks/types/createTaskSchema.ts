@@ -1,4 +1,4 @@
-import { TASK_PRIORITIES } from "../constants/task.constants";
+import { TASK_PRIORITIES } from "../constants/taskPriority.constants";
 import { z } from "zod";
 
 export const createTaskSchema = z

@@ -15,7 +15,7 @@ import { getTeamPermissions } from "../utils/teamPermissions";
 import { getUserFromToken } from "../../users/api/userApi";
 import { useTeamMe } from "../hooks/useTeamMe";
 import RemoveMultiMembersModal from "./RemoveMultiMemberModal";
-import type { TeamRole } from "../types/team.type";
+import type { TeamRole } from "../types/team.types";
 import type { WorkspaceOutletContext } from "@/layout/workspace/WorkspaceLayout";
 
 export default function MembersPage() {

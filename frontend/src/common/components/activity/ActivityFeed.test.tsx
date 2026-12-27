@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { ActivityFeed } from "./ActivityFeed";
-import type { TeamActivity } from "@/features/teams/types/team.type";
+import type { TeamActivity } from "@/features/teams/types/team.types";
 
 const item: TeamActivity = {
   id: "event-1",

@@ -22,10 +22,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AlertCircle, LayoutGrid, LayoutList, RefreshCw } from "lucide-react";
 import ProjectsList from "./ProjectsList";
 import { useBoardListView } from "@/common/hooks/useBoardListView";
-import {
-  isProjectStatus,
-  PROJECT_LIST_SORT_OPTIONS,
-} from "../utils/project.constants";
+import { isProjectStatus } from "../constants/projectStatus.constants";
+import { PROJECT_LIST_SORT_OPTIONS } from "../constants/projectSort.constants";
 import type { ProjectStatus } from "../types/project.types";
 import { BASE_SORT_OPTIONS } from "@/common/constants/sort.constants";
 import Toolbar from "@/common/components/toolbar/ToolBar";

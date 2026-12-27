@@ -3,7 +3,7 @@ import { queryKeys } from "@/common/query/queryKeys";
 import { useQuery } from "@tanstack/react-query";
 import { getTeams } from "../api/teamApi";
 import type { DeletedFilter } from "../../../common/types/deletedFilter.types";
-import type { Team } from "../types/team.type";
+import type { Team } from "../types/team.types";
 import type { PageResponse } from "../../../common/types/pageResponse.types";
 
 export const useTeams = (

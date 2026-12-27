@@ -4,7 +4,7 @@ import Sidebar from "../../features/teams/components/TeamSidebar";
 import { useTeam } from "@/features/teams/hooks/useTeam";
 import WorkspaceSkeleton from "./WorkspaceSkeleton";
 import WorkspaceError from "./WorkspaceError";
-import type { Team } from "@/features/teams/types/team.type";
+import type { Team } from "@/features/teams/types/team.types";
 
 export interface WorkspaceOutletContext {
   team: Team;

@@ -1,7 +1,7 @@
 import { Search } from "lucide-react";
 
 import { Input } from "../../../components/ui/input";
-import type { TeamRole } from "../types/team.type";
+import type { TeamRole } from "../types/team.types";
 import { FilterPopover } from "@/common/components/toolbar/FilterPopover";
 import { TEAM_MEMBER_FILTER } from "../constants/teamMember.constants";
 

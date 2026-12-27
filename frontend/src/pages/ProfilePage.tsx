@@ -7,7 +7,7 @@ import ProfileHeader from "@/features/users/components/ProfileHeader";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 
 import EditUserDialog from "@/features/users/components/EditUserDialog";
-import type { User } from "@/features/users/types/userType";
+import type { User } from "@/features/users/types/user.types";
 import Toolbar from "@/common/components/toolbar/ToolBar";
 import {
   DELETED_FILTER,

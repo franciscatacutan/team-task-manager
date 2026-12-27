@@ -1,6 +1,6 @@
-import type { UserRole } from "./userRole";
+import type { UserRole } from "./userRole.types";
 import type { PageResponse } from "@/common/types/pageResponse.types";
-import type { TeamRole } from "@/features/teams/types/team.type";
+import type { TeamRole } from "@/features/teams/types/team.types";
 
 export interface AccountTeamAccess {
   key: string;

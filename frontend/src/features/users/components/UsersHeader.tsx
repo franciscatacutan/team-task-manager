@@ -1,7 +1,7 @@
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { UsersRound, Shield } from "lucide-react";
-import type { User } from "../types/userType";
-import type { UserRole } from "../types/userRole";
+import type { User } from "../types/user.types";
+import type { UserRole } from "../types/userRole.types";
 
 interface Props {
   users: User[];

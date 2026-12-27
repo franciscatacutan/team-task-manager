@@ -18,7 +18,7 @@ import {
   PopoverTrigger,
 } from "../../components/ui/popover";
 import { cn } from "../../lib/utils";
-import type { UserIdentity } from "../../features/users/types/userType";
+import type { UserIdentity } from "../../features/users/types/user.types";
 
 interface Props extends Pick<
   ComponentPropsWithoutRef<"div">,

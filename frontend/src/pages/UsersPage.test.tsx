@@ -4,7 +4,7 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { queryKeys } from "@/common/query/queryKeys";
-import type { User } from "@/features/users/types/userType";
+import type { User } from "@/features/users/types/user.types";
 import {
   changeAccountArchive,
   getAccountAccessReview,

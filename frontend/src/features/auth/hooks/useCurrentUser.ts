@@ -2,7 +2,7 @@ import { queryKeys } from "@/common/query/queryKeys";
 import { useQuery } from "@tanstack/react-query";
 import { authStorage } from "../utils/authStorage";
 import { apiClient } from "../../../api/apiClients";
-import type { User } from "../../users/types/userType";
+import type { User } from "../../users/types/user.types";
 
 export const useCurrentUser = () => {
   return useQuery({

@@ -17,7 +17,7 @@ import { Input } from "@/components/ui/input";
 import FormField from "@/common/components/FormFieldWrapper";
 import { requestError } from "@/common/utils/requestError";
 import { authStorage } from "@/features/auth/utils/authStorage";
-import type { User } from "../types/userType";
+import type { User } from "../types/user.types";
 import { useAdminResetUserPassword } from "../hooks/useAdminResetUserPassword";
 
 const schema = z
