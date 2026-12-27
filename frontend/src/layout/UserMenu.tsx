@@ -30,7 +30,7 @@ export default function UserMenu({ onLogout, isLoggingOut }: Props) {
           variant="ghost"
           className="flex h-11 min-w-11 items-center gap-2 rounded-xl px-2 sm:h-9 sm:min-w-9"
         >
-          <Avatar className="h-5 w-5">
+          <Avatar aria-hidden="true" className="h-5 w-5">
             <AvatarFallback>{getInitials(user)}</AvatarFallback>
           </Avatar>
 

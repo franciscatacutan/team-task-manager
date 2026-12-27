@@ -99,7 +99,9 @@ describe("KPI response contracts", () => {
       </MemoryRouter>,
     );
     expect(
-      screen.getByRole("link", { name: "View overdue tasks (1)" }),
+      screen.getByRole("link", {
+        name: /^Overdue tasks 1 .*View overdue tasks$/,
+      }),
     ).toHaveAttribute("href", "/teams/DELIVERY/insights/overdue");
   });
 
@@ -140,7 +142,7 @@ describe("KPI response contracts", () => {
       </MemoryRouter>,
     );
     expect(
-      screen.getByRole("link", { name: "View overdue tasks (1)" }),
+      screen.getByRole("link", { name: /^Overdue 1 .*View overdue tasks$/ }),
     ).toHaveAttribute(
       "href",
       "/teams/DELIVERY/projects/PORTAL?view=list&overdue=true",

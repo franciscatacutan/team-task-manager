@@ -143,3 +143,36 @@ it("restores the tab on reload and resets only demo data", async () => {
   expect(sessionStorage.getItem("unrelated")).toBe("keep");
   sessionStorage.removeItem("unrelated");
 });
+
+it("accepts same-day tasks and rejects reversed dates before changing demo data", async () => {
+  const input = {
+    name: "One-day review",
+    assigneeId: visitor.id,
+    priority: "HIGH",
+    plannedStartDate: "2026-11-04",
+    plannedDueDate: "2026-11-04",
+  };
+  const conflict = {
+    response: {
+      status: 409,
+      data: { message: "Due date must be on or after the start date." },
+    },
+  };
+  const earlier = { plannedDueDate: "2026-11-03" };
+  await expect(
+    apiClient.post(tasks, { ...input, ...earlier }),
+  ).rejects.toMatchObject(conflict);
+  const { data } = await apiClient.post(tasks, input);
+  const path = tasks + "/" + data.taskNumber;
+  await expect(
+    apiClient.patch(path, { ...earlier, name: "Invalid" }),
+  ).rejects.toMatchObject(conflict);
+  await expect(
+    apiClient.patch(path, { plannedStartDate: "2026-11-05" }),
+  ).rejects.toMatchObject(conflict);
+  expect((await apiClient.get(path)).data).toMatchObject(input);
+  expect(
+    (await apiClient.get(tasks, { params: { search: input.name } })).data
+      .totalElements,
+  ).toBe(1);
+});

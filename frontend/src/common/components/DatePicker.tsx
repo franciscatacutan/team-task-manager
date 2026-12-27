@@ -27,14 +27,17 @@ export default function DatePicker({
   placeholder = "Pick a date",
   disabled,
   triggerDisabled = false,
+  "aria-label": label,
   ...controlProps
 }: Props) {
   const [open, setOpen] = useState(false);
+  const text = value ? format(value, "MMM d, yyyy") : placeholder;
   return (
     <Popover open={open && !triggerDisabled} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button
           {...controlProps}
+          aria-label={label ? `${label}: ${text}` : undefined}
           type="button"
           disabled={triggerDisabled}
           variant="outline"
@@ -48,13 +51,14 @@ export default function DatePicker({
               <CalendarIcon className="h-3.5 w-3.5" />
             </span>
             <span className="min-w-0 text-sm leading-5">
-              {value ? (
-                <span className="block truncate font-medium text-foreground">
-                  {format(value, "MMM d, yyyy")}
-                </span>
-              ) : (
-                <span className="block truncate">{placeholder}</span>
-              )}
+              <span
+                className={cn(
+                  "block truncate",
+                  value && "font-medium text-foreground",
+                )}
+              >
+                {text}
+              </span>
             </span>
           </span>
 
@@ -68,6 +72,16 @@ export default function DatePicker({
       >
         <Calendar
           mode="single"
+          labels={{
+            labelDayButton: (date, modifiers) =>
+              [
+                modifiers.today && "Today",
+                format(date, "EEEE, MMMM d, yyyy"),
+                modifiers.selected && "selected",
+              ]
+                .filter(Boolean)
+                .join(", "),
+          }}
           selected={value}
           defaultMonth={value}
           onSelect={onChange}

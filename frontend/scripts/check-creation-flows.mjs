@@ -160,7 +160,10 @@ try {
       .first()
       .click();
     await page
-      .getByRole("menuitem", { name: `New ${entity}`, exact: true })
+      .getByRole("menuitem", {
+        name: `Create ${entity.toLowerCase()}`,
+        exact: true,
+      })
       .click();
     const dialog = page.getByRole("dialog", {
       name: `Create ${entity}`,
@@ -211,9 +214,7 @@ try {
         0,
       );
       await supportMenu.getByRole("option", { name: /Support Owner/ }).click();
-      await dialog
-        .getByRole("button", { name: "Planned Start", exact: true })
-        .click();
+      await dialog.getByRole("button", { name: /^Planned Start: / }).click();
       await page
         .locator(
           '[data-slot="popover-content"][data-state="open"] button[data-day="11/4/2026"]',
@@ -221,9 +222,7 @@ try {
         .click();
       // Escape dismisses the date popover, not the owning dialog.
       await page.keyboard.press("Escape");
-      await dialog
-        .getByRole("button", { name: "Planned Due", exact: true })
-        .click();
+      await dialog.getByRole("button", { name: /^Planned Due: / }).click();
       await page
         .locator(
           '[data-slot="popover-content"][data-state="open"] button[data-day="11/5/2026"]',
@@ -279,7 +278,10 @@ try {
     const before = writes.length;
     const firstArrival = nextCreate();
     await dialog
-      .getByRole("button", { name: `Create ${entity}`, exact: true })
+      .getByRole("button", {
+        name: `Create ${entity.toLowerCase()}`,
+        exact: true,
+      })
       .click();
     await page.waitForFunction(() =>
       document.querySelector('form[aria-busy="true"]'),
@@ -325,7 +327,7 @@ try {
         .getByRole("heading", { name: "Create Task", exact: true })
         .boundingBox();
       await dialog
-        .getByRole("button", { name: "Planned Due", exact: true })
+        .getByRole("button", { name: /^Planned Due: / })
         .scrollIntoViewIfNeeded();
       assert.ok(await body.evaluate((element) => element.scrollTop > 0));
       const headerAfter = await dialog
@@ -333,10 +335,10 @@ try {
         .boundingBox();
       assert.equal(headerAfter.y, headerBefore.y);
       const dueBounds = await dialog
-        .getByRole("button", { name: "Planned Due", exact: true })
+        .getByRole("button", { name: /^Planned Due: / })
         .boundingBox();
       const submitBounds = await dialog
-        .getByRole("button", { name: "Create Task", exact: true })
+        .getByRole("button", { name: "Create task", exact: true })
         .boundingBox();
       assert.ok(dueBounds.y + dueBounds.height < submitBounds.y);
       await screenshot(entity, "mobile-scrolled");
@@ -349,14 +351,20 @@ try {
         bounds.y + bounds.height <= 845,
     );
     const actionBounds = await dialog
-      .getByRole("button", { name: `Create ${entity}`, exact: true })
+      .getByRole("button", {
+        name: `Create ${entity.toLowerCase()}`,
+        exact: true,
+      })
       .boundingBox();
     assert.ok(
       actionBounds.y >= 0 && actionBounds.y + actionBounds.height <= 844,
     );
     const retryArrival = nextCreate();
     await dialog
-      .getByRole("button", { name: `Create ${entity}`, exact: true })
+      .getByRole("button", {
+        name: `Create ${entity.toLowerCase()}`,
+        exact: true,
+      })
       .click();
     await page.waitForFunction(() =>
       document.querySelector('form[aria-busy="true"]'),

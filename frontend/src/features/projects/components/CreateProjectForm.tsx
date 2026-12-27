@@ -118,6 +118,7 @@ export function CreateProjectForm({
                 <div className="min-w-40 flex-1">
                   <DatePicker
                     {...control}
+                    aria-label="Due date"
                     value={field.value ? parseISO(field.value) : undefined}
                     onChange={(date) =>
                       field.onChange(date ? format(date, "yyyy-MM-dd") : null)

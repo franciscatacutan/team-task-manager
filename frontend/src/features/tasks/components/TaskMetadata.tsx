@@ -263,6 +263,7 @@ export default function TaskMetadata({
           value={
             permissions.canChangeSchedule ? (
               <DatePicker
+                aria-label="Planned Start Date"
                 value={startDay ? parseISO(startDay) : undefined}
                 onChange={(date) =>
                   handleUpdatePlannedStartDate(
@@ -284,6 +285,7 @@ export default function TaskMetadata({
           value={
             permissions.canChangeSchedule ? (
               <DatePicker
+                aria-label="Planned Due Date"
                 value={dueDay ? parseISO(dueDay) : undefined}
                 onChange={(date) =>
                   handleUpdatePlannedDueDate(

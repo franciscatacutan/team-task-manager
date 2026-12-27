@@ -831,7 +831,7 @@ public class TaskService {
     }
 
     if (planningCalendar.day(due).isBefore(planningCalendar.day(start))) {
-      throw new ConflictException("Due date must be after start date");
+      throw new ConflictException("Due date must be on or after the start date.");
     }
   }
 

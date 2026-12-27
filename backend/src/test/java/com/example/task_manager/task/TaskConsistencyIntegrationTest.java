@@ -155,6 +155,32 @@ class TaskConsistencyIntegrationTest extends PostgresIntegrationTest {
   }
 
   @Test
+  void taskDatesAllowTheSameDayAndRejectEarlierDeadlinesWithoutSaving() throws Exception {
+    mvc.perform(
+            patch(workspace.taskPath())
+                .header("Authorization", ownerAuth)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(
+                    """
+                    {"plannedStartDate":"2026-11-04","plannedDueDate":"2026-11-04"}
+                    """))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.plannedDueDay").value("2026-11-04"));
+
+    mvc.perform(
+            patch(workspace.taskPath())
+                .header("Authorization", ownerAuth)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"plannedDueDate\":\"2026-11-03\"}"))
+        .andExpect(status().isConflict())
+        .andExpect(jsonPath("$.message").value("Due date must be on or after the start date."));
+
+    mvc.perform(get(workspace.taskPath()).header("Authorization", ownerAuth))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.plannedDueDay").value("2026-11-04"));
+  }
+
+  @Test
   void dueTodayIsOnTimeInTaskFiltersAndBothInsightsViews() throws Exception {
     var today = planningCalendar.day(Instant.now());
     var yesterday = today.minusDays(1).toString();
