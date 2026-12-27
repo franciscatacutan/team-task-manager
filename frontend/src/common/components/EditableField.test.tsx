@@ -1,4 +1,10 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import EditableField from "./EditableField";
@@ -29,6 +35,7 @@ describe("editable field server value synchronization", () => {
     await user.type(screen.getByRole("textbox"), " draft");
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Edit name" })).toHaveFocus();
     await user.click(screen.getByText("Original name"));
     expect(screen.getByRole("textbox")).toHaveValue("Original name");
     expect(onSave).not.toHaveBeenCalled();
@@ -127,5 +134,83 @@ describe("confirmed inline saves", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Could not confirm the change",
     );
+  });
+});
+
+describe("inline editing keyboard and focus behavior", () => {
+  it.each(["[Enter]", "[Space]", "click"])(
+    "discards changes with Cancel via %s",
+    async (key) => {
+      const user = userEvent.setup();
+      const save = vi.fn();
+      render(<EditableField value="Name" onSave={save} />);
+      await user.click(screen.getByText("Name"));
+      await user.keyboard(" draft");
+      await user.tab();
+      const cancel = screen.getByRole("button", { name: "Cancel" });
+      expect(cancel).toHaveFocus();
+      if (key === "click") await user.click(cancel);
+      else await user.keyboard(key);
+      expect(save).not.toHaveBeenCalled();
+      expect(screen.getByRole("button", { name: "Edit name" })).toHaveFocus();
+      expect(screen.getByText("Name")).toBeVisible();
+    },
+  );
+
+  it.each(["[Enter]", "[Space]"])("activates Save once via %s", async (key) => {
+    const user = userEvent.setup();
+    const save = vi.fn();
+    render(<EditableField value="Name" onSave={save} />);
+    await user.click(screen.getByText("Name"));
+    await user.keyboard(" draft");
+    await user.tab();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Save" })).toHaveFocus();
+    await user.keyboard(key);
+    expect(save).toHaveBeenCalledExactlyOnceWith("Name draft");
+    expect(
+      await screen.findByRole("button", { name: "Edit name" }),
+    ).toHaveFocus();
+  });
+
+  it("leaves focus on the outside control that dismissed the editor", async () => {
+    const user = userEvent.setup();
+    const save = vi.fn();
+    render(
+      <>
+        <EditableField value="Name" onSave={save} />
+        <button>Other</button>
+      </>,
+    );
+    await user.click(screen.getByText("Name"));
+    await user.keyboard(" draft");
+    await user.click(screen.getByText("Other"));
+    expect(screen.getByText("Other")).toHaveFocus();
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it("ignores Enter and Escape during text composition", async () => {
+    const user = userEvent.setup();
+    const save = vi.fn();
+    render(<EditableField value="Name" onSave={save} />);
+    await user.click(screen.getByText("Name"));
+    const input = screen.getByRole("textbox");
+    await user.keyboard(" draft");
+    fireEvent.keyDown(input, { key: "Enter", isComposing: true });
+    fireEvent.keyDown(input, { key: "Escape", isComposing: true });
+    expect(save).not.toHaveBeenCalled();
+    expect(input).toHaveFocus();
+  });
+
+  it("labels the description and keeps Enter available for line breaks", async () => {
+    const user = userEvent.setup();
+    const save = vi.fn();
+    render(<EditableField multiline value="Details" onSave={save} />);
+    await user.click(screen.getByText("Details"));
+    const input = screen.getByRole("textbox", { name: "Edit description" });
+    await user.keyboard("[End][Enter]More");
+    expect(input).toHaveValue("Details\nMore");
+    expect(save).not.toHaveBeenCalled();
   });
 });

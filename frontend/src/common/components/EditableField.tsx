@@ -34,25 +34,34 @@ export default function EditableField({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const container = useRef<HTMLDivElement>(null);
+  const restoreFocus = useRef(false);
   const inFlight = useRef(false);
   if (value !== previousValue) {
     setPreviousValue(value);
     if (!editing) setDraft(value);
   }
-  const cancel = useCallback(() => {
-    if (saving) return;
-    setDraft(value);
-    setEditing(false);
-    setError("");
-  }, [saving, value]);
+  const cancel = useCallback(
+    (returnFocus: boolean) => {
+      if (saving) return;
+      restoreFocus.current = returnFocus;
+      setDraft(value);
+      setEditing(false);
+      setError("");
+    },
+    [saving, value],
+  );
   useEffect(() => {
-    if (editing)
+    if (editing) {
       container.current?.querySelector<HTMLElement>("input,textarea")?.focus();
+    } else if (restoreFocus.current) {
+      restoreFocus.current = false;
+      if (document.activeElement === document.body) container.current?.focus();
+    }
   }, [editing]);
   useEffect(() => {
     if (!editing || saving || error) return;
     const outside = (event: MouseEvent) => {
-      if (!container.current?.contains(event.target as Node)) cancel();
+      if (!container.current?.contains(event.target as Node)) cancel(false);
     };
     document.addEventListener("mousedown", outside);
     return () => document.removeEventListener("mousedown", outside);
@@ -71,6 +80,7 @@ export default function EditableField({
     setError("");
     try {
       if (next !== value) await onSave(next);
+      restoreFocus.current = true;
       setEditing(false);
     } catch (error) {
       setError(requestError(error));
@@ -82,6 +92,7 @@ export default function EditableField({
   if (!editing)
     return (
       <div
+        ref={container}
         role="button"
         tabIndex={disabled ? -1 : 0}
         aria-disabled={disabled}
@@ -118,19 +129,16 @@ export default function EditableField({
       ref={container}
       className="space-y-2 rounded-md border bg-background px-3 py-2"
       onKeyDown={(event) => {
-        if (event.key === "Escape") {
+        if (event.key === "Escape" && !event.nativeEvent.isComposing) {
           event.stopPropagation();
-          cancel();
-        }
-        if (event.key === "Enter" && !multiline) {
-          event.preventDefault();
-          void save();
+          cancel(true);
         }
       }}
     >
       <fieldset disabled={saving || disabled}>
         {multiline ? (
           <AutoResizeTextareaBase
+            aria-label={label}
             value={draft}
             onChange={setDraft}
             maxLength={maxLength}
@@ -139,6 +147,12 @@ export default function EditableField({
           />
         ) : (
           <Input
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+                event.preventDefault();
+                void save();
+              }
+            }}
             aria-label={label}
             value={draft}
             maxLength={maxLength}
@@ -165,7 +179,7 @@ export default function EditableField({
             size="sm"
             variant="ghost"
             disabled={saving}
-            onClick={cancel}
+            onClick={() => cancel(true)}
           >
             Cancel
           </Button>
