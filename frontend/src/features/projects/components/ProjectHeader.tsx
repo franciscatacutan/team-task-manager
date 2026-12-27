@@ -1,3 +1,4 @@
+import { formatUserName } from "@/common/utils/formatUserName";
 import { CheckCircle2, ChevronDown, Archive } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 
@@ -36,10 +37,10 @@ export default function ProjectHeader({
   const detailsId = useId();
   const updateProject = useUpdateProject(teamKey, project.key);
   const owner = project.owner ?? project.createdBy;
-  const ownerName = formatUserName(owner);
-  const createdByName = formatUserName(project.createdBy);
-  const completedByName = formatUserName(project.completedBy);
-  const deletedByName = formatUserName(project.deletedBy);
+  const ownerName = formatUserName(owner, "Unknown user");
+  const createdByName = formatUserName(project.createdBy, "Unknown user");
+  const completedByName = formatUserName(project.completedBy, "Unknown user");
+  const deletedByName = formatUserName(project.deletedBy, "Unknown user");
   const isDeleted = Boolean(project.deletedAt || project.readOnly);
 
   return (
@@ -210,14 +211,7 @@ export default function ProjectHeader({
   );
 }
 
-type ProjectUser = Project["createdBy"];
 type HeaderIcon = typeof CheckCircle2;
-
-function formatUserName(user?: ProjectUser | null) {
-  if (!user) return "Unknown user";
-
-  return `${user.firstName ?? ""} ${user.lastName ?? ""}`.trim() || user.email;
-}
 
 function formatDateRange(
   start?: string | null,

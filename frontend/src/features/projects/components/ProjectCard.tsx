@@ -1,3 +1,4 @@
+import { getInitials } from "@/common/utils/getInitials";
 import { Link } from "react-router";
 import ArchiveBadge from "@/common/components/ArchiveBadge";
 import { ArrowUpRight, CalendarDays, FolderKanban } from "lucide-react";
@@ -73,8 +74,7 @@ export default function ProjectCard({ project, teamKey }: Props) {
             <div className="flex min-w-0 items-center gap-2">
               <Avatar className="h-6 w-6 ring-1 ring-border/60">
                 <AvatarFallback className="text-[10px]">
-                  {owner.firstName?.[0]}
-                  {owner.lastName?.[0]}
+                  {getInitials(owner, "")}
                 </AvatarFallback>
               </Avatar>
 

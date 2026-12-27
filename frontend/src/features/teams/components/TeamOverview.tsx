@@ -1,3 +1,4 @@
+import { getInitials } from "@/common/utils/getInitials";
 import QueryFailure from "@/common/components/QueryFailure";
 import { useState } from "react";
 import { useNavigate, useOutletContext, useParams } from "react-router";
@@ -260,8 +261,7 @@ export default function TeamOverview() {
                     <div className="flex min-w-0 items-center gap-3">
                       <Avatar className="h-9 w-9 ring-1 ring-border/60">
                         <AvatarFallback className="text-[11px]">
-                          {member.firstName?.[0]}
-                          {member.lastName?.[0]}
+                          {getInitials(member, "")}
                         </AvatarFallback>
                       </Avatar>
 

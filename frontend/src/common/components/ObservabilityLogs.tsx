@@ -1,3 +1,5 @@
+import { getInitials } from "@/common/utils/getInitials";
+import { formatUserName } from "@/common/utils/formatUserName";
 import { format, isValid } from "date-fns";
 import { isAxiosError } from "axios";
 import type { ReactNode } from "react";
@@ -374,14 +376,14 @@ function LogRow({
         <div className="flex items-start gap-2.5">
           <Avatar size="sm" className="mt-0.5 h-7 w-7 shrink-0">
             <AvatarFallback className="bg-muted text-[11px] font-semibold text-foreground/75">
-              {actorInitials(actor)}
+              {actor ? getInitials(actor) : "SY"}
             </AvatarFallback>
           </Avatar>
 
           <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-5">
               <span className="font-semibold text-foreground">
-                {actorName(actor)}
+                {formatUserName(actor, "System")}
               </span>
               <span className="text-muted-foreground">recorded</span>
               <span className="inline-flex h-5 items-center rounded-md border border-border/60 bg-muted/20 px-1.5">
@@ -493,22 +495,6 @@ function EmptyLogState({
       </p>
     </div>
   );
-}
-
-function actorName(actor: ObservabilityUser | null) {
-  if (!actor) {
-    return "System";
-  }
-
-  return `${actor.firstName} ${actor.lastName}`.trim() || actor.email;
-}
-
-function actorInitials(actor: ObservabilityUser | null) {
-  if (!actor) {
-    return "SY";
-  }
-
-  return `${actor.firstName?.[0] ?? ""}${actor.lastName?.[0] ?? ""}` || "?";
 }
 
 function formatConstant(value: string) {

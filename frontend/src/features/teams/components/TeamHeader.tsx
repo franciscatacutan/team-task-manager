@@ -1,3 +1,4 @@
+import { formatUserName } from "@/common/utils/formatUserName";
 import { Clock3, Archive, Users } from "lucide-react";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -151,14 +152,7 @@ export default function TeamHeader({
   );
 }
 
-type TeamUser = NonNullable<Team["owner"]>;
 type HeaderIcon = typeof Clock3;
-
-function formatUserName(user?: TeamUser | null) {
-  if (!user) return "";
-
-  return `${user.firstName ?? ""} ${user.lastName ?? ""}`.trim() || user.email;
-}
 
 function HeaderDetail({
   label,

@@ -1,3 +1,4 @@
+import { formatFullName } from "@/common/utils/formatUserName";
 import { format } from "date-fns";
 import QueryFailure from "../QueryFailure";
 import { CalendarDays, Search } from "lucide-react";
@@ -120,7 +121,7 @@ function groupActivity(items: ActivityRecord[], groupBy: ActivityFeedGroupBy) {
         `${item.project?.id ?? item.project?.key ?? ""}:${item.task?.taskNumber ?? label}`;
     }
     if (groupBy === "person") {
-      label = `${item.user.firstName} ${item.user.lastName}`.trim();
+      label = formatFullName(item.user);
       key = item.user.id ?? item.user.email;
     }
     if (groupBy === "type") {
