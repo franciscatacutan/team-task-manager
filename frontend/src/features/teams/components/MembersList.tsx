@@ -1,5 +1,6 @@
 import { SortControl } from "@/common/components/toolbar/SortControl";
 import { getInitials } from "@/common/utils/getInitials";
+import { USER_ROLE_LABEL } from "@/features/users/constants/user.constants";
 import UserProfileLink from "@/features/users/components/UserProfileLink";
 import { SortHeader } from "@/common/components/toolbar/SortHeader";
 import { useState } from "react";
@@ -176,7 +177,7 @@ export default function MembersList({
                         </div>
                         {member.globalRole && (
                           <div className="truncate text-xs text-muted-foreground">
-                            {member.globalRole}
+                            {USER_ROLE_LABEL[member.globalRole]}
                           </div>
                         )}
                       </div>

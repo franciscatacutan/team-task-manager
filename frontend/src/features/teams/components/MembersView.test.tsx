@@ -47,6 +47,9 @@ describe("members page global viewing and recovery actions", () => {
     render(<MembersView />);
     expect(screen.getByText("Member directory")).toBeInTheDocument();
     expect(
+      screen.getByText("View team members and their roles."),
+    ).toBeVisible();
+    expect(
       screen.queryByRole("button", { name: "Pending invites" }),
     ).not.toBeInTheDocument();
     expect(
@@ -69,6 +72,9 @@ describe("members page global viewing and recovery actions", () => {
     render(<MembersView />);
     expect(screen.getByText("Member directory")).toBeInTheDocument();
     expect(
+      screen.getByText("View team members or transfer ownership."),
+    ).toBeVisible();
+    expect(
       screen.queryByRole("button", { name: "Pending invites" }),
     ).not.toBeInTheDocument();
 
@@ -84,6 +90,22 @@ describe("members page global viewing and recovery actions", () => {
     ).not.toBeInTheDocument();
   });
 
+  it.each([
+    ["MEMBER", "View team members and their roles."],
+    ["ADMIN", "Add or remove team members."],
+  ] as const)("describes the actions available to a team %s", (role, copy) => {
+    vi.mocked(getUserFromToken).mockReturnValue({
+      role: "USER",
+      exp: 9999999999,
+      sub: "viewer@example.test",
+    });
+    vi.mocked(useTeamMe).mockReturnValue({
+      data: { userId: "viewer", role },
+    } as ReturnType<typeof useTeamMe>);
+    render(<MembersView />);
+    expect(screen.getByText(copy)).toBeVisible();
+  });
+
   it("shows owner controls to an owner without a global admin role", async () => {
     vi.mocked(getUserFromToken).mockReturnValue({
       role: "USER",
@@ -95,6 +117,9 @@ describe("members page global viewing and recovery actions", () => {
     } as ReturnType<typeof useTeamMe>);
     render(<MembersView />);
 
+    expect(
+      screen.getByText("Manage team members and their roles."),
+    ).toBeVisible();
     expect(
       screen.getByRole("button", { name: "Pending invites" }),
     ).toBeVisible();
@@ -122,6 +147,9 @@ describe("members page global viewing and recovery actions", () => {
     } as ReturnType<typeof useTeamMe>);
     render(<MembersView />);
     expect(screen.getByText("Member directory")).toBeInTheDocument();
+    expect(
+      screen.getByText("View team members and their roles."),
+    ).toBeVisible();
     expect(
       screen.queryByRole("button", { name: "Pending invites" }),
     ).not.toBeInTheDocument();

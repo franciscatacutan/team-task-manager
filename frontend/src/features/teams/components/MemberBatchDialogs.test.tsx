@@ -264,6 +264,28 @@ describe("member addition results", () => {
     );
     await waitFor(() => expect(close).toHaveBeenCalledWith(false));
   });
+  it.each([
+    [true, "Select existing users and choose their team roles."],
+    [false, "Select existing users to add as members."],
+  ] as const)(
+    "describes adding existing users with role selection %s",
+    (canAssignAdmin, description) => {
+      render(
+        <AddMembersModal
+          canAssignAdmin={canAssignAdmin}
+          teamKey="TEAM"
+          open
+          isLoading={false}
+          onOpenChange={close}
+        />,
+        setup(),
+      );
+      expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
+        description,
+      );
+    },
+  );
+
   it("resets failed selections when the add dialog is closed and reopened", async () => {
     vi.mocked(addMembers).mockResolvedValue({ success: [], failed: [failed] });
     const modal = (open: boolean) => (
