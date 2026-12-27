@@ -91,11 +91,14 @@ export default function ProjectDetails() {
       ? requestedPage
       : 0;
   const search = params.get("q") ?? "";
+  const sortOptions =
+    view === "list" ? TASK_LIST_SORT_OPTIONS : BASE_SORT_OPTIONS;
   const requestedSort = params.get("sort");
-  const sortField =
-    TASK_LIST_SORT_OPTIONS.find(({ value }) => value === requestedSort)
-      ?.value ?? "lastActivityAt";
-  const sortOrder: SortOrder = params.get("order") === "asc" ? "asc" : "desc";
+  const selectedSort = sortOptions.find(({ value }) => value === requestedSort);
+  const unsupportedSort = requestedSort !== null && !selectedSort;
+  const sortField = selectedSort?.value ?? "lastActivityAt";
+  const sortOrder: SortOrder =
+    !unsupportedSort && params.get("order") === "asc" ? "asc" : "desc";
   const priorityFilter = [
     ...new Set(params.getAll("priority").filter(isTaskPriority)),
   ];
@@ -113,8 +116,14 @@ export default function ProjectDetails() {
   const debouncedSearch = search.trim() ? delayedSearch : "";
   const sort = `${sortField},${sortOrder}`;
 
-  const sortOptions =
-    view === "board" ? BASE_SORT_OPTIONS : TASK_LIST_SORT_OPTIONS;
+  // Keep deep links and tab changes aligned with the default board order.
+  useEffect(() => {
+    if (view !== "board" || !unsupportedSort) return;
+    const next = new URLSearchParams(params);
+    next.delete("sort");
+    next.delete("order");
+    setParams(next, { replace: true, preventScrollReset: true });
+  }, [view, unsupportedSort, params, setParams]);
 
   // ---------------- DATA ----------------
 

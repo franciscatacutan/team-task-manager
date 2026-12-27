@@ -1,5 +1,13 @@
+import userEvent from "@testing-library/user-event";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { Link, MemoryRouter, Route, Routes, useNavigate } from "react-router";
+import {
+  Link,
+  MemoryRouter,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Project } from "../types/project.types";
 import type { UserRole } from "@/features/users/types/userRole";
@@ -117,9 +125,13 @@ function TaskPage() {
   return <button onClick={() => navigate(-1)}>Back</button>;
 }
 
+function SearchParams() {
+  return <output data-testid="query">{useLocation().search}</output>;
+}
 function renderProject(path = "/project") {
   return render(
     <MemoryRouter initialEntries={[path]}>
+      <SearchParams />
       <Routes>
         <Route path="/project" element={<ProjectDetails />} />
         <Route path="/tasks/1" element={<TaskPage />} />
@@ -185,6 +197,39 @@ describe("project archive context", () => {
     expect(
       state.boardPermission?.({ status: "TODO", readOnly: true } as Task),
     ).toBe(false);
+  });
+
+  it("resets a list-only sort on Board without losing repeated filters", async () => {
+    const user = userEvent.setup();
+    renderProject(
+      "/project?view=list&sort=priority&order=asc&priority=HIGH&priority=LOW",
+    );
+    expect(state.taskParams.sort).toBe("priority,asc");
+    await user.click(screen.getByRole("tab", { name: "Board" }));
+    expect(state.boardParams).toMatchObject({
+      sort: "lastActivityAt,desc",
+      priority: ["HIGH", "LOW"],
+    });
+    const query = new URLSearchParams(
+      screen.getByTestId("query").textContent ?? "",
+    );
+    expect(query.has("sort")).toBe(false);
+    expect(query.has("order")).toBe(false);
+    expect(query.getAll("priority")).toEqual(["HIGH", "LOW"]);
+  });
+  it("normalizes a direct board link with a list-only sort", () => {
+    renderProject("/project?sort=plannedDueDate&order=asc&q=Atlas");
+    expect(state.boardParams.sort).toBe("lastActivityAt,desc");
+    expect(screen.getByTestId("query")).toHaveTextContent("?q=Atlas");
+  });
+  it("preserves a shared sort and its direction across views", async () => {
+    const user = userEvent.setup();
+    renderProject("/project?view=list&sort=name&order=asc");
+    await user.click(screen.getByRole("tab", { name: "Board" }));
+    expect(state.boardParams.sort).toBe("name,asc");
+    expect(screen.getByTestId("query")).toHaveTextContent(
+      "sort=name&order=asc",
+    );
   });
 
   it("restores List search, filters, sorting and pagination when returning from a task", () => {

@@ -46,6 +46,25 @@ it("filters and paginates without modifying the original list", async () => {
   });
   expect((await apiClient.get(tasks)).data.content).toHaveLength(6);
 });
+it.each([
+  ["user.lastName", ["Brooks", "Chen", "Garcia", "Reyes"]],
+  ["user.email", ["Chen", "Garcia", "Reyes", "Brooks"]],
+] as const)(
+  "sorts demo members by %s in both directions",
+  async (field, expected) => {
+    const names = async (direction: string) => {
+      const { data } = await apiClient.get(team + "/members", {
+        params: { sort: field + "," + direction },
+      });
+      return data.content.map(
+        (member: { lastName: string }) => member.lastName,
+      );
+    };
+    expect(await names("asc")).toEqual(expected);
+    expect(await names("desc")).toEqual([...expected].reverse());
+  },
+);
+
 it("limits member updates to the selected team", async () => {
   const userId = people[4].id;
   await apiClient.post(team + "/members", {
