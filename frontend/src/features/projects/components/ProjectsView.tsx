@@ -21,7 +21,7 @@ import ProjectsBoard from "./ProjectsBoard";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AlertCircle, LayoutGrid, LayoutList, RefreshCw } from "lucide-react";
 import ProjectsList from "./ProjectsList";
-import type { SortField, SortOrder } from "@/common/types/sort.types";
+import { useBoardListView } from "@/common/hooks/useBoardListView";
 import {
   isProjectStatus,
   PROJECT_LIST_SORT_OPTIONS,
@@ -44,18 +44,21 @@ export default function ProjectsPage() {
 
   const [open, setOpen] = useState(false);
 
-  const [view, setView] = useState<"board" | "list">("board");
-
-  const getPaginationOptions = (type: "board" | "list") =>
-    type === "board" ? [12, 24, 36] : [10, 20, 40];
-
-  const [page, setPage] = useState(0);
-  const [size, setSize] = useState<number>(getPaginationOptions("board")[0]);
-
+  const {
+    view,
+    page,
+    size,
+    setPage,
+    sizeOptions,
+    sortField,
+    sortOrder,
+    sort,
+    handleViewChange,
+    handleSizeChange,
+    handleSort,
+    handleToggleSortOrder,
+  } = useBoardListView();
   const [search, setSearch] = useState("");
-
-  const [sortField, setSortField] = useState<SortField>("lastActivityAt");
-  const [sortOrder, setSortOrder] = useState<SortOrder>("desc");
 
   const [params, setParams] = useSearchParams();
   const statusFilter = params.getAll("status").filter(isProjectStatus);
@@ -71,7 +74,6 @@ export default function ProjectsPage() {
   // ---------------- DERIVED ----------------
 
   const debouncedSearch = useDebounce(search, 400);
-  const sort = `${sortField},${sortOrder}`;
 
   const sortOptions =
     view === "board" ? BASE_SORT_OPTIONS : PROJECT_LIST_SORT_OPTIONS;
@@ -108,33 +110,6 @@ export default function ProjectsPage() {
 
   const handleSearchChange = (value: string) => {
     setSearch(value);
-    setPage(0);
-  };
-
-  const handleViewChange = (value: string) => {
-    const nextView = value as "board" | "list";
-
-    setView(nextView);
-    setPage(0);
-    setSize(getPaginationOptions(nextView)[0]);
-  };
-
-  const handleSort = (field: SortField) => {
-    setSortField((prevField) => {
-      if (prevField === field) {
-        setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
-        return prevField;
-      }
-
-      setSortOrder("desc");
-      return field;
-    });
-
-    setPage(0);
-  };
-
-  const handleToggleSortOrder = () => {
-    setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
     setPage(0);
   };
 
@@ -307,11 +282,8 @@ export default function ProjectsPage() {
           totalPages={totalPages}
           totalElements={totalElements}
           onPageChange={setPage}
-          onSizeChange={(size) => {
-            setPage(0);
-            setSize(size);
-          }}
-          options={getPaginationOptions(view)}
+          onSizeChange={handleSizeChange}
+          options={sizeOptions}
         />
       )}
     </div>

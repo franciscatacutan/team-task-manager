@@ -16,7 +16,7 @@ import {
 import { getTeamPermissions } from "../features/teams/utils/teamPermissions";
 import { getUserFromToken } from "../features/users/api/userApi";
 
-import type { SortField, SortOrder } from "@/common/types/sort.types";
+import { useBoardListView } from "@/common/hooks/useBoardListView";
 import { BASE_SORT_OPTIONS } from "@/common/constants/sort.constants";
 import { TEAM_LIST_SORT_OPTIONS } from "@/features/teams/constants/team.constants";
 
@@ -35,25 +35,27 @@ export default function TeamSelectionPage() {
 
   const [open, setOpen] = useState(false);
 
-  const [view, setView] = useState<"board" | "list">("board");
-
-  const getPaginationOptions = (type: "board" | "list") =>
-    type === "board" ? [12, 24, 36] : [10, 20, 40];
-
-  const [page, setPage] = useState(0);
-  const [size, setSize] = useState<number>(getPaginationOptions("board")[0]);
-
+  const {
+    view,
+    page,
+    size,
+    setPage,
+    sizeOptions,
+    sortField,
+    sortOrder,
+    sort,
+    handleViewChange,
+    handleSizeChange,
+    handleSort,
+    handleToggleSortOrder,
+  } = useBoardListView();
   const [search, setSearch] = useState("");
-
-  const [sortField, setSortField] = useState<SortField>("lastActivityAt");
-  const [sortOrder, setSortOrder] = useState<SortOrder>("desc");
 
   const [deletedFilter, setDeletedFilter] = useState<DeletedFilter>("ACTIVE");
 
   // ---------------- DERIVED ----------------
 
   const debouncedSearch = useDebounce(search, 400);
-  const sort = `${sortField},${sortOrder}`;
 
   const filterValues = {
     deletedFilter,
@@ -83,32 +85,6 @@ export default function TeamSelectionPage() {
   const handleSearchChange = (value: string) => {
     setSearch(value);
     setPage(0);
-  };
-
-  const handleViewChange = (value: string) => {
-    const nextView = value as "board" | "list";
-
-    setView(nextView);
-    setPage(0);
-    setSize(getPaginationOptions(nextView)[0]);
-  };
-
-  const handleSort = (field: SortField) => {
-    setSortField((prevField) => {
-      if (prevField === field) {
-        setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
-        return prevField;
-      }
-
-      setSortOrder("desc");
-      return field;
-    });
-
-    setPage(0);
-  };
-
-  const handleToggleSortOrder = () => {
-    setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
   };
 
   const handleFilterChange = (key: string, value: string | string[]) => {
@@ -262,11 +238,8 @@ export default function TeamSelectionPage() {
             totalPages={totalPages}
             totalElements={totalElements}
             onPageChange={setPage}
-            onSizeChange={(size) => {
-              setPage(0);
-              setSize(size);
-            }}
-            options={getPaginationOptions(view)}
+            onSizeChange={handleSizeChange}
+            options={sizeOptions}
           />
         )}
       </div>

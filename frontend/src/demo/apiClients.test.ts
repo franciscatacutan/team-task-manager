@@ -36,11 +36,51 @@ it("keeps new work, its status and comments consistent across views", async () =
       .content[0].name,
   ).toBe(task.name);
 });
+it("returns all matching tasks in one page when requested", async () => {
+  const { data } = await apiClient.get(tasks, {
+    params: {
+      all: true,
+      page: 1,
+      size: 1,
+      status: ["TODO"],
+      sort: "taskNumber,desc",
+    },
+  });
+  expect(data).toMatchObject({
+    page: 0,
+    size: 2,
+    totalElements: 2,
+    totalPages: 1,
+    first: true,
+    last: true,
+    content: [{ status: "TODO" }, { status: "TODO" }],
+  });
+  expect(data.content[0].taskNumber).toBeGreaterThan(
+    data.content[1].taskNumber,
+  );
+});
+
+it("returns one empty page for an unpaged project search with no matches", async () => {
+  const { data } = await apiClient.get(team + "/projects", {
+    params: { all: true, search: "nonexistent project", size: 1, page: 1 },
+  });
+  expect(data).toMatchObject({
+    content: [],
+    page: 0,
+    size: 0,
+    totalElements: 0,
+    totalPages: 1,
+    first: true,
+    last: true,
+  });
+});
+
 it("filters and paginates without modifying the original list", async () => {
   const params = { status: ["TODO"], size: 1, page: 1 };
   const { data } = await apiClient.get(tasks, { params });
   expect(data).toMatchObject({
     totalElements: 2,
+    first: false,
     last: true,
     content: [{ status: "TODO" }],
   });

@@ -25,9 +25,14 @@ try {
     title: `Notice ${id}`,
     body: `A team update for notification ${id}`,
     type: "TEAM",
+    eventType: null,
+    teamId: "b789d3cb-9ded-4b26-88ea-74176c705262",
+    projectId: null,
+    taskId: null,
     targetPath: "/teams",
     actor: null,
     read: id < 12,
+    readAt: id < 12 ? "2026-11-04T01:00:00Z" : null,
     createdAt: "2026-11-04T00:00:00Z",
   }));
   let failRead = true,
@@ -72,7 +77,11 @@ try {
           json: { message: "Read all was not confirmed. Try again." },
         });
       }
-      rows = rows.map((row) => ({ ...row, read: true }));
+      rows = rows.map((row) => ({
+        ...row,
+        read: true,
+        readAt: row.readAt ?? "2026-11-04T01:00:00Z",
+      }));
       return route.fulfill({ json: { unreadCount: 0 } });
     }
     if (/\/notifications\/\d+\/read$/.test(path)) {
@@ -84,7 +93,11 @@ try {
         });
       }
       const id = path.split("/").at(-2);
-      rows = rows.map((row) => (row.id === id ? { ...row, read: true } : row));
+      rows = rows.map((row) =>
+        row.id === id
+          ? { ...row, read: true, readAt: row.readAt ?? "2026-11-04T01:00:00Z" }
+          : row,
+      );
       return route.fulfill({ json: rows.find((row) => row.id === id) });
     }
     if (path === "/api/notifications") {
@@ -114,6 +127,7 @@ try {
     return route.fulfill({ json: empty });
   });
   const page = await context.newPage();
+  const inboxStatus = page.getByRole("dialog").getByRole("status");
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("http://127.0.0.1:4187/teams");
   await page
@@ -124,15 +138,12 @@ try {
     .getByRole("button", { name: "3 unread notifications", exact: true })
     .click();
   await page.getByText("Notice 0", { exact: true }).waitFor();
-  assert.match(
-    await page.getByRole("status").innerText(),
-    /15 notifications.*Page 1 of 2/,
-  );
+  assert.match(await inboxStatus.innerText(), /15 notifications.*Page 1 of 2/);
   await page
     .getByRole("button", { name: "Next notifications", exact: true })
     .click();
   await page.getByText("Notice 12", { exact: true }).waitFor();
-  assert.match(await page.getByRole("status").innerText(), /Page 2 of 2/);
+  assert.match(await inboxStatus.innerText(), /Page 2 of 2/);
   if (process.env.TTM_TEST_SCREENSHOTS)
     await page.screenshot({
       path: resolve(

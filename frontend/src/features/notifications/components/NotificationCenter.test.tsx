@@ -37,6 +37,10 @@ const notification = (id: number, read = false): AppNotification => ({
   title: `Notice ${id}`,
   body: `Body ${id}`,
   type: "TEAM",
+  eventType: null,
+  teamId: "b789d3cb-9ded-4b26-88ea-74176c705262",
+  projectId: null,
+  taskId: null,
   targetPath: `/destination/${id}`,
   actor: null,
   read,
@@ -120,7 +124,11 @@ beforeEach(() => {
     return rows[index];
   });
   vi.mocked(api.markAllNotificationsRead).mockImplementation(async () => {
-    rows = rows.map((row) => ({ ...row, read: true }));
+    rows = rows.map((row) => ({
+      ...row,
+      read: true,
+      readAt: row.readAt ?? "2026-11-04T01:00:00Z",
+    }));
     return { unreadCount: 0 };
   });
 });
