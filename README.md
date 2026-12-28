@@ -2,10 +2,47 @@
 
 Team Task Manager is a self-hosted project management app built with React, TypeScript, Spring Boot, and PostgreSQL. Teams can plan projects, assign tasks, and track work from a shared board.
 
+![Atlas mobile launch board in light mode with task priorities, assignees, and due dates](docs/screenshots/board.png)
+
 - Manage teams, roles, invitations, and ownership handoffs.
 - Plan work with project due dates, task priorities, assignees, and optional support.
 - Move tasks on the board with a mouse or keyboard, or use the searchable list. **My Work** brings your assignments together across projects.
 - Follow comments, activity, and notifications. Team managers can review Insights, overdue work, and operational logs.
+
+<details>
+<summary>Team Insights, task details, and mobile My Work</summary>
+
+### Team Insights
+
+![Team workload and task flow with eight open tasks and two completed](docs/screenshots/insights.png)
+
+### Task details
+
+![Trip planner task with its assignee, dates, comments, and status history](docs/screenshots/task.png)
+
+### My Work on mobile
+
+<img src="docs/screenshots/my-work.png" width="390" alt="Four Atlas tasks assigned to or supported by Avery" />
+
+</details>
+
+<details>
+<summary>Dark mode</summary>
+
+![Atlas mobile launch board in dark mode](docs/screenshots/board-dark.png)
+
+![Team Insights in dark mode](docs/screenshots/insights-dark.png)
+
+</details>
+
+<details>
+<summary>Sign-in screen in light and dark mode</summary>
+
+![Sign-in form and paper airplane illustration in light mode](docs/screenshots/login.png)
+
+![Sign-in form and paper airplane illustration in dark mode](docs/screenshots/login-dark.png)
+
+</details>
 
 ## Try the interactive demo
 
