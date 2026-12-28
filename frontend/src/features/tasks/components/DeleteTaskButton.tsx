@@ -113,7 +113,6 @@ export default function DeleteTaskButton({
               deleteTaskMutation.mutate(taskNumber);
             }}
             disabled={deleteTaskMutation.isPending}
-            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             variant="destructive"
             size="sm"
           >

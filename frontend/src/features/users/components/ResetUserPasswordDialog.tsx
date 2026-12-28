@@ -222,7 +222,6 @@ function PasswordResetEditor({
               <Button
                 type="submit"
                 variant="destructive"
-                className="bg-red-700 text-white hover:bg-red-800 dark:bg-red-700 dark:hover:bg-red-800"
                 disabled={pending || !form.formState.isValid}
               >
                 {pending && (

@@ -113,7 +113,6 @@ export function DeleteProjectButton({
               deleteProjectMutation.mutate(projectKey);
             }}
             disabled={deleteProjectMutation.isPending}
-            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             variant="destructive"
             size="sm"
           >

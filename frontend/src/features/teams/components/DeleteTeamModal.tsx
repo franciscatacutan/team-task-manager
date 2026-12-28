@@ -96,7 +96,6 @@ export function DeleteTeam({ teamKey, teamName, onTeamDeleted }: Props) {
               handleDelete();
             }}
             disabled={deleteTeamMutation.isPending}
-            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             variant="destructive"
             size="sm"
           >

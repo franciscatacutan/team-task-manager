@@ -213,7 +213,6 @@ function RemoveMembersForm({
         <Button
           type="submit"
           variant="destructive"
-          className="text-foreground"
           disabled={!selectedUserIds.length || isSaving || isLoading}
         >
           {isSaving
