@@ -201,6 +201,8 @@ try {
     true,
   );
   await menu().click();
+  await drawer().waitFor();
+  await settle();
   await page.mouse.click(385, 400);
   await drawer().waitFor({ state: "hidden" });
   await menu().click();
@@ -240,20 +242,33 @@ try {
     .getByRole("button", { name: "Collapse workspace sidebar", exact: true })
     .click();
   await settle();
+  const workspace = page.getByRole("navigation", {
+    name: "Workspace",
+    exact: true,
+  });
+  let previousBottom = 0;
   for (const label of [
     "Overview",
     "Projects",
     "Members",
     "Activity",
     "Insights",
-  ])
-    assert.equal(
-      await page
-        .getByRole("navigation", { name: "Workspace", exact: true })
-        .getByRole("link", { name: label, exact: true })
-        .count(),
-      1,
+  ]) {
+    const link = workspace.getByRole("link", { name: label, exact: true });
+    const box = await link.boundingBox();
+    const icon = await link.locator("svg").boundingBox();
+    assert.ok(box && icon, label);
+    assert.ok(box.y >= previousBottom, label + " overlaps the preceding link");
+    previousBottom = box.y + box.height;
+    assert.ok(
+      Math.abs(icon.x + icon.width / 2 - (box.x + box.width / 2)) < 1,
+      label + " icon is off center horizontally",
     );
+    assert.ok(
+      Math.abs(icon.y + icon.height / 2 - (box.y + box.height / 2)) < 1,
+      label + " icon is off center vertically",
+    );
+  }
   await audit('aside[aria-label="Team sidebar"]', "desktop-collapsed-sidebar");
   await shot("phase2j3b-sidebar-desktop.png");
   await page.setViewportSize({ width: 390, height: 844 });

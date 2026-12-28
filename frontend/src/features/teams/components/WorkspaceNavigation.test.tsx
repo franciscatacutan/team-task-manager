@@ -123,8 +123,16 @@ describe("workspace drawer and sidebar", () => {
       "Members",
       "Activity",
       "Insights",
-    ])
-      expect(screen.getByRole("link", { name: label })).toBeInTheDocument();
+    ]) {
+      const link = screen.getByRole("link", { name: label });
+      expect(link).toHaveClass("flex", "items-center", "justify-center");
+    }
+    const overview = screen.getByRole("link", { name: "Overview" });
+    const projects = screen.getByRole("link", { name: "Projects" });
+    expect(overview).toHaveAttribute("aria-current", "page");
+    await user.click(projects);
+    expect(projects).toHaveAttribute("aria-current", "page");
+    expect(overview).not.toHaveAttribute("aria-current");
     resize(true);
     await user.click(
       screen.getByRole("button", { name: "Open workspace navigation" }),
