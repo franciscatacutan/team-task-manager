@@ -38,7 +38,6 @@ function header(user: UserProfile) {
       isLoading={false}
       isSelf={false}
       canEditProfile={false}
-      teamCount={1}
       editUser={vi.fn()}
       onEditUser={vi.fn()}
     />,
@@ -68,6 +67,32 @@ beforeEach(() => {
   } as unknown as ReturnType<typeof useTeams>);
 });
 describe("viewer-aware profile UI", () => {
+  it.each([
+    [0, 0, "0 Teams"],
+    [1, 1, "1 Team"],
+    [1, 11, "11 Teams"],
+  ] as const)(
+    "shows one result total for %i visible of %i matching teams",
+    (visible, totalElements, label) => {
+      vi.mocked(useTeams).mockReturnValue({
+        data: { content: Array(visible).fill({}), totalElements },
+      } as unknown as ReturnType<typeof useTeams>);
+      profilePage();
+      expect(screen.getByText(label)).toBeInTheDocument();
+      expect(screen.getByRole("banner")).not.toHaveTextContent(/\d+ Teams?/);
+    },
+  );
+  it.each([
+    { isLoading: true },
+    { isError: true },
+    { isPlaceholderData: true, data: { content: [], totalElements: 12 } },
+  ])("hides unavailable or stale totals for %o", (state) => {
+    vi.mocked(useTeams).mockReturnValue(
+      state as unknown as ReturnType<typeof useTeams>,
+    );
+    profilePage();
+    expect(screen.queryByText(/^\d+ Teams?$/)).not.toBeInTheDocument();
+  });
   it("renders teammate names/email without inventing a global role", () => {
     header(limited);
     expect(screen.getByText("Teammate Person")).toBeInTheDocument();

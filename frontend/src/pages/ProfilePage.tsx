@@ -79,6 +79,7 @@ export default function ProfilePage() {
     data,
     isError,
     isLoading: teamLoading,
+    isPlaceholderData,
     refetch,
   } = useTeams(
     {
@@ -191,7 +192,6 @@ export default function ProfilePage() {
           isLoading={isLoading}
           isSelf={isSelf}
           canEditProfile={import.meta.env.MODE !== "demo" && canEditProfile}
-          teamCount={totalElements}
           editUser={(user) => {
             if (user && currentUser && canEditUser(currentUser, user))
               setEditingUser(user);
@@ -237,9 +237,11 @@ export default function ProfilePage() {
               </p>
             </div>
 
-            <div className="rounded-full border border-border/60 bg-background px-3 py-1 text-xs text-muted-foreground">
-              {teams?.length ?? 0} Teams
-            </div>
+            {data && !isError && !isPlaceholderData && (
+              <div className="shrink-0 rounded-full border border-border/60 bg-background px-3 py-1 text-xs text-muted-foreground">
+                {totalElements} {totalElements === 1 ? "Team" : "Teams"}
+              </div>
+            )}
           </div>
 
           {isError ? (

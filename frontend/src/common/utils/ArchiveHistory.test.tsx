@@ -21,3 +21,28 @@ describe("archive history compatibility", () => {
     expect(getActivityVerb(message)).toBe("archived");
   });
 });
+
+describe("task status history compatibility", () => {
+  it("uses board labels for structured status changes", () => {
+    render(
+      <div>
+        {activityFormatter({
+          type: "TASK_STATUS_CHANGED",
+          message: "",
+          details: { from: "TODO", to: "IN_PROGRESS" },
+        })}
+      </div>,
+    );
+    expect(screen.getByText("To Do")).toBeInTheDocument();
+    expect(screen.getByText("In Progress")).toBeInTheDocument();
+  });
+  it("keeps unknown legacy statuses readable", () => {
+    render(
+      <div>
+        {activityFormatter("Status changed from WAITING_FOR_INPUT to TODO")}
+      </div>,
+    );
+    expect(screen.getByText("Waiting For Input")).toBeInTheDocument();
+    expect(screen.getByText("To Do")).toBeInTheDocument();
+  });
+});
