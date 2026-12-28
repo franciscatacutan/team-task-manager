@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Added an interactive demo with sample teams, projects, and tasks. CI checks the static build before it can be published through the manual GitHub Pages workflow.
+- Updated sign-in, workspace navigation, and project views for light and dark themes. Improved keyboard controls, focus handling, and layouts on smaller screens.
+- Fixed unintended saves when canceling inline edits. Task history now has more room on short screens, and the board and list use consistent sorting.
+- Aligned task date validation across the demo and full application. Tasks can start and finish on the same day.
+- Added lazy loading for frontend routes, updated dependencies, and enabled Dependabot.
+
 ## 2.0.0
 
 ### Work management
