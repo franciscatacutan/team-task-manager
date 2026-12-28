@@ -122,4 +122,4 @@ Run `npm run preview:demo` from `frontend` to preview the static build in `dist-
 
 From `backend`, run `./mvnw.cmd -B -ntp verify` on Windows or `bash ./mvnw -B -ntp verify` on Linux or macOS. CI also builds both Docker images. To apply formatting, run `npm run format` in the frontend or `spotless:apply` with the Maven wrapper in the backend.
 
-See the [changelog](CHANGELOG.md) for release notes and unreleased changes. Team Task Manager is licensed under [MIT](LICENSE).
+See the [changelog](CHANGELOG.md) for release notes. Team Task Manager is licensed under [MIT](LICENSE).
