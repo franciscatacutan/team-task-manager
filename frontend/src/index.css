@@ -5,32 +5,6 @@
 /*  ---break--- */
 @custom-variant dark (&:is(.dark *));
 
-/*  Global styles */
-.input {
-  @apply w-full px-3 py-2 border rounded-md
-         focus:outline-none focus:ring-2 focus:ring-blue-500;
-}
-
-.btn {
-  @apply bg-blue-600 text-white py-2 rounded-md
-         hover:bg-blue-700 transition;
-}
-
-.btn-del {
-  @apply bg-red-600 text-white py-2 rounded-md
-         hover:bg-red-700 transition;
-}
-
-.card {
-  @apply bg-white p-6 rounded-lg shadow-md;
-}
-
-.page {
-  @apply min-h-screen flex items-center justify-center bg-gray-100;
-}
-
-/*  ---break--- */
-
 :root {
   --canvas: #f5f7fa;
   --lane: #e9eef5;
@@ -194,15 +168,6 @@
   }
   .dark body {
     @apply antialiased;
-  }
-  .dark .input {
-    @apply border-input bg-background text-foreground placeholder:text-muted-foreground;
-  }
-  .dark .card {
-    @apply bg-card text-card-foreground ring-1 ring-border shadow-none;
-  }
-  .dark .page {
-    @apply bg-background;
   }
   ::selection {
     @apply bg-primary/20 text-foreground;
