@@ -148,7 +148,6 @@ function RemoveMemberForm({
           <Button
             type="button"
             variant="destructive"
-            className="text-foreground"
             onClick={() => void submit()}
             disabled={isSaving}
           >

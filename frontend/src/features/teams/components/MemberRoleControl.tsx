@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useIsMutating, useQueryClient } from "@tanstack/react-query";
 import { mutationKeys } from "@/common/query/queryKeys";
 import { requestError } from "@/common/utils/requestError";
@@ -53,7 +53,19 @@ function MemberRoleEditor({ teamKey, member, disabled }: Props) {
   const name = `${member.firstName} ${member.lastName}`;
   const isSaving = submission.pending || updateRole.isPending;
   const locked = disabled || anyUpdating || isSaving;
+  const [open, setOpen] = useState(false);
   const confirmedRole = member.teamRole ?? "MEMBER";
+
+  // The listbox is portaled outside the app. Keep focus out of the hidden workspace.
+  useEffect(() => {
+    if (!open) return;
+    const root = document.getElementById("root");
+    if (!root || root.inert) return;
+    root.inert = true;
+    return () => {
+      root.inert = false;
+    };
+  }, [open]);
 
   async function save(role: EditableRole) {
     if (
@@ -85,6 +97,8 @@ function MemberRoleEditor({ teamKey, member, disabled }: Props) {
   return (
     <div className="max-w-64 space-y-2 whitespace-normal">
       <Select
+        open={open}
+        onOpenChange={setOpen}
         value={confirmedRole}
         onValueChange={(value) => {
           if (value === "ADMIN" || value === "MEMBER") void save(value);

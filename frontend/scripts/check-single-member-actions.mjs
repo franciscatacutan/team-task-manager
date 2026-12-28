@@ -260,7 +260,37 @@ try {
         await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
       );
     }
+    const menu = page.getByRole("button", { name: /^Open user menu/ });
+    await menu.waitFor();
+    const labels = await new AxeBuilder({ page })
+      .include('button[aria-label^="Open user menu"]')
+      .withRules(["label-content-name-mismatch"])
+      .analyze();
+    assert.deepEqual(labels.violations, []);
+    assert.ok(
+      labels.passes.some((rule) => rule.id === "label-content-name-mismatch"),
+    );
     await aliceRole.focus();
+    await page.keyboard.press("ArrowDown");
+    const listbox = page.getByRole("listbox");
+    await listbox.waitFor();
+    await settle();
+    const focus = await new AxeBuilder({ page })
+      .withRules(["aria-hidden-focus"])
+      .analyze();
+    assert.deepEqual(focus.violations, []);
+    const background = page.locator("#root");
+    assert.equal(await background.evaluate((el) => el.inert), true);
+    await page.keyboard.press("Tab");
+    assert(await listbox.evaluate((el) => el.contains(document.activeElement)));
+    await page.keyboard.press("Escape");
+    await listbox.waitFor({ state: "hidden" });
+    await page.waitForFunction(
+      () =>
+        document.activeElement?.getAttribute("aria-label") ===
+        "Team role for Alice Member",
+    );
+    assert.equal(await background.evaluate((el) => el.inert), false);
     await page.keyboard.press("ArrowDown");
     await page.getByRole("option", { name: "Admin", exact: true }).click();
     await roleHeld.promise;

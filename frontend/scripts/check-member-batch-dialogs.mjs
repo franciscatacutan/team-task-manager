@@ -273,7 +273,7 @@ try {
   }
   await page.goto(base + "/teams/TEAM/members");
   await page.getByRole("button", { name: "Add members", exact: true }).click();
-  let dialog = page.getByRole("dialog", { name: "Add member", exact: true });
+  let dialog = page.getByRole("dialog", { name: "Add members", exact: true });
   await selectSix(dialog, "Users");
   const last = candidates[5],
     lastRole = `Role for ${last.firstName} ${last.lastName}`;
@@ -376,7 +376,7 @@ try {
   release({ success: [member(last, "ADMIN")], failed: [] });
   await dialog.waitFor({ state: "hidden" });
   await page.getByRole("button", { name: "Add members", exact: true }).click();
-  dialog = page.getByRole("dialog", { name: "Add member", exact: true });
+  dialog = page.getByRole("dialog", { name: "Add members", exact: true });
   assert.equal(await dialog.getByRole("alert").count(), 0);
   assert.equal(
     await dialog
@@ -387,8 +387,9 @@ try {
   await dialog.getByRole("button", { name: "Close", exact: true }).click();
   await dialog.waitFor({ state: "hidden" });
 
+  await page.getByRole("button", { name: "Manage", exact: true }).click();
   await page
-    .getByRole("button", { name: "Remove members", exact: true })
+    .getByRole("menuitem", { name: "Remove members", exact: true })
     .click();
   dialog = page.getByRole("dialog", { name: "Remove members", exact: true });
   await selectSix(dialog, "Members");

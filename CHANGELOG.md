@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## 2.0.1
 
 - Added an interactive demo with sample teams, projects, and tasks. CI checks the static build before it can be published through the manual GitHub Pages workflow.
-- Updated sign-in, workspace navigation, and project views for light and dark themes. Improved keyboard controls, focus handling, and layouts on smaller screens.
+- Updated sign-in, workspace navigation, and project views for light and dark themes. Improved keyboard controls, focus handling, and layouts on smaller screens. Fixed icon alignment and active link styling in the collapsed sidebar.
 - Fixed unintended saves when canceling inline edits. Task history now has more room on short screens, and the board and list use consistent sorting.
+- Fixed team counts on filtered and paginated profiles. Task history now uses the same status labels as the board.
+- Improved accessibility for the user menu and member role selector. Archive, removal, and password reset confirmations now share a consistent style.
 - Aligned task date validation across the demo and full application. Tasks can start and finish on the same day.
 - Added lazy loading for frontend routes, updated dependencies, and enabled Dependabot.
 

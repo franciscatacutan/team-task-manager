@@ -15,6 +15,6 @@ it("shows first-name then last-name initials in the user menu", () => {
   );
   expect(screen.getByText("AB")).toBeVisible();
   expect(
-    screen.getByRole("button", { name: "Open user menu for Avery Brooks" }),
+    screen.getByRole("button", { name: "Open user menu for AB, Avery Brooks" }),
   ).toBeVisible();
 });
