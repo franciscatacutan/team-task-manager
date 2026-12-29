@@ -4,7 +4,7 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.1.4</version>
+    <version>4.2.1</version>
     <relativePath/>
     <!-- lookup parent from repository -->
   </parent>
@@ -28,7 +28,7 @@
   </scm>
   <properties>
     <java.version>21</java.version>
-    <spotless.version>3.10.4</spotless.version>
+    <spotless.version>3.12.0</spotless.version>
     <google-java-format.version>1.36.1</google-java-format.version>
   </properties>
   <dependencies>
@@ -114,7 +114,7 @@
     <dependency>
       <groupId>org.bouncycastle</groupId>
       <artifactId>bcprov-jdk18on</artifactId>
-      <version>1.86</version>
+      <version>1.87</version>
     </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
