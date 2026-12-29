@@ -7,7 +7,7 @@ x-logging: &bounded-logs
 
 services:
   postgres:
-    image: postgres:17.12
+    image: postgres:19.0
     environment:
       POSTGRES_PASSWORD: ${PG_ADMIN_PASSWORD:?Initialize an isolated environment first}
       APP_DB: ${APP_DB:?}
