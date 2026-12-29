@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:17.12
+    image: postgres:19.0
     profiles: [bundled-postgres]
 
     container_name: team-task-manager-postgres
