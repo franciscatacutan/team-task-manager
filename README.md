@@ -2,6 +2,8 @@
 
 Team Task Manager is a self-hosted project management app built with React, TypeScript, Spring Boot, and PostgreSQL. Teams can plan projects, assign tasks, and track work from a shared board.
 
+**[Try the live demo](https://franciscatacutan.github.io/team-task-manager/)** with sample data. No account or installation required.
+
 ![Atlas mobile launch board in light mode with task priorities, assignees, and due dates](docs/screenshots/board.png)
 
 - Manage teams, roles, invitations, and ownership handoffs.
@@ -46,7 +48,15 @@ Team Task Manager is a self-hosted project management app built with React, Type
 
 ## Try the interactive demo
 
-Run the frontend with sample data using Node.js 24.15 or later in the 24.x series. The demo runs entirely in your browser without an account, Docker, or PostgreSQL.
+[Open the demo](https://franciscatacutan.github.io/team-task-manager/), select **Product Studio**, then open **Projects** → **Atlas mobile launch**. Move a task on the board, filter the list by assignee, or open **My Work** to see assignments across projects.
+
+Changes stay in the current tab and survive a refresh when session storage is available. **Reset demo** restores the sample workspace. Use sample data only.
+
+To test sign-in, invitations, notifications, or collaboration between accounts, [run the full application](#run-locally-with-docker).
+
+### Run the demo locally
+
+Use Node.js 24.15 or later in the 24.x series. The demo runs in your browser without Docker or PostgreSQL.
 
 ```sh
 cd frontend
@@ -54,9 +64,7 @@ npm ci
 npm run dev:demo
 ```
 
-Open [localhost:5174](http://localhost:5174/). Select **Product Studio** and open **Atlas mobile launch**. Move a task on the board, switch to the list to filter by assignee, or open **My Work** to see assignments across projects.
-
-**Reset demo** restores the sample workspace. Changes stay in the current tab and survive a refresh when session storage is available. Use sample data only. To test sign-in, invitations, notifications, or collaboration between accounts, [run the full application](#run-locally-with-docker).
+Open [localhost:5174](http://localhost:5174/).
 
 ## Run locally with Docker
 
