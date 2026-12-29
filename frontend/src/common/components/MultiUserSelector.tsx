@@ -1,8 +1,9 @@
+import { getInitials } from "@/common/utils/getInitials";
 import { useMemo, useState, type ComponentPropsWithoutRef } from "react";
 import { Check, ChevronsUpDown, Users, X } from "lucide-react";
 
-import { Avatar, AvatarFallback } from "../../components/ui/avatar";
-import { Badge } from "../../components/ui/badge";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import {
   Command,
   CommandEmpty,
@@ -10,14 +11,14 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "../../components/ui/command";
+} from "@/components/ui/command";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "../../components/ui/popover";
-import { cn } from "../../lib/utils";
-import type { UserIdentity } from "../../features/users/types/userType";
+} from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import type { UserIdentity } from "@/features/users/types/user.types";
 
 interface Props extends Pick<
   ComponentPropsWithoutRef<"div">,
@@ -125,8 +126,7 @@ export default function MultiUserSelector({
                   >
                     <Avatar className="h-5 w-5 shrink-0 ring-1 ring-border/50">
                       <AvatarFallback className="text-[9px] text-foreground/75">
-                        {user.lastName?.[0]}
-                        {user.firstName?.[0]}
+                        {getInitials(user)}
                       </AvatarFallback>
                     </Avatar>
 
@@ -225,8 +225,7 @@ export default function MultiUserSelector({
                   >
                     <Avatar className="mt-0.5 h-9 w-9 shrink-0 ring-1 ring-border/50">
                       <AvatarFallback className="text-[10px] text-foreground/75">
-                        {user.lastName?.[0]}
-                        {user.firstName?.[0]}
+                        {getInitials(user)}
                       </AvatarFallback>
                     </Avatar>
 

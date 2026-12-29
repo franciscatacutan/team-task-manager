@@ -1,3 +1,5 @@
+import { getInitials } from "@/common/utils/getInitials";
+import { formatFullName } from "@/common/utils/formatUserName";
 import { ChevronDown, ChevronUp, Dot, MoveRight } from "lucide-react";
 import { useState } from "react";
 
@@ -8,10 +10,10 @@ import {
 } from "../../utils/activityFormatter";
 import { formatDateTimeShort } from "../../utils/dateFormatter";
 
-import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
-import { Badge } from "../../../components/ui/badge";
-import { Button } from "../../../components/ui/button";
-import { cn } from "../../../lib/utils";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 import type { ActivityRecord } from "@/common/types/activity.types";
 export type { ActivityRecord } from "@/common/types/activity.types";
@@ -33,8 +35,7 @@ export function ActivityItem({
   const truncatedMessage = `${item.message.slice(0, MAX_LENGTH)}...`;
   const shouldTruncate = isLong && !expanded;
   const hasProject = "project" in item;
-  const fullName = `${item.user.firstName} ${item.user.lastName}`.trim();
-  const initials = `${item.user.firstName?.[0] ?? ""}${item.user.lastName?.[0] ?? ""}`;
+  const fullName = formatFullName(item.user);
   const activityTypeLabel = getActivityTypeLabel(item);
   const activityVerb = getActivityVerb(item);
   const showTypeBadge = activityTypeLabel !== "Comment";
@@ -88,7 +89,7 @@ export function ActivityItem({
             <div className="flex items-start gap-2.5">
               <Avatar size="sm" className="mt-0.5 h-7 w-7 shrink-0">
                 <AvatarFallback className="bg-primary/10 text-[11px] font-semibold text-primary">
-                  {initials || "?"}
+                  {getInitials(item.user)}
                 </AvatarFallback>
               </Avatar>
 

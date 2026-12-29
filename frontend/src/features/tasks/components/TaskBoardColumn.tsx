@@ -3,12 +3,12 @@ import { Ban, Check, LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Task } from "../types/task.types";
+import { canTransition } from "../utils/taskTransitions";
 import {
-  canTransition,
   TaskStatusLabel,
   TaskStatusStyles,
   type TaskStatus,
-} from "../utils/task.constants";
+} from "../constants/taskStatus.constants";
 import { useInfiniteTasks } from "../hooks/useInfiniteTasks";
 import type { TaskBoardParams } from "./TaskBoard";
 import DraggableTaskCard from "./DraggableTaskCard";
@@ -90,14 +90,14 @@ export default function TaskBoardColumn({
             : "idle"
       }
       className={cn(
-        "flex h-full min-h-0 min-w-74 max-w-88 flex-1 flex-col overflow-hidden rounded-2xl border border-border/60 bg-linear-to-b from-muted/35 via-background to-background shadow-sm motion-safe:transition-colors motion-safe:duration-150",
+        "flex h-full min-h-0 min-w-74 max-w-88 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-lane motion-safe:transition-colors motion-safe:duration-150",
         allowed && "border-primary/50",
         isOver && allowed && "ring-2 ring-primary/60",
         isOver && blocked && "border-destructive ring-2 ring-destructive/50",
         saving && "border-primary ring-2 ring-primary/40",
       )}
     >
-      <div className="sticky top-0 z-10 border-b border-border/60 bg-background/90 px-4 py-3 backdrop-blur-sm">
+      <div className="sticky top-0 z-10 border-b border-border bg-lane px-4 py-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <span className={TaskStatusStyles[id]}>{TaskStatusLabel[id]}</span>
@@ -140,7 +140,8 @@ export default function TaskBoardColumn({
                 key={task.taskNumber}
                 task={task}
                 onOpenTask={onOpenTask}
-                disabled={busy || !canChangeTaskStatus(task)}
+                busy={busy}
+                disabled={!canChangeTaskStatus(task)}
                 muted={task.taskNumber === mutedNumber}
                 movementActive={movementActive}
               />
@@ -163,7 +164,7 @@ export default function TaskBoardColumn({
         )}
         {!isLoading && !isError && tasks.length === 0 && (
           <div className="rounded-xl border border-dashed border-border/70 bg-muted/15 px-4 py-6 text-center text-sm text-muted-foreground">
-            No tasks in {TaskStatusLabel[id].toLowerCase()}.
+            No tasks in this column.
           </div>
         )}
 

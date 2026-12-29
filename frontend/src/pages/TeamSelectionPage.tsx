@@ -2,21 +2,21 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { AlertCircle, LayoutGrid, LayoutList, RefreshCw } from "lucide-react";
 
-import { useTeams } from "../features/teams/hooks/useTeams";
-import { useDebounce } from "../common/hooks/useDebounce";
+import { useTeams } from "@/features/teams/hooks/useTeams";
+import { useDebounce } from "@/common/hooks/useDebounce";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-import { CreateTeamModal } from "../features/teams/components/CreateTeamModal";
+import { CreateTeamModal } from "@/features/teams/components/CreateTeamModal";
 import {
   DELETED_FILTER,
   type DeletedFilter,
-} from "../common/types/deletedFilter.types";
+} from "@/common/types/deletedFilter.types";
 
-import { getTeamPermissions } from "../features/teams/utils/teamPermissions";
-import { getUserFromToken } from "../features/users/api/userApi";
+import { getTeamPermissions } from "@/features/teams/utils/teamPermissions";
+import { getUserFromToken } from "@/features/users/api/userApi";
 
-import type { SortField, SortOrder } from "@/common/types/sort.types";
+import { useBoardListView } from "@/common/hooks/useBoardListView";
 import { BASE_SORT_OPTIONS } from "@/common/constants/sort.constants";
 import { TEAM_LIST_SORT_OPTIONS } from "@/features/teams/constants/team.constants";
 
@@ -35,25 +35,27 @@ export default function TeamSelectionPage() {
 
   const [open, setOpen] = useState(false);
 
-  const [view, setView] = useState<"board" | "list">("board");
-
-  const getPaginationOptions = (type: "board" | "list") =>
-    type === "board" ? [12, 24, 36] : [10, 20, 40];
-
-  const [page, setPage] = useState(0);
-  const [size, setSize] = useState<number>(getPaginationOptions("board")[0]);
-
+  const {
+    view,
+    page,
+    size,
+    setPage,
+    sizeOptions,
+    sortField,
+    sortOrder,
+    sort,
+    handleViewChange,
+    handleSizeChange,
+    handleSort,
+    handleToggleSortOrder,
+  } = useBoardListView();
   const [search, setSearch] = useState("");
-
-  const [sortField, setSortField] = useState<SortField>("lastActivityAt");
-  const [sortOrder, setSortOrder] = useState<SortOrder>("desc");
 
   const [deletedFilter, setDeletedFilter] = useState<DeletedFilter>("ACTIVE");
 
   // ---------------- DERIVED ----------------
 
   const debouncedSearch = useDebounce(search, 400);
-  const sort = `${sortField},${sortOrder}`;
 
   const filterValues = {
     deletedFilter,
@@ -83,32 +85,6 @@ export default function TeamSelectionPage() {
   const handleSearchChange = (value: string) => {
     setSearch(value);
     setPage(0);
-  };
-
-  const handleViewChange = (value: string) => {
-    const nextView = value as "board" | "list";
-
-    setView(nextView);
-    setPage(0);
-    setSize(getPaginationOptions(nextView)[0]);
-  };
-
-  const handleSort = (field: SortField) => {
-    setSortField((prevField) => {
-      if (prevField === field) {
-        setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
-        return prevField;
-      }
-
-      setSortOrder("desc");
-      return field;
-    });
-
-    setPage(0);
-  };
-
-  const handleToggleSortOrder = () => {
-    setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
   };
 
   const handleFilterChange = (key: string, value: string | string[]) => {
@@ -205,17 +181,17 @@ export default function TeamSelectionPage() {
             onValueChange={handleViewChange}
             className="list-fill flex flex-col flex-1 min-h-0"
           >
-            <TabsList className="inline-flex gap-1 rounded-xl border border-border/60 bg-background/70 p-1 shadow-sm">
+            <TabsList className="inline-flex gap-1 rounded-xl border border-border bg-card p-1 shadow-panel">
               <TabsTrigger
                 value="board"
-                className=" flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground text-muted-foreground hover:bg-muted transition-all "
+                className=" flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-accent data-[state=active]:text-accent-foreground text-muted-foreground hover:bg-muted transition-colors "
               >
                 <LayoutGrid className="h-4 w-4" />
                 Board
               </TabsTrigger>
               <TabsTrigger
                 value="list"
-                className="flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground text-muted-foreground hover:bg-muted transition-all "
+                className="flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-accent data-[state=active]:text-accent-foreground text-muted-foreground hover:bg-muted transition-colors "
               >
                 <LayoutList className="h-4 w-4" />
                 List
@@ -262,11 +238,8 @@ export default function TeamSelectionPage() {
             totalPages={totalPages}
             totalElements={totalElements}
             onPageChange={setPage}
-            onSizeChange={(size) => {
-              setPage(0);
-              setSize(size);
-            }}
-            options={getPaginationOptions(view)}
+            onSizeChange={handleSizeChange}
+            options={sizeOptions}
           />
         )}
       </div>

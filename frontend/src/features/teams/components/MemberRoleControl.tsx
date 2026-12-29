@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useIsMutating, useQueryClient } from "@tanstack/react-query";
 import { mutationKeys } from "@/common/query/queryKeys";
 import { requestError } from "@/common/utils/requestError";
@@ -15,7 +15,7 @@ import { TEAM_ROLE_STYLES, TEAM_ROLE_LABEL } from "../constants/team.constants";
 import { useUpdateMemberRole } from "../hooks/useUpdateMemberRole";
 import { useMemberBatchSubmission } from "../hooks/useMemberBatchSubmission";
 import { cn } from "@/lib/utils";
-import type { TeamMember, TeamRole } from "../types/team.type";
+import type { TeamMember } from "../types/team.types";
 
 interface Props {
   teamKey: string;
@@ -23,11 +23,6 @@ interface Props {
   disabled: boolean;
 }
 type EditableRole = "ADMIN" | "MEMBER";
-
-// Keep the editable member chip readable without changing unrelated role badges.
-function roleStyle(role: TeamRole) {
-  return cn(TEAM_ROLE_STYLES[role], role === "MEMBER" && "text-foreground");
-}
 
 /** Feedback belongs to this member/workspace/login, independently of other rows. */
 export default function MemberRoleControl(props: Props) {
@@ -58,7 +53,19 @@ function MemberRoleEditor({ teamKey, member, disabled }: Props) {
   const name = `${member.firstName} ${member.lastName}`;
   const isSaving = submission.pending || updateRole.isPending;
   const locked = disabled || anyUpdating || isSaving;
+  const [open, setOpen] = useState(false);
   const confirmedRole = member.teamRole ?? "MEMBER";
+
+  // The listbox is portaled outside the app. Keep focus out of the hidden workspace.
+  useEffect(() => {
+    if (!open) return;
+    const root = document.getElementById("root");
+    if (!root || root.inert) return;
+    root.inert = true;
+    return () => {
+      root.inert = false;
+    };
+  }, [open]);
 
   async function save(role: EditableRole) {
     if (
@@ -90,6 +97,8 @@ function MemberRoleEditor({ teamKey, member, disabled }: Props) {
   return (
     <div className="max-w-64 space-y-2 whitespace-normal">
       <Select
+        open={open}
+        onOpenChange={setOpen}
         value={confirmedRole}
         onValueChange={(value) => {
           if (value === "ADMIN" || value === "MEMBER") void save(value);
@@ -100,18 +109,19 @@ function MemberRoleEditor({ teamKey, member, disabled }: Props) {
           aria-label={`Team role for ${name}`}
           aria-describedby={isSaving || failure ? feedbackId : undefined}
           aria-busy={isSaving}
-          className={`h-9 w-34 rounded-xl border px-3 text-[11px] font-semibold uppercase tracking-[0.12em] shadow-none ${roleStyle(confirmedRole)}`}
+          className={cn(
+            "w-28 max-md:min-h-11 rounded-full px-3 text-xs font-semibold shadow-none hover:brightness-95 dark:bg-muted dark:hover:bg-accent",
+            TEAM_ROLE_STYLES[confirmedRole],
+            confirmedRole === "ADMIN" &&
+              "dark:bg-info/10 dark:hover:bg-info/20",
+          )}
         >
           <SelectValue />
         </SelectTrigger>
-        <SelectContent>
+        <SelectContent position="popper" align="start">
           {(["ADMIN", "MEMBER"] as const).map((role) => (
-            <SelectItem key={role} value={role}>
-              <span
-                className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${roleStyle(role)}`}
-              >
-                {TEAM_ROLE_LABEL[role]}
-              </span>
+            <SelectItem key={role} value={role} className="max-md:min-h-11">
+              {TEAM_ROLE_LABEL[role]}
             </SelectItem>
           ))}
         </SelectContent>

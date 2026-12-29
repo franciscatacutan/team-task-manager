@@ -1,11 +1,62 @@
 # Team Task Manager
 
-Team Task Manager helps teams organize projects and track tickets. Each team has its own projects, and each project contains tasks.
+Team Task Manager is a self-hosted project management app built with React, TypeScript, Spring Boot, and PostgreSQL. Teams can plan projects, assign tasks, and track work from a shared board.
+
+![Atlas mobile launch board in light mode with task priorities, assignees, and due dates](docs/screenshots/board.png)
 
 - Manage teams, roles, invitations, and ownership handoffs.
 - Plan work with project due dates, task priorities, assignees, and optional support.
-- Move tickets on the board with a mouse or keyboard, or use the searchable list. **My Work** brings your assignments together across projects.
+- Move tasks on the board with a mouse or keyboard, or use the searchable list. **My Work** brings your assignments together across projects.
 - Follow comments, activity, and notifications. Team managers can review Insights, overdue work, and operational logs.
+
+<details>
+<summary>Team Insights, task details, and mobile My Work</summary>
+
+### Team Insights
+
+![Team workload and task flow with eight open tasks and two completed](docs/screenshots/insights.png)
+
+### Task details
+
+![Trip planner task with its assignee, dates, comments, and status history](docs/screenshots/task.png)
+
+### My Work on mobile
+
+<img src="docs/screenshots/my-work.png" width="390" alt="Four Atlas tasks assigned to or supported by Avery" />
+
+</details>
+
+<details>
+<summary>Dark mode</summary>
+
+![Atlas mobile launch board in dark mode](docs/screenshots/board-dark.png)
+
+![Team Insights in dark mode](docs/screenshots/insights-dark.png)
+
+</details>
+
+<details>
+<summary>Sign-in screen in light and dark mode</summary>
+
+![Sign-in form and paper airplane illustration in light mode](docs/screenshots/login.png)
+
+![Sign-in form and paper airplane illustration in dark mode](docs/screenshots/login-dark.png)
+
+</details>
+
+## Try the interactive demo
+
+Run the frontend with sample data using Node.js 24.15 or later in the 24.x series. The demo runs entirely in your browser without an account, Docker, or PostgreSQL.
+
+```sh
+cd frontend
+npm ci
+npm run dev:demo
+```
+
+Open [localhost:5174](http://localhost:5174/). Select **Product Studio** and open **Atlas mobile launch**. Move a task on the board, switch to the list to filter by assignee, or open **My Work** to see assignments across projects.
+
+**Reset demo** restores the sample workspace. Changes stay in the current tab and survive a refresh when session storage is available. Use sample data only. To test sign-in, invitations, notifications, or collaboration between accounts, [run the full application](#run-locally-with-docker).
 
 ## Run locally with Docker
 
@@ -22,6 +73,8 @@ Use `docker compose down` to stop the stack and retain its named volume. Use `lo
 ### Use bundled PostgreSQL
 
 Keep `COMPOSE_PROFILES=bundled-postgres`. Compose starts PostgreSQL 17.12 and waits for it before starting the backend. The database in `DB_URL=jdbc:postgresql://postgres:5432/team_task_manager` must match `DB_NAME`. Inside Docker the backend uses port 5432. Tools outside Docker use the loopback port in `POSTGRES_PORT`.
+
+If database authentication fails on first startup, check whether shell variables override DB_USERNAME or DB_PASSWORD in .env.
 
 ### Use an existing PostgreSQL server
 
@@ -51,7 +104,7 @@ The default Docker quick start uses the development profile and accepts local si
 
 ## Verify changes
 
-Use Node.js 24.15+ for the frontend and a JDK 21 or newer for the backend. The backend integration tests require Docker and start disposable PostgreSQL containers.
+Use Node.js 24.x (24.15 or later) for the frontend and a JDK 21 or newer for the backend. The backend integration tests require Docker and start disposable PostgreSQL containers.
 
 From `frontend`:
 
@@ -61,8 +114,12 @@ npm run format:check
 npm run lint -- --max-warnings 0
 npm test
 npm run build
+npm run build:demo
+node scripts/check-demo-build.mjs
 ```
+
+Run `npm run preview:demo` from `frontend` to preview the static build in `dist-demo`. The full application build goes to `dist`.
 
 From `backend`, run `./mvnw.cmd -B -ntp verify` on Windows or `bash ./mvnw -B -ntp verify` on Linux or macOS. CI also builds both Docker images. To apply formatting, run `npm run format` in the frontend or `spotless:apply` with the Maven wrapper in the backend.
 
-See [what changed in v2.0.0](CHANGELOG.md). Team Task Manager is licensed under [MIT](LICENSE).
+See the [changelog](CHANGELOG.md) for release notes. Team Task Manager is licensed under [MIT](LICENSE).

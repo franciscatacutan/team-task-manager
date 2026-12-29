@@ -1,15 +1,16 @@
+import { getInitials } from "@/common/utils/getInitials";
 import { Link } from "react-router";
 import ArchiveBadge from "@/common/components/ArchiveBadge";
 import { ArrowUpRight, CalendarDays, FolderKanban } from "lucide-react";
 
-import { formatDateTimeShort } from "../../../common/utils/dateFormatter";
-import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
-import { Card, CardContent } from "../../../components/ui/card";
+import { formatDateTimeShort } from "@/common/utils/dateFormatter";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Card, CardContent } from "@/components/ui/card";
 import type { Project } from "../types/project.types";
 import {
   ProjectStatusLabel,
   ProjectStatusStyles,
-} from "../utils/project.constants";
+} from "../constants/projectStatus.constants";
 
 interface Props {
   project: Project;
@@ -25,18 +26,15 @@ export default function ProjectCard({ project, teamKey }: Props) {
       to={`/teams/${teamKey}/projects/${project.key}`}
       className="block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <Card className="group cursor-pointer overflow-hidden border-border/60 bg-background/95 transition-all hover:-translate-y-0.5 hover:border-border hover:shadow-md">
+      <Card className="group cursor-pointer overflow-hidden transition-shadow hover:ring-primary/50 hover:shadow-raised">
         <CardContent className="flex flex-col h-full justify-around space-y-3">
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 items-start gap-3">
-              <div className="rounded-xl border border-border/60 bg-muted/25 p-1.5 text-muted-foreground transition group-hover:border-border group-hover:text-foreground">
+              <div className="rounded-lg bg-accent p-2 text-accent-foreground">
                 <FolderKanban className="h-3.5 w-3.5" />
               </div>
 
               <div className="min-w-0 space-y-1">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                  Project
-                </p>
                 <h3 className="line-clamp-2 text-sm font-semibold leading-5 text-foreground">
                   {project.name}
                   <ArchiveBadge
@@ -46,9 +44,7 @@ export default function ProjectCard({ project, teamKey }: Props) {
               </div>
             </div>
 
-            <span
-              className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${ProjectStatusStyles[project.status]}`}
-            >
+            <span className={ProjectStatusStyles[project.status]}>
               {ProjectStatusLabel[project.status]}
             </span>
           </div>
@@ -74,17 +70,16 @@ export default function ProjectCard({ project, teamKey }: Props) {
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-3 border-t border-border/60 pt-2.5">
+          <div className="flex items-center justify-between gap-3 border-t border-border pt-2.5">
             <div className="flex min-w-0 items-center gap-2">
               <Avatar className="h-6 w-6 ring-1 ring-border/60">
                 <AvatarFallback className="text-[10px]">
-                  {owner.firstName?.[0]}
-                  {owner.lastName?.[0]}
+                  {getInitials(owner, "")}
                 </AvatarFallback>
               </Avatar>
 
               <div className="min-w-0">
-                <div className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                <div className="text-xs font-medium text-muted-foreground">
                   Owner
                 </div>
                 <div className="truncate text-[13px] font-medium text-foreground">

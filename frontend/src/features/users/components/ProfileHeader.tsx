@@ -1,6 +1,7 @@
+import { getInitials } from "@/common/utils/getInitials";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Shield, UserRound, UsersRound } from "lucide-react";
-import type { UserProfile } from "../types/userType";
+import { Shield, UserRound } from "lucide-react";
+import type { UserProfile } from "../types/user.types";
 import { USER_ROLE_LABEL, USER_ROLE_STYLES } from "../constants/user.constants";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -10,7 +11,6 @@ interface Props {
   isLoading: boolean;
   isSelf: boolean;
   canEditProfile: boolean;
-  teamCount: number;
   editUser: (user?: UserProfile) => void;
   onEditUser: () => void;
 }
@@ -20,7 +20,6 @@ export default function ProfileHeader({
   isLoading,
   isSelf,
   canEditProfile,
-  teamCount,
   editUser,
   onEditUser,
 }: Props) {
@@ -45,8 +44,6 @@ export default function ProfileHeader({
                   <div className="h-7 w-24 animate-pulse rounded-full bg-muted/40" />
 
                   <div className="h-7 w-32 animate-pulse rounded-full bg-muted/40" />
-
-                  <div className="h-7 w-24 animate-pulse rounded-full bg-muted/40" />
                 </div>
               </div>
             </div>
@@ -58,8 +55,7 @@ export default function ProfileHeader({
             <div className="flex min-w-0 flex-1 items-start gap-5">
               <Avatar className="h-20 w-20 shrink-0 border-4 border-background shadow-md ring-1 ring-border/60">
                 <AvatarFallback className="bg-primary/10 text-lg font-semibold text-primary">
-                  {user?.firstName?.[0]}
-                  {user?.lastName?.[0]}
+                  {getInitials(user, "")}
                 </AvatarFallback>
               </Avatar>
 
@@ -79,27 +75,20 @@ export default function ProfileHeader({
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  {user.role && (
-                    <>
-                      <Badge
-                        variant="outline"
-                        className={`rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] ${USER_ROLE_STYLES[user.role]}`}
-                      >
-                        {USER_ROLE_LABEL[user.role]}
-                      </Badge>
-                      <div className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/80 px-3 py-1 text-xs text-muted-foreground">
-                        <Shield className="h-3.5 w-3.5" />
-                        Global Access
-                      </div>
-                    </>
-                  )}
-
-                  <div className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/80 px-3 py-1 text-xs text-muted-foreground">
-                    <UsersRound className="h-3.5 w-3.5" />
-                    {teamCount ?? 0} Teams
+                {user.role && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge
+                      variant="outline"
+                      className={`rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] ${USER_ROLE_STYLES[user.role]}`}
+                    >
+                      {USER_ROLE_LABEL[user.role]}
+                    </Badge>
+                    <div className="inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/80 px-3 py-1 text-xs text-muted-foreground">
+                      <Shield className="h-3.5 w-3.5" />
+                      Account role
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
             </div>
 

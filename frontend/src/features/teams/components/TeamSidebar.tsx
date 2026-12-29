@@ -15,7 +15,7 @@ import { useIsMobile } from "@/common/hooks/useIsMobile";
 import { cn } from "@/lib/utils";
 import { getTeamPermissions } from "../utils/teamPermissions";
 import { useTeamMe } from "../hooks/useTeamMe";
-import type { Team } from "../types/team.type";
+import type { Team } from "../types/team.types";
 import TeamSwitcher from "./TeamSwitcher";
 import TeamNavigation from "./TeamNavigation";
 
@@ -43,7 +43,7 @@ export default function TeamSidebar({
   const close = () => setDrawer({ open: false, location: location.key });
   if (mobile)
     return (
-      <div className="flex shrink-0 items-center gap-3 border-b bg-background px-4 py-2">
+      <div className="flex shrink-0 items-center gap-3 border-b bg-sidebar px-4 py-2">
         <Dialog
           open={drawer.open && drawer.location === location.key}
           onOpenChange={(open) => setDrawer({ open, location: location.key })}
@@ -87,11 +87,11 @@ export default function TeamSidebar({
     <aside
       aria-label="Team sidebar"
       className={cn(
-        "relative flex h-full shrink-0 flex-col border-r border-border/60 bg-background/85 backdrop-blur transition-[width] duration-200",
+        "relative flex h-full shrink-0 flex-col border-r border-sidebar-border bg-sidebar motion-safe:transition-[width] duration-200",
         collapsed ? "w-18" : "w-50",
       )}
     >
-      <div className="relative border-b border-border/60 px-3 py-3">
+      <div className="relative border-b border-sidebar-border px-3 py-3">
         <TeamSwitcher teamKey={teamKey} collapsed={collapsed} />
         <Button
           type="button"
@@ -104,7 +104,7 @@ export default function TeamSidebar({
           }
           aria-expanded={!collapsed}
           onClick={() => setCollapsed((value) => !value)}
-          className="absolute -right-3 top-1/2 h-7 w-7 -translate-y-1/2 rounded-full border border-border/60 bg-background shadow-sm hover:bg-muted"
+          className="absolute -right-3 top-1/2 h-7 w-7 -translate-y-1/2 rounded-full border border-sidebar-border bg-background shadow-sm hover:bg-muted"
         >
           {collapsed ? (
             <ChevronRight aria-hidden="true" className="h-3 w-3" />

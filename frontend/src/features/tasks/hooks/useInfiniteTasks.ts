@@ -2,8 +2,8 @@ import { queryKeys } from "@/common/query/queryKeys";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import type { Task, TaskQueryParams } from "../types/task.types";
 import { getTasks } from "../api/taskApi";
-import type { PageResponse } from "../../../common/types/pageResponse.types";
-import type { TaskStatus } from "../utils/task.constants";
+import type { PageResponse } from "@/common/types/pageResponse.types";
+import type { TaskStatus } from "../constants/taskStatus.constants";
 
 export const useInfiniteTasks = (
   teamKey: string,

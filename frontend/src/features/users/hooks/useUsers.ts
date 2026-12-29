@@ -1,9 +1,9 @@
 import { queryKeys } from "@/common/query/queryKeys";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { getUsers } from "../api/userApi";
-import type { User } from "../types/userType";
+import type { User } from "../types/user.types";
 import type { PageResponse } from "@/common/types/pageResponse.types";
-import type { UserRole } from "../types/userRole";
+import type { UserRole } from "../types/userRole.types";
 import type { DeletedFilter } from "@/common/types/deletedFilter.types";
 
 /*

@@ -115,6 +115,23 @@ class NotificationDestinationIntegrationTest extends PostgresIntegrationTest {
   }
 
   @Test
+  void inboxAndReadResponsesExposeWorkspaceIds() throws Exception {
+    var viewer = viewer("USER", "MEMBER");
+    String bearer = TestFixtures.authorization(jwt, sessions, viewer);
+    UUID id = notification(viewer, NotificationType.TASK);
+    mvc.perform(get("/api/notifications").header("Authorization", bearer))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.content[0].teamId").value(workspace.team().getId().toString()))
+        .andExpect(jsonPath("$.content[0].projectId").value(workspace.project().getId().toString()))
+        .andExpect(jsonPath("$.content[0].taskId").value(workspace.task().getId().toString()));
+    mvc.perform(patch("/api/notifications/" + id + "/read").header("Authorization", bearer))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.teamId").value(workspace.team().getId().toString()))
+        .andExpect(jsonPath("$.projectId").value(workspace.project().getId().toString()))
+        .andExpect(jsonPath("$.taskId").value(workspace.task().getId().toString()));
+  }
+
+  @Test
   void checksCurrentMembershipAfterAnInboxWasLoadedAndRetainsTheReadNotification()
       throws Exception {
     var viewer = viewer("USER", "MEMBER");

@@ -1,11 +1,11 @@
 import { useState } from "react";
 
-import { useCurrentUser } from "../features/auth/hooks/useCurrentUser";
-import { useUsers } from "../features/users/hooks/useUsers";
-import type { User } from "../features/users/types/userType";
-import type { UserRole } from "../features/users/types/userRole";
-import EditUserDialog from "../features/users/components/EditUserDialog";
-import ResetUserPasswordDialog from "../features/users/components/ResetUserPasswordDialog";
+import { useCurrentUser } from "@/features/auth/hooks/useCurrentUser";
+import { useUsers } from "@/features/users/hooks/useUsers";
+import type { User } from "@/features/users/types/user.types";
+import type { UserRole } from "@/features/users/types/userRole.types";
+import EditUserDialog from "@/features/users/components/EditUserDialog";
+import ResetUserPasswordDialog from "@/features/users/components/ResetUserPasswordDialog";
 import AccountLifecycleDialog from "@/features/users/components/AccountLifecycleDialog";
 import type { DeletedFilter } from "@/common/types/deletedFilter.types";
 
@@ -91,20 +91,14 @@ export default function UsersPage() {
   };
 
   const handleSort = (field: SortField) => {
-    setSortField((prevField) => {
-      if (prevField === field) {
-        setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
-        return prevField;
-      }
-
-      setSortOrder("desc");
-      return field;
-    });
+    setSortOrder(field === sortField && sortOrder === "desc" ? "asc" : "desc");
+    setSortField(field);
 
     setPage(0);
   };
 
   const handleToggleSortOrder = () => {
+    setPage(0);
     setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
   };
 
@@ -144,6 +138,7 @@ export default function UsersPage() {
         <UsersHeader users={users} />
 
         <Toolbar
+          mobileListSort
           search={{
             label: "Search users",
             value: search,

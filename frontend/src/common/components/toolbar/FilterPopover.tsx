@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import type { FilterGroup } from "@/common/types/filter.types";
 import { Check, Filter, RotateCcw, X } from "lucide-react";
@@ -19,6 +19,8 @@ import { Check, Filter, RotateCcw, X } from "lucide-react";
 type FilterValues = Record<string, string | string[] | undefined>;
 
 interface Props {
+  children?: ReactNode;
+  extraActiveCount?: number;
   config: FilterGroup[];
   values: FilterValues;
   label?: string;
@@ -58,6 +60,8 @@ function getActiveGroupCount(group: FilterGroup, values: FilterValues) {
 }
 
 export function FilterPopover({
+  children,
+  extraActiveCount = 0,
   config,
   values,
   label = "Filter",
@@ -67,7 +71,7 @@ export function FilterPopover({
   onClear,
 }: Props) {
   const activeOptions = getActiveOptions(config, values);
-  const activeCount = activeOptions.length;
+  const activeCount = activeOptions.length + extraActiveCount;
   const defaultOpenGroups = config.map((group) => group.key);
 
   const clearGroup = (group: FilterGroup) => {
@@ -101,34 +105,37 @@ export function FilterPopover({
 
   return (
     <Popover>
-      <div className="inline-flex h-10 rounded-xl border border-border/70 bg-background shadow-sm hover:shadow-md transition overflow-hidden">
-        <PopoverTrigger asChild>
-          <Button
-            type="button"
-            variant="outline"
-            className={cn(
-              "h-full justify-between gap-2 rounded-none border-border/60 hover:bg-muted/50",
-              className,
-            )}
-          >
-            <span className="inline-flex items-center gap-2">
-              <Filter className="h-4 w-4 text-muted-foreground" />
-              {label}
-            </span>
+      <PopoverTrigger asChild>
+        <Button
+          type="button"
+          variant="outline"
+          className={cn(
+            "h-10 justify-between gap-2 rounded-lg border-input max-md:px-2 hover:bg-muted/50",
+            className,
+          )}
+        >
+          <span className="inline-flex items-center gap-2">
+            <Filter className="h-4 w-4 text-muted-foreground" />
+            {label}
+          </span>
 
-            {activeCount > 0 && (
-              <Badge
-                variant="secondary"
-                className="h-5 min-w-5 rounded-full px-1.5 text-[11px]"
-              >
-                {activeCount}
-              </Badge>
-            )}
-          </Button>
-        </PopoverTrigger>
-      </div>
+          {activeCount > 0 && (
+            <Badge
+              variant="secondary"
+              className="h-5 min-w-5 rounded-full px-1.5 text-[11px]"
+            >
+              {activeCount}
+            </Badge>
+          )}
+        </Button>
+      </PopoverTrigger>
 
-      <PopoverContent align={align} className="w-80 overflow-hidden p-0">
+      <PopoverContent
+        align={align}
+        aria-label="Filters"
+        collisionPadding={8}
+        className="w-80 max-w-[calc(100vw-1rem)] max-h-[min(28rem,var(--radix-popover-content-available-height))] overflow-y-auto overscroll-contain p-0"
+      >
         <div className="border-b border-border/60 px-4 py-3">
           <div className="flex items-center justify-between gap-3">
             <div>
@@ -152,10 +159,11 @@ export function FilterPopover({
             )}
           </div>
 
-          {activeCount > 0 && (
+          {activeOptions.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {activeOptions.map((option) => (
                 <button
+                  aria-label={"Remove " + option.label}
                   key={`${option.groupKey}-${option.value}`}
                   type="button"
                   onClick={() =>
@@ -171,10 +179,11 @@ export function FilterPopover({
           )}
         </div>
 
+        {children && <div className="p-4 border-b">{children}</div>}
         <Accordion
           type="multiple"
           defaultValue={defaultOpenGroups}
-          className="max-h-[22rem] overflow-y-auto px-2 py-1"
+          className="px-2 py-1"
         >
           {config.map((group) => (
             <AccordionItem
@@ -205,7 +214,10 @@ export function FilterPopover({
 
                     const toggleOption = () => {
                       if (groupType === "single") {
-                        onChange(group.key, opt.value);
+                        onChange(
+                          group.key,
+                          checked && !opt.isDefault ? "" : opt.value,
+                        );
                         return;
                       }
 
@@ -220,17 +232,11 @@ export function FilterPopover({
                     };
 
                     return (
-                      <div
+                      <button
                         key={opt.value}
-                        role="button"
-                        tabIndex={0}
+                        type="button"
+                        aria-pressed={checked}
                         onClick={toggleOption}
-                        onKeyDown={(event) => {
-                          if (event.key === "Enter" || event.key === " ") {
-                            event.preventDefault();
-                            toggleOption();
-                          }
-                        }}
                         className={cn(
                           "flex h-9 w-full cursor-pointer items-center justify-between rounded-lg px-2.5 text-left text-sm transition outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                           checked
@@ -240,12 +246,16 @@ export function FilterPopover({
                       >
                         <span className="flex min-w-0 items-center gap-2">
                           {groupType === "multi" && (
-                            <Checkbox
-                              checked={checked}
-                              tabIndex={-1}
-                              className="pointer-events-none"
+                            <span
                               aria-hidden="true"
-                            />
+                              className={cn(
+                                "size-4 rounded border border-input",
+                                checked &&
+                                  "bg-primary text-primary-foreground border-primary",
+                              )}
+                            >
+                              {checked && <Check className="size-3.5" />}
+                            </span>
                           )}
                           <span className="truncate">{opt.label}</span>
                         </span>
@@ -253,7 +263,7 @@ export function FilterPopover({
                         {groupType === "single" && checked && (
                           <Check className="h-4 w-4" />
                         )}
-                      </div>
+                      </button>
                     );
                   })}
                 </div>

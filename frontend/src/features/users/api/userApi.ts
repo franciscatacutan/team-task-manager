@@ -1,7 +1,6 @@
-// import type { BaseQueryParams } from "@/common/types/baseQuery.types";
-import { apiClient } from "../../../api/apiClients";
-import { authStorage } from "../../auth/utils/authStorage";
-import type { UserRole } from "../types/userRole";
+import { apiClient } from "@/api/apiClients";
+import { authStorage } from "@/features/auth/utils/authStorage";
+import type { UserRole } from "../types/userRole.types";
 import type {
   User,
   UserProfile,
@@ -9,7 +8,7 @@ import type {
   AdminUpdateUserInput,
   AccountAccessReview,
   RestoreUserInput,
-} from "../types/userType";
+} from "../types/user.types";
 import { jwtDecode } from "jwt-decode";
 import type { DeletedFilter } from "@/common/types/deletedFilter.types";
 import type { PageResponse } from "@/common/types/pageResponse.types";
@@ -65,15 +64,6 @@ export const updateUserByAdmin = async (
   return data;
 };
 
-export const updateUserRole = async (
-  userId: string,
-  payload: {
-    role: UserRole;
-  },
-): Promise<void> => {
-  await apiClient.patch(`/admin/users/${userId}/role`, payload);
-};
-
 export const resetUserPasswordByAdmin = async (
   userId: string,
   payload: {
@@ -115,7 +105,10 @@ type TokenPayload = {
   sub: string;
 };
 
-export const getUserFromToken = (): TokenPayload | null => {
+export const getUserFromToken = ():
+  TokenPayload | Pick<TokenPayload, "role"> | null => {
+  // Demo permissions use the visitor role without issuing or storing a token.
+  if (import.meta.env.MODE === "demo") return { role: "USER" };
   const token = authStorage.getToken();
   if (!token) return null;
 

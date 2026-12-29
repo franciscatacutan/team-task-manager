@@ -1,10 +1,13 @@
 import ArchiveBadge from "@/common/components/ArchiveBadge";
-import EditableField from "../../../common/components/EditableField";
-import PriorityBadge from "../../../common/components/PriorityBadge";
+import EditableField from "@/common/components/EditableField";
+import PriorityBadge from "@/common/components/PriorityBadge";
 import { useUpdateTask } from "../hooks/useUpdateTask";
 import type { Task } from "../types/task.types";
 import type { TaskPermissions } from "../utils/taskPermissions";
-import { TaskStatusLabel, TaskStatusStyles } from "../utils/task.constants";
+import {
+  TaskStatusLabel,
+  TaskStatusStyles,
+} from "../constants/taskStatus.constants";
 import DeleteTaskButton from "./DeleteTaskButton";
 
 interface Props {
@@ -40,10 +43,7 @@ export default function TaskHeader({
               <ArchiveBadge
                 archived={Boolean(task.deletedAt || task.readOnly)}
               />
-              <PriorityBadge
-                priority={task.priority ?? "LOW"}
-                className="rounded-full px-2.5 py-1 text-[11px] uppercase tracking-[0.12em]"
-              />
+              <PriorityBadge priority={task.priority ?? "LOW"} />
             </div>
           </div>
 

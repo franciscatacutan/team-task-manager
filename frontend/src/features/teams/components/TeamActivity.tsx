@@ -1,6 +1,6 @@
 import { useActivityFeedState } from "@/common/hooks/useActivityFeedState";
 
-import { ActivityFeed } from "../../../common/components/activity/ActivityFeed";
+import { ActivityFeed } from "@/common/components/activity/ActivityFeed";
 import { useTeamActivities } from "../hooks/useTeamActivities";
 import { useNavigate, useParams } from "react-router";
 

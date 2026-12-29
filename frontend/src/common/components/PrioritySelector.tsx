@@ -5,9 +5,9 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../../components/ui/select";
+} from "@/components/ui/select";
 
-import { cn } from "../../lib/utils";
+import { cn } from "@/lib/utils";
 
 import {
   type TaskPriority,
@@ -15,7 +15,7 @@ import {
   TASK_PRIORITY_LABEL,
   TASK_PRIORITY_STYLES,
   TASK_PRIORITY_ORDER,
-} from "../../features/tasks/constants/task.constants";
+} from "@/features/tasks/constants/taskPriority.constants";
 
 interface Props extends Pick<
   ComponentProps<typeof SelectTrigger>,
@@ -51,12 +51,7 @@ export default function PrioritySelect({
       >
         <SelectValue placeholder="Select priority">
           {value ? (
-            <span
-              className={cn(
-                "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]",
-                TASK_PRIORITY_STYLES[value],
-              )}
-            >
+            <span className={TASK_PRIORITY_STYLES[value]}>
               {TASK_PRIORITY_LABEL[value]}
             </span>
           ) : undefined}
@@ -66,12 +61,7 @@ export default function PrioritySelect({
       <SelectContent className="rounded-xl border-border/70">
         {TASK_PRIORITY_ORDER.map((priority) => (
           <SelectItem key={priority} value={priority}>
-            <span
-              className={cn(
-                "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]",
-                TASK_PRIORITY_STYLES[priority],
-              )}
-            >
+            <span className={TASK_PRIORITY_STYLES[priority]}>
               {TASK_PRIORITY_LABEL[priority]}
             </span>
           </SelectItem>

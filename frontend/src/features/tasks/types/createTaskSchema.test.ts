@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { describe, expect, it } from "vitest";
 import { createTaskSchema } from "./createTaskSchema";
-import { TASK_PRIORITIES } from "../constants/task.constants";
+import { TASK_PRIORITIES } from "../constants/taskPriority.constants";
 
 const input = {
   name: "Task",
@@ -43,6 +43,10 @@ describe("task creation contract", () => {
       );
     }
   });
+  it("accepts a task due on its start date", () => {
+    const sameDay = { ...input, plannedDueDate: input.plannedStartDate };
+    expect(createTaskSchema.parse(sameDay)).toEqual(sameDay);
+  });
   it("rejects malformed or reversed dates", () => {
     expect(
       createTaskSchema.safeParse({ ...input, plannedStartDate: "invalid" })
@@ -83,7 +87,7 @@ describe("React Hook Form resolver compatibility", () => {
     expect(invalid.errors.name?.message).toBe("Name is required");
     expect(invalid.errors.assigneeId?.message).toBe("Select a valid assignee");
     expect(invalid.errors.plannedDueDate?.message).toBe(
-      "Due date must be after start date",
+      "Due date must be on or after the start date.",
     );
   });
 });

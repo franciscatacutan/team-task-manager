@@ -6,7 +6,7 @@ import {
 } from "@/common/query/queryCache";
 import { mutationKeys } from "@/common/query/queryKeys";
 import { updateUserProfile } from "../api/userApi";
-import type { UpdateUserProfileInput } from "../types/userType";
+import type { UpdateUserProfileInput } from "../types/user.types";
 
 export function useUpdateUserProfile(userId: string) {
   const client = useQueryClient();

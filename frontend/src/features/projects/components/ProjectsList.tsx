@@ -20,7 +20,7 @@ import type { Project } from "../types/project.types";
 import {
   ProjectStatusLabel,
   ProjectStatusStyles,
-} from "../utils/project.constants";
+} from "../constants/projectStatus.constants";
 
 interface Props {
   teamKey: string;
@@ -62,9 +62,9 @@ export default function ProjectsList({
     <>
       {isLoading ? (
         <div className="list-fill flex flex-col">
-          <div className="list-frame flex h-full min-h-0 overflow-hidden rounded-2xl border border-border/60 bg-background shadow-sm">
+          <div className="list-frame flex h-full min-h-0 overflow-hidden rounded-xl border border-border bg-card shadow-panel">
             <Table scrollLabel="Projects table">
-              <TableHeader className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b">
+              <TableHeader className="sticky top-0 z-10 bg-muted border-b border-border">
                 <TableRow className="hover:bg-transparent">
                   {SORT_COLUMNS.map(([field, label]) => (
                     <TableHead key={field} className="px-4 py-3">
@@ -93,9 +93,9 @@ export default function ProjectsList({
         </div>
       ) : projects.length > 0 ? (
         <div className="list-fill flex flex-col h-full min-h-0">
-          <div className="list-frame flex min-h-0 min-w-0 flex-1 overflow-hidden rounded-2xl border border-border/60 bg-background shadow-sm">
+          <div className="list-frame flex min-h-0 min-w-0 flex-1 overflow-hidden rounded-xl border border-border bg-card shadow-panel">
             <Table scrollLabel="Projects table">
-              <TableHeader className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b">
+              <TableHeader className="sticky top-0 z-10 bg-muted border-b border-border">
                 <TableRow className="hover:bg-transparent">
                   {SORT_COLUMNS.map(([field, label]) => (
                     <SortHeader
@@ -115,7 +115,7 @@ export default function ProjectsList({
                   <TableRow
                     key={project.key}
                     onClick={() => openProject(project.key)}
-                    className="group cursor-pointer transition-colors hover:bg-muted/40"
+                    className="group cursor-pointer transition-colors hover:bg-accent/50"
                   >
                     <TableCell className="px-4 py-3">
                       <div className="max-w-72 font-medium truncate group-hover:text-primary transition-colors">
@@ -138,9 +138,7 @@ export default function ProjectsList({
                     </TableCell>
 
                     <TableCell className="px-4 py-3">
-                      <span
-                        className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${ProjectStatusStyles[project.status]}`}
-                      >
+                      <span className={ProjectStatusStyles[project.status]}>
                         {ProjectStatusLabel[project.status]}
                       </span>
                     </TableCell>

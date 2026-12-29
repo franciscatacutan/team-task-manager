@@ -11,8 +11,8 @@ import CreateButton from "./CreateButton";
 import { getProject } from "@/features/projects/api/projectApi";
 import { queryKeys } from "@/common/query/queryKeys";
 import type { Project } from "@/features/projects/types/project.types";
-import type { UserRole } from "@/features/users/types/userRole";
-import type { NullableTeamRole } from "@/features/teams/types/team.type";
+import type { UserRole } from "@/features/users/types/userRole.types";
+import type { NullableTeamRole } from "@/features/teams/types/team.types";
 
 const state = vi.hoisted(() => ({
   globalRole: "SUPER_ADMIN" as UserRole,
@@ -125,9 +125,9 @@ function mount(path = "/teams/TEAM/projects/PROJECT", cachedProject?: Project) {
 async function menu() {
   await userEvent.click(screen.getByRole("button", { name: "Create" }));
   return {
-    team: screen.getByRole("menuitem", { name: "Create team" }),
-    project: screen.getByRole("menuitem", { name: "Create project" }),
-    task: screen.getByRole("menuitem", { name: "Create task" }),
+    team: screen.queryByRole("menuitem", { name: "Create team" }),
+    project: screen.queryByRole("menuitem", { name: "Create project" }),
+    task: screen.queryByRole("menuitem", { name: "Create task" }),
   };
 }
 async function loaded(client: QueryClient, status = "success") {
@@ -147,8 +147,10 @@ describe("context-aware global creation", () => {
       const client = mount();
       await loaded(client);
       const actions = await menu();
-      expect(actions.task).not.toHaveAttribute("aria-disabled", "true");
-      await userEvent.click(actions.task);
+      expect(actions.task).toBeInTheDocument();
+      await userEvent.click(
+        screen.getByRole("menuitem", { name: "Create task" }),
+      );
       await waitFor(() =>
         expect(
           screen.getByRole("dialog", { name: "Create Task" }),
@@ -163,9 +165,9 @@ describe("context-aware global creation", () => {
       const client = mount();
       await loaded(client);
       const actions = await menu();
-      expect(actions.task).toHaveAttribute("aria-disabled", "true");
-      expect(actions.project).not.toHaveAttribute("aria-disabled", "true");
-      await userEvent.click(actions.task);
+      expect(actions.task).not.toBeInTheDocument();
+      expect(actions.project).toBeInTheDocument();
+
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     },
   );
@@ -174,21 +176,21 @@ describe("context-aware global creation", () => {
     const client = mount();
     await loaded(client);
     const actions = await menu();
-    expect(actions.project).toHaveAttribute("aria-disabled", "true");
-    expect(actions.task).toHaveAttribute("aria-disabled", "true");
-    expect(actions.team).not.toHaveAttribute("aria-disabled", "true");
+    expect(actions.project).not.toBeInTheDocument();
+    expect(actions.task).not.toBeInTheDocument();
+    expect(actions.team).toBeInTheDocument();
   });
   it("waits for confirmed project context before enabling task creation", async () => {
     vi.mocked(getProject).mockImplementation(() => new Promise(() => {}));
     mount();
     const actions = await menu();
-    expect(actions.task).toHaveAttribute("aria-disabled", "true");
+    expect(actions.task).not.toBeInTheDocument();
   });
   it("does not enable task creation when the project read fails", async () => {
     vi.mocked(getProject).mockRejectedValue(new Error("Unavailable"));
     const client = mount();
     await loaded(client, "error");
-    expect((await menu()).task).toHaveAttribute("aria-disabled", "true");
+    expect((await menu()).task).not.toBeInTheDocument();
   });
   it("blocks task creation after a failed refresh even when old project data remains cached", async () => {
     vi.mocked(getProject).mockRejectedValue(
@@ -199,24 +201,24 @@ describe("context-aware global creation", () => {
     expect(
       client.getQueryData(queryKeys.projects.detail("TEAM", "PROJECT")),
     ).toEqual(project);
-    expect((await menu()).task).toHaveAttribute("aria-disabled", "true");
+    expect((await menu()).task).not.toBeInTheDocument();
   });
   it("blocks team-bound creation after a failed team read with cached data", async () => {
     state.teamError = true;
     const client = mount();
     await loaded(client);
     const actions = await menu();
-    expect(actions.project).toHaveAttribute("aria-disabled", "true");
-    expect(actions.task).toHaveAttribute("aria-disabled", "true");
-    expect(actions.team).not.toHaveAttribute("aria-disabled", "true");
+    expect(actions.project).not.toBeInTheDocument();
+    expect(actions.task).not.toBeInTheDocument();
+    expect(actions.team).toBeInTheDocument();
   });
   it("waits for team context before enabling project/task creation", async () => {
     state.teamLoaded = false;
     const client = mount();
     await loaded(client);
     const actions = await menu();
-    expect(actions.project).toHaveAttribute("aria-disabled", "true");
-    expect(actions.task).toHaveAttribute("aria-disabled", "true");
+    expect(actions.project).not.toBeInTheDocument();
+    expect(actions.task).not.toBeInTheDocument();
   });
   it.each(["ADMIN", "SUPER_ADMIN"] as const)(
     "does not give a global %s team editing power without a team management role",
@@ -226,9 +228,9 @@ describe("context-aware global creation", () => {
       const client = mount();
       await loaded(client);
       const actions = await menu();
-      expect(actions.team).not.toHaveAttribute("aria-disabled", "true");
-      expect(actions.project).toHaveAttribute("aria-disabled", "true");
-      expect(actions.task).toHaveAttribute("aria-disabled", "true");
+      expect(actions.team).toBeInTheDocument();
+      expect(actions.project).not.toBeInTheDocument();
+      expect(actions.task).not.toBeInTheDocument();
     },
   );
   it("does not render an empty creation menu for a regular member", () => {
@@ -245,10 +247,14 @@ describe("context-aware global creation", () => {
       mount(path);
       expect(getProject).not.toHaveBeenCalled();
       expect(
-        screen.getByRole("link", { name: "TeamTaskManager" }),
+        screen.getByRole("link", { name: "Team Task Manager" }),
       ).toHaveAttribute("href", "/teams");
       const actions = await menu();
-      expect(actions.task).toHaveAttribute("aria-disabled", "true");
+      expect(actions.task).not.toBeInTheDocument();
+      if (path === "/teams/TEAM/projects")
+        expect(
+          screen.getByText("Open a project to create a task."),
+        ).toBeVisible();
     },
   );
 });

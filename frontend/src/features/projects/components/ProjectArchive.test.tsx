@@ -1,11 +1,19 @@
+import userEvent from "@testing-library/user-event";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { Link, MemoryRouter, Route, Routes, useNavigate } from "react-router";
+import {
+  Link,
+  MemoryRouter,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Project } from "../types/project.types";
-import type { UserRole } from "@/features/users/types/userRole";
-import type { NullableTeamRole } from "@/features/teams/types/team.type";
+import type { UserRole } from "@/features/users/types/userRole.types";
+import type { NullableTeamRole } from "@/features/teams/types/team.types";
 import type { ProjectPermissions } from "../utils/projectPermissions";
-import type { Task } from "../../tasks/types/task.types";
+import type { Task } from "@/features/tasks/types/task.types";
 import ProjectDetails from "./ProjectDetails";
 
 const state = vi.hoisted(() => ({
@@ -37,16 +45,16 @@ vi.mock("../hooks/useProjectInsights", () => ({
     return {};
   },
 }));
-vi.mock("../../teams/hooks/useTeamMe", () => ({
+vi.mock("@/features/teams/hooks/useTeamMe", () => ({
   useTeamMe: () => ({ data: { role: state.teamRole, userId: "owner" } }),
 }));
 vi.mock("@/features/auth/hooks/useAuth", () => ({
   useAuth: () => ({ user: { role: state.globalRole } }),
 }));
-vi.mock("../../tasks/hooks/useUpdateTaskStatus", () => ({
+vi.mock("@/features/tasks/hooks/useUpdateTaskStatus", () => ({
   useUpdateTaskStatus: () => ({ mutate: vi.fn() }),
 }));
-vi.mock("../../tasks/hooks/useTasks", () => ({
+vi.mock("@/features/tasks/hooks/useTasks", () => ({
   useTasks: (
     _team: string,
     _project: string,
@@ -66,7 +74,7 @@ vi.mock("../../tasks/hooks/useTasks", () => ({
     };
   },
 }));
-vi.mock("../../tasks/components/TaskBoard", () => ({
+vi.mock("@/features/tasks/components/TaskBoard", () => ({
   default: ({
     canChangeTaskStatus,
     params,
@@ -92,11 +100,13 @@ vi.mock("../../projects/components/ProjectHeader", () => ({
     </>
   ),
 }));
-vi.mock("../../tasks/components/CreateTaskModal", () => ({
+vi.mock("@/features/tasks/components/CreateTaskModal", () => ({
   CreateTaskModal: () => null,
 }));
-vi.mock("../../tasks/components/TaskModal", () => ({ default: () => null }));
-vi.mock("../../tasks/components/TaskList", () => ({
+vi.mock("@/features/tasks/components/TaskModal", () => ({
+  default: () => null,
+}));
+vi.mock("@/features/tasks/components/TaskList", () => ({
   default: () => <Link to="/tasks/1">Open task</Link>,
 }));
 vi.mock("../../projects/components/ProjectActivity", () => ({
@@ -117,9 +127,13 @@ function TaskPage() {
   return <button onClick={() => navigate(-1)}>Back</button>;
 }
 
+function SearchParams() {
+  return <output data-testid="query">{useLocation().search}</output>;
+}
 function renderProject(path = "/project") {
   return render(
     <MemoryRouter initialEntries={[path]}>
+      <SearchParams />
       <Routes>
         <Route path="/project" element={<ProjectDetails />} />
         <Route path="/tasks/1" element={<TaskPage />} />
@@ -185,6 +199,39 @@ describe("project archive context", () => {
     expect(
       state.boardPermission?.({ status: "TODO", readOnly: true } as Task),
     ).toBe(false);
+  });
+
+  it("resets a list-only sort on Board without losing repeated filters", async () => {
+    const user = userEvent.setup();
+    renderProject(
+      "/project?view=list&sort=priority&order=asc&priority=HIGH&priority=LOW",
+    );
+    expect(state.taskParams.sort).toBe("priority,asc");
+    await user.click(screen.getByRole("tab", { name: "Board" }));
+    expect(state.boardParams).toMatchObject({
+      sort: "lastActivityAt,desc",
+      priority: ["HIGH", "LOW"],
+    });
+    const query = new URLSearchParams(
+      screen.getByTestId("query").textContent ?? "",
+    );
+    expect(query.has("sort")).toBe(false);
+    expect(query.has("order")).toBe(false);
+    expect(query.getAll("priority")).toEqual(["HIGH", "LOW"]);
+  });
+  it("normalizes a direct board link with a list-only sort", () => {
+    renderProject("/project?sort=plannedDueDate&order=asc&q=Atlas");
+    expect(state.boardParams.sort).toBe("lastActivityAt,desc");
+    expect(screen.getByTestId("query")).toHaveTextContent("?q=Atlas");
+  });
+  it("preserves a shared sort and its direction across views", async () => {
+    const user = userEvent.setup();
+    renderProject("/project?view=list&sort=name&order=asc");
+    await user.click(screen.getByRole("tab", { name: "Board" }));
+    expect(state.boardParams.sort).toBe("name,asc");
+    expect(screen.getByTestId("query")).toHaveTextContent(
+      "sort=name&order=asc",
+    );
   });
 
   it("restores List search, filters, sorting and pagination when returning from a task", () => {

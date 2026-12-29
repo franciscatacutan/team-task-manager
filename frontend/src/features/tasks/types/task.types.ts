@@ -1,7 +1,7 @@
 import type { ActivityRecord } from "@/common/types/activity.types";
 import type { DeletedFilter } from "@/common/types/deletedFilter.types";
-import type { TaskPriority } from "../constants/task.constants";
-import type { TaskStatus } from "../utils/task.constants";
+import type { TaskPriority } from "../constants/taskPriority.constants";
+import type { TaskStatus } from "../constants/taskStatus.constants";
 
 export type Task = {
   taskNumber: number;

@@ -1,6 +1,12 @@
-import { ArrowLeftRight, Minus, Plus, Users } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { ArrowLeftRight, ChevronDown, Minus, Plus, Users } from "lucide-react";
 
-import { Button } from "../../../components/ui/button";
+import { Button } from "@/components/ui/button";
 import type { TeamPermissions } from "../utils/teamPermissions";
 import PendingInvitationsDialog from "./PendingInvitationsDialog";
 
@@ -11,6 +17,15 @@ interface Props {
   setInviteOpen: () => void;
   setTransferOpen: () => void;
   permissions: TeamPermissions;
+}
+
+function directoryDescription(permissions: TeamPermissions) {
+  if (permissions.canAddMember && permissions.canChangeRole)
+    return "Manage team members and their roles.";
+  if (permissions.canAddMember) return "Add or remove team members.";
+  if (permissions.canTransferOwnership)
+    return "View team members or transfer ownership.";
+  return "View team members and their roles.";
 }
 
 export default function MembersHeader({
@@ -33,7 +48,7 @@ export default function MembersHeader({
             Members
           </h1>
           <p className="text-sm text-muted-foreground">
-            Manage team roles, ownership, and membership.
+            {directoryDescription(permissions)}
           </p>
         </div>
 
@@ -44,7 +59,7 @@ export default function MembersHeader({
               Add members
             </Button>
           )}
-          {permissions.canAddMember && (
+          {import.meta.env.MODE !== "demo" && permissions.canAddMember && (
             <Button
               variant="outline"
               className="rounded-xl"
@@ -53,24 +68,37 @@ export default function MembersHeader({
               Invite new member
             </Button>
           )}
-          {permissions.canAddMember && (
+          {import.meta.env.MODE !== "demo" && permissions.canAddMember && (
             <PendingInvitationsDialog key={teamKey} teamKey={teamKey} />
           )}
-          {permissions.canRemoveMember && (
-            <Button className="rounded-xl" onClick={setRemoveMembersOpen}>
-              <Minus className="h-4 w-4" />
-              Remove members
-            </Button>
-          )}
-          {permissions.canTransferOwnership && (
-            <Button
-              variant="outline"
-              className="rounded-xl"
-              onClick={setTransferOpen}
-            >
-              <ArrowLeftRight className="h-4 w-4" />
-              Transfer ownership
-            </Button>
+          {permissions.canTransferOwnership ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" className="rounded-xl">
+                  Manage <ChevronDown />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {permissions.canRemoveMember && (
+                  <DropdownMenuItem onSelect={setRemoveMembersOpen}>
+                    <Minus /> Remove members
+                  </DropdownMenuItem>
+                )}
+                <DropdownMenuItem onSelect={setTransferOpen}>
+                  <ArrowLeftRight /> Transfer ownership
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            permissions.canRemoveMember && (
+              <Button
+                variant="outline"
+                className="rounded-xl"
+                onClick={setRemoveMembersOpen}
+              >
+                <Minus /> Remove members
+              </Button>
+            )
           )}
         </div>
       </div>

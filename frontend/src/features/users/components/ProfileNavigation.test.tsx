@@ -15,7 +15,7 @@ import {
 import { apiClient } from "@/api/apiClients";
 import { authStorage } from "@/features/auth/utils/authStorage";
 import { queryKeys } from "@/common/query/queryKeys";
-import type { User } from "../types/userType";
+import type { User } from "../types/user.types";
 import { canLinkProfile } from "../utils/profileNavigation";
 import UsersList from "./UsersList";
 import MembersView from "@/features/teams/components/MembersView";
@@ -56,6 +56,7 @@ const privileged: User = {
   ...peer,
   id: "super",
   firstName: "Privileged",
+  email: "privileged@example.test",
   role: "SUPER_ADMIN",
 };
 const date = "2026-11-05T00:00:00Z";
@@ -223,7 +224,7 @@ describe("conservative profile links", () => {
         await screen.findByRole("heading", { name: "Peer Person" }),
       ).toBeVisible();
       expect(screen.getByText(peer.email)).toBeVisible();
-      expect(screen.queryByText("Global Access")).not.toBeInTheDocument();
+      expect(screen.queryByText("Account role")).not.toBeInTheDocument();
       expect(
         screen.queryByRole("button", { name: "Edit Profile" }),
       ).not.toBeInTheDocument();
@@ -346,6 +347,30 @@ describe("directory entry points and profile failures", () => {
       ).toBeVisible();
     },
   );
+  it("keeps profile links and permitted actions in compact user rows", async () => {
+    vi.stubGlobal("matchMedia", () => ({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+    state.viewer.role = "ADMIN";
+    mount("/users");
+    expect(screen.getByRole("list", { name: "Users" })).toBeVisible();
+    expect(screen.queryByRole("table")).toBeNull();
+    expect(peerLink()).toHaveTextContent("Peer Person");
+    expect(screen.getByText(peer.email)).toBeVisible();
+    expect(
+      screen.queryByRole("button", { name: "Actions for Privileged Person" }),
+    ).toBeNull();
+    expect(
+      screen.queryByRole("button", { name: "Actions for Viewer Person" }),
+    ).toBeNull();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Actions for Peer Person" }),
+    );
+    await userEvent.click(screen.getByRole("menuitem", { name: "Edit User" }));
+    expect(state.edit).toHaveBeenCalledExactlyOnceWith(peer);
+  });
   it("keeps directory edit/reset actions separate from navigation", async () => {
     state.viewer.role = "ADMIN";
     mount("/users");

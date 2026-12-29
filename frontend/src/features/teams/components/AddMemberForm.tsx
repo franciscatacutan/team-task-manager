@@ -1,3 +1,4 @@
+import { getInitials } from "@/common/utils/getInitials";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -15,11 +16,11 @@ import {
 import MultiUserSelector from "@/common/components/MultiUserSelector";
 import { cn } from "@/lib/utils";
 import { authStorage } from "@/features/auth/utils/authStorage";
-import type { UserIdentity } from "@/features/users/types/userType";
+import type { UserIdentity } from "@/features/users/types/user.types";
 import { TEAM_ROLE_STYLES, TEAM_ROLE_LABEL } from "../constants/team.constants";
 import { useAddMembers } from "../hooks/useAddMembers";
 import { useMemberBatchSubmission } from "../hooks/useMemberBatchSubmission";
-import type { AddMembersResult } from "../types/team.type";
+import type { AddMembersResult } from "../types/team.types";
 import { memberBatchError } from "../utils/memberBatchError";
 import MemberBatchFeedback from "./MemberBatchFeedback";
 
@@ -309,8 +310,7 @@ function MemberFormEditor({
                     <div className="flex flex-1 items-center gap-3">
                       <Avatar className="h-9 w-9 shrink-0 ring-1 ring-border/50">
                         <AvatarFallback className="text-[10px] text-foreground/75">
-                          {user.lastName?.[0]}
-                          {user.firstName?.[0]}
+                          {getInitials(user)}
                         </AvatarFallback>
                       </Avatar>
 

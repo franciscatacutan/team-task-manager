@@ -52,7 +52,7 @@ afterEach(async () => {
   await new Promise((resolve) => setTimeout(resolve, 60));
   vi.unstubAllGlobals();
 });
-function mount(disabled = false) {
+function mount(disabled = false, card: Task = task) {
   const start = vi.fn(),
     end = vi.fn(),
     open = vi.fn();
@@ -64,7 +64,7 @@ function mount(disabled = false) {
     return (
       <DndContext sensors={sensors} onDragStart={start} onDragEnd={end}>
         <DraggableTaskCard
-          task={task}
+          task={card}
           disabled={disabled}
           muted={false}
           movementActive={false}
@@ -81,7 +81,11 @@ function mount(disabled = false) {
     open,
     body: screen.getByText(task.description!),
     name: screen.getByRole("button", { name: "Open task #17: Move or open" }),
-    grip: screen.getByRole("button", { name: "Move task #17: Move or open" }),
+    get grip() {
+      return screen.getByRole("button", {
+        name: "Move task #17: Move or open",
+      });
+    },
   };
 }
 function down(target: Element, pointerType = "mouse", button = 0) {
@@ -170,7 +174,9 @@ describe("whole-card pointer activation", () => {
     down(view.body);
     move();
     expect(view.start).not.toHaveBeenCalled();
-    expect(view.grip).toBeDisabled();
+    expect(
+      screen.queryByRole("button", { name: /Move task/ }),
+    ).not.toBeInTheDocument();
     await userEvent.click(view.name);
     expect(view.open).toHaveBeenCalledExactlyOnceWith(task);
   });
@@ -200,4 +206,15 @@ describe("whole-card pointer activation", () => {
     await waitFor(() => expect(view.start).toHaveBeenCalledOnce());
     await userEvent.keyboard("[Escape]");
   });
+});
+
+it("shows each scheduled date once and accepts day-only schedules", () => {
+  mount(false, {
+    ...task,
+    plannedStartDay: "2026-12-01",
+    plannedDueDay: "2026-12-03",
+  });
+  expect(screen.getAllByText(/^Start/)).toHaveLength(1);
+  expect(screen.getAllByText(/^Due/)).toHaveLength(1);
+  expect(screen.queryByText("No schedule")).not.toBeInTheDocument();
 });

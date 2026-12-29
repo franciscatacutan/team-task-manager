@@ -12,8 +12,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "../../../components/ui/alert-dialog";
-import { Button } from "../../../components/ui/button";
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
 import { useDeleteTeam } from "../hooks/UseDeleteTeam";
 
 interface Props {
@@ -53,9 +53,9 @@ export function DeleteTeam({ teamKey, teamName, onTeamDeleted }: Props) {
         <Button
           aria-label="Archive team"
           variant="ghost"
-          className=" hover:text-destructive hover:bg-destructive/10"
+          className="h-11 sm:h-9 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
         >
-          <Archive className="h-4 w-4" />
+          <Archive className="h-4 w-4" /> Archive team
         </Button>
       </AlertDialogTrigger>
 
@@ -96,7 +96,6 @@ export function DeleteTeam({ teamKey, teamName, onTeamDeleted }: Props) {
               handleDelete();
             }}
             disabled={deleteTeamMutation.isPending}
-            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             variant="destructive"
             size="sm"
           >

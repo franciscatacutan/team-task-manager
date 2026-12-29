@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import ObservabilityLogs from "../../../common/components/ObservabilityLogs";
+import ObservabilityLogs from "@/common/components/ObservabilityLogs";
 import { useTeamAuditLogs } from "../hooks/useTeamAuditLogs";
 import { useTeamSystemEvents } from "../hooks/useTeamSystemEvents";
 

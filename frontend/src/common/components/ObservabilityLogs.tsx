@@ -1,3 +1,6 @@
+import { getInitials } from "@/common/utils/getInitials";
+import { formatUserName } from "@/common/utils/formatUserName";
+import { format, isValid } from "date-fns";
 import { isAxiosError } from "axios";
 import type { ReactNode } from "react";
 import {
@@ -9,29 +12,19 @@ import {
   TerminalSquare,
 } from "lucide-react";
 
-import { Avatar, AvatarFallback } from "../../components/ui/avatar";
-import { Badge } from "../../components/ui/badge";
-import { Button } from "../../components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "../../components/ui/card";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../../components/ui/select";
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "../../components/ui/tabs";
-import { cn } from "../../lib/utils";
+} from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { cn } from "@/lib/utils";
 import QueryFailure from "./QueryFailure";
 import type {
   ObservabilityAuditLog,
@@ -234,12 +227,12 @@ function AuditLogList({
                 key={log.id}
                 actor={log.actor}
                 occurredAt={log.occurredAt}
-                markerClassName="bg-sky-500"
-                icon={<ShieldCheck className="h-3.5 w-3.5 text-sky-700" />}
+                markerClassName="bg-info"
+                icon={<ShieldCheck className="h-3.5 w-3.5 text-info" />}
                 badge={
                   <Badge
                     variant="outline"
-                    className="h-5 rounded-md border-sky-200 bg-sky-50 px-1.5 text-[10px] font-semibold text-sky-700"
+                    className="h-5 rounded-md border-info/25 bg-info/10 px-1.5 text-[10px] font-semibold text-info"
                   >
                     {formatConstant(log.action)}
                   </Badge>
@@ -347,7 +340,7 @@ function LogGroupHeader({ date }: { date: string }) {
   return (
     <div className="flex items-center gap-2.5">
       <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-        {formatDate(date)}
+        {date ? formatDate(date) : "Date unavailable"}
       </h3>
       <div className="h-px flex-1 bg-border/60" />
     </div>
@@ -383,14 +376,14 @@ function LogRow({
         <div className="flex items-start gap-2.5">
           <Avatar size="sm" className="mt-0.5 h-7 w-7 shrink-0">
             <AvatarFallback className="bg-muted text-[11px] font-semibold text-foreground/75">
-              {actorInitials(actor)}
+              {actor ? getInitials(actor) : "SY"}
             </AvatarFallback>
           </Avatar>
 
           <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-5">
               <span className="font-semibold text-foreground">
-                {actorName(actor)}
+                {formatUserName(actor, "System")}
               </span>
               <span className="text-muted-foreground">recorded</span>
               <span className="inline-flex h-5 items-center rounded-md border border-border/60 bg-muted/20 px-1.5">
@@ -504,22 +497,6 @@ function EmptyLogState({
   );
 }
 
-function actorName(actor: ObservabilityUser | null) {
-  if (!actor) {
-    return "System";
-  }
-
-  return `${actor.firstName} ${actor.lastName}`.trim() || actor.email;
-}
-
-function actorInitials(actor: ObservabilityUser | null) {
-  if (!actor) {
-    return "SY";
-  }
-
-  return `${actor.firstName?.[0] ?? ""}${actor.lastName?.[0] ?? ""}` || "?";
-}
-
 function formatConstant(value: string) {
   return value
     .toLowerCase()
@@ -543,7 +520,11 @@ function scopeMetadata({
 function groupByDate<T extends { occurredAt: string }>(items: T[]) {
   return Object.entries(
     items.reduce<Record<string, T[]>>((groups, item) => {
-      const key = new Date(item.occurredAt).toDateString();
+      const timestamp = new Date(item.occurredAt);
+      const key =
+        item.occurredAt && isValid(timestamp)
+          ? format(timestamp, "yyyy-MM-dd")
+          : "";
 
       if (!groups[key]) {
         groups[key] = [];
@@ -558,38 +539,38 @@ function groupByDate<T extends { occurredAt: string }>(items: T[]) {
 function severityClassName(severity: SystemEventSeverity) {
   switch (severity) {
     case "CRITICAL":
-      return "border-rose-300 bg-rose-50 text-rose-700";
+      return "border-urgent/25 bg-urgent/10 text-urgent";
     case "ERROR":
-      return "border-red-300 bg-red-50 text-red-700";
+      return "border-danger/25 bg-danger/10 text-danger";
     case "WARNING":
-      return "border-amber-300 bg-amber-50 text-amber-700";
+      return "border-warning/25 bg-warning/10 text-warning";
     default:
-      return "border-emerald-200 bg-emerald-50 text-emerald-700";
+      return "border-success/25 bg-success/10 text-success";
   }
 }
 
 function severityMarkerClassName(severity: SystemEventSeverity) {
   switch (severity) {
     case "CRITICAL":
-      return "bg-rose-500";
+      return "bg-urgent";
     case "ERROR":
-      return "bg-red-500";
+      return "bg-danger";
     case "WARNING":
-      return "bg-amber-500";
+      return "bg-warning";
     default:
-      return "bg-emerald-500";
+      return "bg-success";
   }
 }
 
 function severityIconClassName(severity: SystemEventSeverity) {
   switch (severity) {
     case "CRITICAL":
-      return "text-rose-700";
+      return "text-urgent";
     case "ERROR":
-      return "text-red-700";
+      return "text-danger";
     case "WARNING":
-      return "text-amber-700";
+      return "text-warning";
     default:
-      return "text-emerald-700";
+      return "text-success";
   }
 }

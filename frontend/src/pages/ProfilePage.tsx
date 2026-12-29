@@ -7,7 +7,7 @@ import ProfileHeader from "@/features/users/components/ProfileHeader";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 
 import EditUserDialog from "@/features/users/components/EditUserDialog";
-import type { User } from "@/features/users/types/userType";
+import type { User } from "@/features/users/types/user.types";
 import Toolbar from "@/common/components/toolbar/ToolBar";
 import {
   DELETED_FILTER,
@@ -79,6 +79,7 @@ export default function ProfilePage() {
     data,
     isError,
     isLoading: teamLoading,
+    isPlaceholderData,
     refetch,
   } = useTeams(
     {
@@ -190,8 +191,7 @@ export default function ProfilePage() {
           user={profileUser}
           isLoading={isLoading}
           isSelf={isSelf}
-          canEditProfile={canEditProfile}
-          teamCount={totalElements}
+          canEditProfile={import.meta.env.MODE !== "demo" && canEditProfile}
           editUser={(user) => {
             if (user && currentUser && canEditUser(currentUser, user))
               setEditingUser(user);
@@ -228,16 +228,20 @@ export default function ProfilePage() {
         <section className="list-fill flex min-h-0 h-full flex-col gap-3 rounded-2xl border border-border/60 bg-background p-5 shadow-xs">
           <div className="flex items-center justify-between gap-4">
             <div className="space-y-1">
-              <div className="text-lg">Teams</div>
+              <div className="text-lg">{isSelf ? "Your teams" : "Teams"}</div>
 
               <p className="text-sm text-muted-foreground">
-                Current workspaces you both belong to.
+                {isSelf
+                  ? "Workspaces you belong to."
+                  : "Current workspaces you both belong to."}
               </p>
             </div>
 
-            <div className="rounded-full border border-border/60 bg-background px-3 py-1 text-xs text-muted-foreground">
-              {teams?.length ?? 0} Teams
-            </div>
+            {data && !isError && !isPlaceholderData && (
+              <div className="shrink-0 rounded-full border border-border/60 bg-background px-3 py-1 text-xs text-muted-foreground">
+                {totalElements} {totalElements === 1 ? "Team" : "Teams"}
+              </div>
+            )}
           </div>
 
           {isError ? (

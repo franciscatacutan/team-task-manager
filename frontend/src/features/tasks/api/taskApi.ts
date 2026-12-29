@@ -10,7 +10,7 @@ import type {
   TaskQueryParams,
   TaskUser,
 } from "../types/task.types";
-import type { TaskStatus } from "../utils/task.constants";
+import type { TaskStatus } from "../constants/taskStatus.constants";
 
 export async function getMyWork(
   page: number,

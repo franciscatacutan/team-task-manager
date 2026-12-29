@@ -8,49 +8,44 @@ import {
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import ProjectAssigneeFilter from "@/features/tasks/components/ProjectAssigneeFilter";
-import { isTaskPriority } from "@/features/tasks/constants/task.constants";
+import { isTaskPriority } from "@/features/tasks/constants/taskPriority.constants";
 import type { TaskQueryParams } from "@/features/tasks/types/task.types";
 
 import { useProject } from "../hooks/useProject";
 
-import TaskBoard from "../../tasks/components/TaskBoard";
+import TaskBoard from "@/features/tasks/components/TaskBoard";
 import { TaskModal } from "@/features/tasks";
 
-import type { Task } from "../../tasks/types/task.types";
-import { getTaskPermissions } from "../../tasks/utils/taskPermissions";
+import type { Task } from "@/features/tasks/types/task.types";
+import { getTaskPermissions } from "@/features/tasks/utils/taskPermissions";
 import {
   isTaskStatus,
-  TASK_LIST_SORT_OPTIONS,
   type TaskStatus,
-} from "../../tasks/utils/task.constants";
+} from "@/features/tasks/constants/taskStatus.constants";
+import { TASK_LIST_SORT_OPTIONS } from "@/features/tasks/constants/taskSort.constants";
 
 import ProjectHeader from "../../projects/components/ProjectHeader";
-import { useDebounce } from "../../../common/hooks/useDebounce";
-import TaskList from "../../tasks/components/TaskList";
-import { useUpdateTaskStatus } from "../../tasks/hooks/useUpdateTaskStatus";
-import { useTasks } from "../../tasks/hooks/useTasks";
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "../../../components/ui/tabs";
-import { BarChart3, Kanban, LayoutList, ListCheck } from "lucide-react";
-import { CreateTaskModal } from "../../tasks/components/CreateTaskModal";
+import { useDebounce } from "@/common/hooks/useDebounce";
+import TaskList from "@/features/tasks/components/TaskList";
+import { useUpdateTaskStatus } from "@/features/tasks/hooks/useUpdateTaskStatus";
+import { useTasks } from "@/features/tasks/hooks/useTasks";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { BarChart3, Kanban, LayoutList, History } from "lucide-react";
+import { CreateTaskModal } from "@/features/tasks/components/CreateTaskModal";
 import ProjectActivity from "../../projects/components/ProjectActivity";
 import ProjectInsightsDashboard from "../../projects/components/ProjectInsightsDashboard";
 import ProjectObservabilityLogs from "../../projects/components/ProjectObservabilityLogs";
 import { getProjectPermissions } from "../../projects/utils/projectPermissions";
-import { useTeamMe } from "../../teams/hooks/useTeamMe";
+import { useTeamMe } from "@/features/teams/hooks/useTeamMe";
 import {
   DELETED_FILTER,
   type DeletedFilter,
-} from "../../../common/types/deletedFilter.types";
+} from "@/common/types/deletedFilter.types";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useProjectInsights } from "../hooks/useProjectInsights";
 import { BASE_SORT_OPTIONS } from "@/common/constants/sort.constants";
 import Toolbar from "@/common/components/toolbar/ToolBar";
-import { PROJECT_TASK_FILTERS } from "@/features/tasks/constants/taksFilter.constants";
+import { projectTaskFilters } from "@/features/tasks/constants/taskFilter.constants";
 import type { SortField, SortOrder } from "@/common/types/sort.types";
 import { Pagination } from "@/common/components/pagination/Pagination";
 import type { WorkspaceOutletContext } from "@/layout/workspace/WorkspaceLayout";
@@ -91,14 +86,14 @@ export default function ProjectDetails() {
       ? requestedPage
       : 0;
   const search = params.get("q") ?? "";
+  const sortOptions =
+    view === "list" ? TASK_LIST_SORT_OPTIONS : BASE_SORT_OPTIONS;
   const requestedSort = params.get("sort");
-  const sortField =
-    requestedSort === "taskNumber"
-      ? requestedSort
-      : (TASK_LIST_SORT_OPTIONS.find(({ value }) => value === requestedSort)
-          ?.value ?? "lastActivityAt");
-  const sortOrder: SortOrder = params.get("order") === "asc" ? "asc" : "desc";
-  const statusFilter = params.getAll("status").filter(isTaskStatus);
+  const selectedSort = sortOptions.find(({ value }) => value === requestedSort);
+  const unsupportedSort = requestedSort !== null && !selectedSort;
+  const sortField = selectedSort?.value ?? "lastActivityAt";
+  const sortOrder: SortOrder =
+    !unsupportedSort && params.get("order") === "asc" ? "asc" : "desc";
   const priorityFilter = [
     ...new Set(params.getAll("priority").filter(isTaskPriority)),
   ];
@@ -116,15 +111,14 @@ export default function ProjectDetails() {
   const debouncedSearch = search.trim() ? delayedSearch : "";
   const sort = `${sortField},${sortOrder}`;
 
-  const sortOptions =
-    view === "board" ? BASE_SORT_OPTIONS : TASK_LIST_SORT_OPTIONS;
-  const hasActiveFilters =
-    search.trim().length > 0 ||
-    statusFilter.length > 0 ||
-    priorityFilter.length > 0 ||
-    Boolean(assigneeId) ||
-    overdue ||
-    deletedFilter !== "ACTIVE";
+  // Keep deep links and tab changes aligned with the default board order.
+  useEffect(() => {
+    if (view !== "board" || !unsupportedSort) return;
+    const next = new URLSearchParams(params);
+    next.delete("sort");
+    next.delete("order");
+    setParams(next, { replace: true, preventScrollReset: true });
+  }, [view, unsupportedSort, params, setParams]);
 
   // ---------------- DATA ----------------
 
@@ -141,6 +135,18 @@ export default function ProjectDetails() {
   const effectiveDeletedFilter: DeletedFilter = isProjectReadOnly
     ? "ALL"
     : deletedFilter;
+  const includeArchived = effectiveDeletedFilter !== "ACTIVE";
+  const statusFilter = params
+    .getAll("status")
+    .filter(isTaskStatus)
+    .filter((status) => includeArchived || status !== "DELETED");
+  const hasActiveFilters =
+    search.trim().length > 0 ||
+    statusFilter.length > 0 ||
+    priorityFilter.length > 0 ||
+    Boolean(assigneeId) ||
+    overdue ||
+    deletedFilter !== "ACTIVE";
   const filterValues = {
     statusFilter,
     priorityFilter,
@@ -249,6 +255,9 @@ export default function ProjectDetails() {
       updateView({ overdue: value === "true" ? value : null, page: null });
     } else if (key === "deletedFilter") {
       updateView({
+        ...(value !== "DELETED" && value !== "ALL"
+          ? { status: statusFilter.filter((status) => status !== "DELETED") }
+          : {}),
         visibility: value === "DELETED" || value === "ALL" ? value : null,
         page: null,
       });
@@ -303,9 +312,11 @@ export default function ProjectDetails() {
   } = useProjectInsights(teamKey || "", projectKey || "", showInsights);
 
   // ------------------ FILTERS ------------------
-  const filterConfig = permissions.canViewDeleteTask
-    ? [...PROJECT_TASK_FILTERS, ...DELETED_FILTER]
-    : PROJECT_TASK_FILTERS;
+  const taskFilterGroups = projectTaskFilters(includeArchived);
+  const filterConfig =
+    permissions.canViewDeleteTask && !isProjectReadOnly
+      ? [...taskFilterGroups, ...DELETED_FILTER]
+      : taskFilterGroups;
 
   const filters = {
     config: filterConfig,
@@ -337,8 +348,9 @@ export default function ProjectDetails() {
   }
 
   return (
-    <div className="list-layout flex flex-col h-full min-h-0 gap-6 ">
+    <div className="list-layout flex flex-col h-full min-h-0 gap-3">
       <ProjectHeader
+        key={JSON.stringify([teamKey, projectKey])}
         teamKey={teamKey}
         project={project}
         onCreateTask={() => setOpen(true)}
@@ -353,6 +365,9 @@ export default function ProjectDetails() {
       />
       {(visibleView === "board" || visibleView === "list") && (
         <Toolbar
+          mobileListSort
+          extraActiveCount={assigneeId ? 1 : 0}
+          compact
           search={{
             label: "Search tasks",
             value: search,
@@ -384,10 +399,10 @@ export default function ProjectDetails() {
         onValueChange={handleViewChange}
         className="list-fill flex min-w-0 flex-col flex-1 min-h-0"
       >
-        <TabsList className="grid group-data-horizontal/tabs:h-auto w-full grid-cols-2 gap-1 rounded-xl border border-border/60 bg-background/70 p-1 shadow-sm sm:inline-flex sm:w-fit">
+        <TabsList className="grid group-data-horizontal/tabs:h-auto w-full grid-cols-2 gap-1 rounded-xl border border-border bg-card p-1 shadow-panel sm:inline-flex sm:w-fit">
           <TabsTrigger
             value="board"
-            className=" flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground text-muted-foreground hover:bg-muted transition-all "
+            className=" flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-accent data-[state=active]:text-accent-foreground text-muted-foreground hover:bg-muted transition-colors "
           >
             <Kanban className="h-4 w-4" />
             Board
@@ -395,7 +410,7 @@ export default function ProjectDetails() {
 
           <TabsTrigger
             value="list"
-            className="flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground text-muted-foreground hover:bg-muted transition-all "
+            className="flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-accent data-[state=active]:text-accent-foreground text-muted-foreground hover:bg-muted transition-colors "
           >
             <LayoutList className="h-4 w-4" />
             List
@@ -403,16 +418,16 @@ export default function ProjectDetails() {
 
           <TabsTrigger
             value="activity"
-            className=" flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground text-muted-foreground hover:bg-muted transition-all "
+            className=" flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-accent data-[state=active]:text-accent-foreground text-muted-foreground hover:bg-muted transition-colors "
           >
-            <ListCheck className="h-4 w-4" />
+            <History className="h-4 w-4" />
             Activity
           </TabsTrigger>
 
           {permissions.canViewInsights && (
             <TabsTrigger
               value="insights"
-              className=" flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground text-muted-foreground hover:bg-muted transition-all "
+              className=" flex items-center gap-2 px-3 py-1.5 text-sm rounded-md data-[state=active]:bg-accent data-[state=active]:text-accent-foreground text-muted-foreground hover:bg-muted transition-colors "
             >
               <BarChart3 className="h-4 w-4" />
               Insights

@@ -6,7 +6,7 @@ import {
   invalidateUserChange,
 } from "@/common/query/queryCache";
 import { updateUserByAdmin } from "../api/userApi";
-import type { AdminUpdateUserInput } from "../types/userType";
+import type { AdminUpdateUserInput } from "../types/user.types";
 
 export function useAdminUpdateUser(userId: string) {
   const client = useQueryClient();

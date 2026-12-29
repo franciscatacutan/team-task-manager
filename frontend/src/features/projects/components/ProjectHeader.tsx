@@ -1,16 +1,17 @@
-import { CheckCircle2, Clock3, FolderKanban, Archive } from "lucide-react";
-import type { ReactNode } from "react";
+import { formatUserName } from "@/common/utils/formatUserName";
+import { CheckCircle2, ChevronDown, Archive } from "lucide-react";
+import { useId, useState } from "react";
 
-import EditableField from "../../../common/components/EditableField";
+import EditableField from "@/common/components/EditableField";
 import CreateButton from "@/common/components/CreateButton";
-import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
-import { formatDate } from "../../../common/utils/dateFormatter";
+import { HeaderDetail, HeaderOwner } from "@/common/components/HeaderDetails";
+import { displayDate, formatActualDates } from "@/common/utils/dateFormatter";
 import { useUpdateProject } from "../hooks/useUpdateProject";
 import type { Project } from "../types/project.types";
 import {
   ProjectStatusLabel,
   ProjectStatusStyles,
-} from "../utils/project.constants";
+} from "../constants/projectStatus.constants";
 import type { ProjectPermissions } from "../utils/projectPermissions";
 import { DeleteProjectButton } from "./DeleteProjectButton";
 import ProjectStatusControl from "./ProjectStatusControl";
@@ -31,48 +32,20 @@ export default function ProjectHeader({
   onCreateTask,
   onProjectDeleted,
 }: Props) {
+  const [expanded, setExpanded] = useState(false);
+  const detailsId = useId();
   const updateProject = useUpdateProject(teamKey, project.key);
   const owner = project.owner ?? project.createdBy;
-  const ownerName = formatUserName(owner);
-  const createdByName = formatUserName(project.createdBy);
-  const completedByName = formatUserName(project.completedBy);
-  const deletedByName = formatUserName(project.deletedBy);
+  const createdByName = formatUserName(project.createdBy, "Unknown user");
+  const completedByName = formatUserName(project.completedBy, "Unknown user");
+  const deletedByName = formatUserName(project.deletedBy, "Unknown user");
   const isDeleted = Boolean(project.deletedAt || project.readOnly);
 
   return (
-    <header className="rounded-xl border border-border/60 bg-background/95 p-4 shadow-sm shadow-slate-900/5">
-      <div className="relative flex flex-col gap-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-          <div className="min-w-0 flex-1">
-            <div className="mb-3 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded-full border border-border/70 bg-muted/25 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                <FolderKanban className="mr-1.5 h-3.5 w-3.5" />
-                Project
-              </span>
-
-              <div className="flex flex-wrap items-center gap-2">
-                {permissions.canChangeProjectStatus ? (
-                  <ProjectStatusControl
-                    key={`${teamKey}/${project.key}`}
-                    teamKey={teamKey}
-                    projectKey={project.key}
-                    status={project.status}
-                  />
-                ) : (
-                  <span className={ProjectStatusStyles[project.status]}>
-                    {ProjectStatusLabel[project.status]}
-                  </span>
-                )}
-
-                {isDeleted ? (
-                  <span className="inline-flex items-center rounded-full border border-red-200 bg-red-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-red-700">
-                    <Archive className="mr-1 h-3 w-3" />
-                    Archived
-                  </span>
-                ) : null}
-              </div>
-            </div>
-
+    <header className="@container shrink-0 rounded-xl border border-border bg-card p-3 shadow-panel">
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="flex w-full min-w-0 items-center justify-between gap-2 @2xl:w-auto @2xl:max-w-full @2xl:justify-start">
+          <div className="min-w-0 [overflow-wrap:anywhere]">
             <EditableField
               displayClassName="w-full text-xl font-semibold leading-tight tracking-normal text-foreground sm:text-2xl"
               inputClassName="w-full text-xl font-semibold tracking-normal sm:text-2xl"
@@ -81,62 +54,73 @@ export default function ProjectHeader({
               onSave={(value) => updateProject.mutateAsync({ name: value })}
               disabled={!permissions.canEditProjectDetails}
             />
-
-            <EditableField
-              displayClassName="w-full text-sm leading-6 text-muted-foreground"
-              inputClassName="w-full text-sm"
-              placeholder="Add a concise project summary or goal"
-              multiline
-              allowEmpty
-              value={project.description}
-              maxLength={2000}
-              onSave={(value) =>
-                updateProject.mutateAsync({ description: value })
-              }
-              disabled={!permissions.canEditProjectDetails}
-            />
           </div>
-
-          <div className="flex w-full shrink-0 items-center gap-2 pt-1 sm:w-auto">
-            {permissions.canCreateTask && (
-              <CreateButton
-                entity="task"
-                className="flex-1 sm:flex-none"
-                onClick={onCreateTask}
-              />
-            )}
-
-            {permissions.canDeleteProject && (
-              <DeleteProjectButton
+          <div className="flex flex-wrap items-center gap-2">
+            {permissions.canChangeProjectStatus ? (
+              <ProjectStatusControl
+                key={`${teamKey}/${project.key}`}
                 teamKey={teamKey}
                 projectKey={project.key}
-                projectName={project.name}
-                onProjectDeleted={onProjectDeleted}
+                status={project.status}
               />
+            ) : (
+              <span className={ProjectStatusStyles[project.status]}>
+                {ProjectStatusLabel[project.status]}
+              </span>
             )}
+
+            {isDeleted ? (
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-quiet">
+                <Archive className="h-3 w-3" />
+                Archived
+              </span>
+            ) : null}
           </div>
         </div>
+        <div className="ml-auto flex w-full items-center justify-between gap-2 @2xl:w-auto">
+          <button
+            type="button"
+            aria-label="Project details"
+            aria-expanded={expanded}
+            aria-controls={detailsId}
+            onClick={() => setExpanded(!expanded)}
+            className="inline-flex h-11 @2xl:h-9 items-center gap-1 rounded-lg px-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            <span className="@max-[18rem]:hidden">Project details</span>
+            <span className="@min-[18rem]:hidden">Details</span>
+            <ChevronDown
+              aria-hidden="true"
+              className={expanded ? "size-4 rotate-180" : "size-4"}
+            />
+          </button>
 
-        <div className="grid gap-4 border-t border-border/50 pt-3 lg:grid-cols-[minmax(12rem,0.65fr)_minmax(0,2fr)] lg:items-start">
-          <div className="flex min-w-0 items-center gap-3">
-            <Avatar className="h-8 w-8 border border-border/60">
-              <AvatarFallback className="text-xs font-medium">
-                {getInitials(owner)}
-              </AvatarFallback>
-            </Avatar>
-
-            <div className="min-w-0 space-y-0.5">
-              <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                Owner
-              </p>
-              <p className="truncate text-sm font-medium text-foreground">
-                {ownerName}
-              </p>
-              <p className="truncate text-xs text-muted-foreground">
-                {owner.email}
-              </p>
-            </div>
-          </div>
+          {permissions.canCreateTask && (
+            <CreateButton
+              entity="task"
+              className="w-auto shrink-0 @max-2xl:h-11"
+              onClick={onCreateTask}
+            />
+          )}
+        </div>
+      </div>
+      <div
+        hidden={!expanded}
+        id={detailsId}
+        className="mt-3 space-y-3 md:max-h-[40dvh] md:overflow-y-auto border-t pt-3 [overflow-wrap:anywhere]"
+      >
+        <EditableField
+          displayClassName="w-full text-sm leading-6 text-muted-foreground"
+          inputClassName="w-full text-sm"
+          placeholder="Add a concise project summary or goal"
+          multiline
+          allowEmpty
+          value={project.description}
+          maxLength={2000}
+          onSave={(value) => updateProject.mutateAsync({ description: value })}
+          disabled={!permissions.canEditProjectDetails}
+        />
+        <div className="grid gap-4 lg:grid-cols-[minmax(12rem,0.65fr)_minmax(0,2fr)] lg:items-start">
+          <HeaderOwner owner={owner} />
 
           <div className="grid gap-x-5 gap-y-3 sm:grid-cols-2 xl:grid-cols-3">
             <HeaderDetail
@@ -166,20 +150,13 @@ export default function ProjectHeader({
             />
             <HeaderDetail
               label="Actual"
-              value={formatDateRange(
+              value={formatActualDates(
                 project.actualStartDate,
                 project.actualCompletionDate,
-                "Not started",
-                project.actualStartDate ? "In progress" : "Not completed",
               )}
               helper="Execution dates"
             />
-            {/* <HeaderDetail
-              label="Status updated"
-              value={displayDate(project.statusChangedAt, "No change yet")}
-              helper={ProjectStatusLabel[project.status]}
-              icon={Clock3}
-            /> */}
+
             <HeaderDetail
               label="Last activity"
               value={displayDate(project.lastActivityAt)}
@@ -205,28 +182,19 @@ export default function ProjectHeader({
             ) : null}
           </div>
         </div>
+        <div className="flex justify-end empty:hidden">
+          {permissions.canDeleteProject && (
+            <DeleteProjectButton
+              teamKey={teamKey}
+              projectKey={project.key}
+              projectName={project.name}
+              onProjectDeleted={onProjectDeleted}
+            />
+          )}
+        </div>
       </div>
     </header>
   );
-}
-
-type ProjectUser = Project["createdBy"];
-type HeaderIcon = typeof Clock3;
-
-function formatUserName(user?: ProjectUser | null) {
-  if (!user) return "Unknown user";
-
-  return `${user.firstName ?? ""} ${user.lastName ?? ""}`.trim() || user.email;
-}
-
-function getInitials(user?: ProjectUser | null) {
-  const first = user?.firstName?.[0] ?? "";
-  const last = user?.lastName?.[0] ?? "";
-  return `${first}${last}` || "?";
-}
-
-function displayDate(date?: string | null, fallback = "Not set") {
-  return date ? formatDate(date) : fallback;
 }
 
 function formatDateRange(
@@ -239,34 +207,4 @@ function formatDateRange(
     end,
     endFallback,
   )}`;
-}
-
-function HeaderDetail({
-  label,
-  value,
-  helper,
-  action,
-  icon: Icon,
-}: {
-  label: string;
-  value: string;
-  helper?: string;
-  action?: ReactNode;
-  icon?: HeaderIcon;
-}) {
-  return (
-    <div className="min-w-0 border-l border-border/60 pl-3">
-      <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-        {Icon ? <Icon className="h-3.5 w-3.5" /> : null}
-        <span>{label}</span>
-      </div>
-      <p className="mt-0.5 truncate text-sm font-medium text-foreground">
-        {value}
-      </p>
-      {action}
-      {helper ? (
-        <p className="truncate text-xs text-muted-foreground">{helper}</p>
-      ) : null}
-    </div>
-  );
 }

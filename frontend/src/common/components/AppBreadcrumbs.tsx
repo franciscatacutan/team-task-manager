@@ -97,7 +97,7 @@ export default function AppBreadcrumbs() {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="hidden min-w-0 items-center md:flex"
+      className="@container hidden min-w-0 flex-1 items-center md:flex"
     >
       <ol className="flex min-w-0 items-center gap-1 text-sm">
         {items.map((item, index) => {
@@ -106,12 +106,18 @@ export default function AppBreadcrumbs() {
           return (
             <li
               key={`${item.label}-${item.to ?? "current"}-${index}`}
-              className="flex min-w-0 items-center gap-1"
+              className={cn(
+                "flex min-w-0 items-center gap-1",
+                index < items.length - 2 && "@max-xl:hidden",
+              )}
             >
               {index > 0 && (
                 <ChevronRight
                   aria-hidden="true"
-                  className="h-3.5 w-3.5 shrink-0 text-muted-foreground/60"
+                  className={cn(
+                    "h-3.5 w-3.5 shrink-0 text-muted-foreground/60",
+                    !isLast && "@max-xl:hidden",
+                  )}
                 />
               )}
 

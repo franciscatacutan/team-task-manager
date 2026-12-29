@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { Task } from "../types/task.types";
-import type { TaskStatus } from "../utils/task.constants";
+import type { TaskStatus } from "../constants/taskStatus.constants";
 import TaskBoard from "./TaskBoard";
 
 const legacy = {

@@ -1,25 +1,21 @@
+import { getInitials } from "@/common/utils/getInitials";
 import QueryFailure from "@/common/components/QueryFailure";
 import { useState } from "react";
 import { useNavigate, useOutletContext, useParams } from "react-router";
-import { Activity, FolderKanban, Sparkles, Users } from "lucide-react";
+import { History, FolderKanban, CircleDot, Users } from "lucide-react";
 
-import { Button } from "../../../components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "../../../components/ui/card";
-import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
-import { formatDate } from "../../../common/utils/dateFormatter";
-import { ActivityItem } from "../../../common/components/activity/ActivityItem";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { formatDate } from "@/common/utils/dateFormatter";
+import { ActivityItem } from "@/common/components/activity/ActivityItem";
 import {
   ProjectStatusLabel,
   ProjectStatusStyles,
-} from "../../projects/utils/project.constants";
-import { CreateProjectModal } from "../../projects/components/CreateProjectModal";
-import { getUserFromToken } from "../../users/api/userApi";
-import { useProjects } from "../../projects/hooks/useProjects";
+} from "@/features/projects/constants/projectStatus.constants";
+import { CreateProjectModal } from "@/features/projects/components/CreateProjectModal";
+import { getUserFromToken } from "@/features/users/api/userApi";
+import { useProjects } from "@/features/projects/hooks/useProjects";
 import { useTeamActivities } from "../hooks/useTeamActivities";
 import { useTeamMe } from "../hooks/useTeamMe";
 import { useTeamMembers } from "../hooks/useTeamMembers";
@@ -68,7 +64,7 @@ export default function TeamOverview() {
     status: ["ACTIVE"],
     all: true,
     sort: "updatedAt,desc",
-    deletedFilter: "ACTIVE",
+    deletedFilter: team.deletedAt ? "ALL" : "ACTIVE",
   });
 
   const activeProjectCount = activeProjectsData?.totalElements ?? 0;
@@ -154,43 +150,35 @@ export default function TeamOverview() {
       <section className="grid gap-2.5 md:grid-cols-2 xl:grid-cols-4">
         <TeamOverviewCard
           title="Projects"
-          eyebrow="Portfolio"
           value={String(projectCount)}
-          description="View and manage project work."
           icon={FolderKanban}
           to={`/teams/${team.key}/projects`}
         />
 
         <TeamOverviewCard
           title="Active projects"
-          eyebrow="In progress"
           value={String(activeProjectCount)}
-          description="See what work is moving now."
-          icon={Sparkles}
-          to={`/teams/${team.key}/projects`}
+          icon={CircleDot}
+          to={`/teams/${team.key}/projects?status=ACTIVE`}
         />
 
         <TeamOverviewCard
           title="Members"
-          eyebrow="People"
           value={String(memberCount)}
-          description="Review team roles and people."
           icon={Users}
           to={`/teams/${team.key}/members`}
         />
 
         <TeamOverviewCard
           title="Activity"
-          eyebrow="History"
           value={String(activityCount)}
-          description="Open the full team history."
-          icon={Activity}
+          icon={History}
           to={`/teams/${team.key}/activity`}
         />
       </section>
 
       <section className="grid gap-3 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,0.9fr)]">
-        <Card className="border-border/60 bg-background/92">
+        <Card className="bg-card">
           <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0">
             <div>
               <CardTitle className="text-base">Recent Projects</CardTitle>
@@ -219,7 +207,7 @@ export default function TeamOverview() {
                   onClick={() =>
                     navigate(`/teams/${team.key}/projects/${project.key}`)
                   }
-                  className="cursor-pointer flex w-full items-start justify-between gap-4 rounded-2xl border border-border/60 bg-background px-4 py-2.5 text-left transition hover:border-border hover:bg-muted/20"
+                  className="cursor-pointer flex w-full items-start justify-between gap-4 rounded-lg border border-border bg-card px-4 py-2.5 text-left transition hover:border-primary/40 hover:bg-muted/60"
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="truncate font-medium text-foreground">
@@ -234,9 +222,7 @@ export default function TeamOverview() {
                     </div>
                   </div>
 
-                  <span
-                    className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${ProjectStatusStyles[project.status]}`}
-                  >
+                  <span className={ProjectStatusStyles[project.status]}>
                     {ProjectStatusLabel[project.status]}
                   </span>
                 </button>
@@ -246,7 +232,7 @@ export default function TeamOverview() {
         </Card>
 
         <div className="space-y-3">
-          <Card className="border-border/60 bg-background/92">
+          <Card className="bg-card">
             <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0">
               <div>
                 <CardTitle className="text-base">Members</CardTitle>
@@ -270,13 +256,12 @@ export default function TeamOverview() {
                 members.slice(0, 5).map((member) => (
                   <div
                     key={member.id}
-                    className="flex items-center justify-between gap-3 rounded-2xl border border-border/60 bg-background px-4 py-2.5"
+                    className="flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-2.5"
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <Avatar className="h-9 w-9 ring-1 ring-border/60">
                         <AvatarFallback className="text-[11px]">
-                          {member.firstName?.[0]}
-                          {member.lastName?.[0]}
+                          {getInitials(member, "")}
                         </AvatarFallback>
                       </Avatar>
 
@@ -301,7 +286,7 @@ export default function TeamOverview() {
         </div>
       </section>
 
-      <Card className="border-border/60 bg-background/92 mb-4">
+      <Card className="bg-card mb-4">
         <CardHeader className="flex flex-row items-center justify-between gap-3 space-y-0">
           <div>
             <CardTitle className="text-base">Recent Activity</CardTitle>

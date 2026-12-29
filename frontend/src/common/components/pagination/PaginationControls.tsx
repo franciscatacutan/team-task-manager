@@ -1,4 +1,4 @@
-import { Button } from "../../../components/ui/button";
+import { Button } from "@/components/ui/button";
 import { getVisiblePages } from "../../utils/pagination";
 
 interface Props {

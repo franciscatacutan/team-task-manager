@@ -1,5 +1,12 @@
-import { TASK_PRIORITIES } from "../constants/task.constants";
+import { TASK_PRIORITIES } from "../constants/taskPriority.constants";
 import { z } from "zod";
+
+export const TASK_DATE_ORDER_ERROR =
+  "Due date must be on or after the start date.";
+
+export function hasValidTaskDateOrder(start: string, due: string) {
+  return start <= due;
+}
 
 export const createTaskSchema = z
   .object({
@@ -36,10 +43,10 @@ export const createTaskSchema = z
     (data) => {
       if (!data.plannedStartDate || !data.plannedDueDate) return true;
 
-      return data.plannedStartDate <= data.plannedDueDate;
+      return hasValidTaskDateOrder(data.plannedStartDate, data.plannedDueDate);
     },
     {
-      message: "Due date must be after start date",
+      message: TASK_DATE_ORDER_ERROR,
       path: ["plannedDueDate"],
     },
   );

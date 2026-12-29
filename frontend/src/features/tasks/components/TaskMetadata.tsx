@@ -1,30 +1,30 @@
+import { getInitials } from "@/common/utils/getInitials";
 import type { Task, UpdateTaskInput } from "../types/task.types";
-import TeamMemberSelector from "../../teams/components/TeamMemberSelector";
+import TeamMemberSelector from "@/features/teams/components/TeamMemberSelector";
 import { useState } from "react";
-import type { TaskPriority } from "../constants/task.constants";
+import type { TaskPriority } from "../constants/taskPriority.constants";
 import { taskMutationError } from "../utils/taskMutationError";
 
 import { useAssignUser } from "../hooks/useAssignUser";
 import { useAssignSupportUser } from "../hooks/useAssignSupportUser";
-import PrioritySelect from "../../../common/components/PrioritySelector";
+import PrioritySelect from "@/common/components/PrioritySelector";
 import { useUpdateTask } from "../hooks/useUpdateTask";
-import DatePicker from "../../../common/components/DatePicker";
-import StatusSelect from "../../../common/components/TaskStatusSelector";
+import DatePicker from "@/common/components/DatePicker";
+import StatusSelect from "@/common/components/TaskStatusSelector";
 import {
   TaskStatusLabel,
   TaskStatusStyles,
   type TaskStatus,
-} from "../utils/task.constants";
+} from "../constants/taskStatus.constants";
 import { useUpdateTaskStatus } from "../hooks/useUpdateTaskStatus";
 import { format, parseISO } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import type { TaskPermissions } from "../utils/taskPermissions";
-import { cn } from "../../../lib/utils";
-import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   TASK_PRIORITY_LABEL,
   TASK_PRIORITY_STYLES,
-} from "../constants/task.constants";
+} from "../constants/taskPriority.constants";
 
 interface Props {
   permissions: TaskPermissions;
@@ -35,7 +35,7 @@ interface Props {
 
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
   return (
-    <div className="grid gap-1.5 border-b border-border/50 py-2.5 last:border-b-0 first:pt-0 last:pb-0 sm:grid-cols-[5.75rem_minmax(0,1fr)] sm:items-center sm:gap-3">
+    <div className="grid gap-1.5 border-b border-border/50 py-2.5 last:border-b-0 first:pt-0 last:pb-0 @sm:grid-cols-[5.75rem_minmax(0,1fr)] @sm:items-center @sm:gap-3">
       <div className="text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
         {label}
       </div>
@@ -144,7 +144,7 @@ export default function TaskMetadata({
   }
 
   return (
-    <section className="rounded-2xl border border-border/60 bg-background p-4 shadow-xs">
+    <section className="@container rounded-2xl border border-border/60 bg-background p-4 shadow-xs">
       <div>
         <h2 className="text-sm font-semibold text-foreground">Details</h2>
       </div>
@@ -166,12 +166,7 @@ export default function TaskMetadata({
                 }
               />
             ) : (
-              <span
-                className={cn(
-                  "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]",
-                  TaskStatusStyles[task.status],
-                )}
-              >
+              <span className={TaskStatusStyles[task.status]}>
                 {TaskStatusLabel[task.status]}
               </span>
             )
@@ -195,8 +190,7 @@ export default function TaskMetadata({
               <span className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden pr-2">
                 <Avatar className="h-6 w-6 shrink-0 ring-1 ring-border/60">
                   <AvatarFallback className="text-[10px]">
-                    {task.assignedUser?.lastName?.[0]}
-                    {task.assignedUser?.firstName?.[0]}
+                    {getInitials(task.assignedUser)}
                   </AvatarFallback>
                 </Avatar>
                 <span className="min-w-0 flex-1 text-sm leading-5 text-foreground">
@@ -217,12 +211,7 @@ export default function TaskMetadata({
                 onChange={(priority) => handleUpdatePriority(priority)}
               />
             ) : (
-              <span
-                className={cn(
-                  "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]",
-                  TASK_PRIORITY_STYLES[task.priority],
-                )}
-              >
+              <span className={TASK_PRIORITY_STYLES[task.priority]}>
                 {TASK_PRIORITY_LABEL[task.priority]}
               </span>
             )
@@ -249,8 +238,7 @@ export default function TaskMetadata({
                   <>
                     <Avatar className="h-6 w-6 shrink-0 ring-1 ring-border/60">
                       <AvatarFallback className="text-[10px]">
-                        {task.supportUser?.lastName?.[0]}
-                        {task.supportUser?.firstName?.[0]}
+                        {getInitials(task.supportUser)}
                       </AvatarFallback>
                     </Avatar>
                     <span className="min-w-0 flex-1 text-sm leading-5 text-foreground">
@@ -275,6 +263,7 @@ export default function TaskMetadata({
           value={
             permissions.canChangeSchedule ? (
               <DatePicker
+                aria-label="Planned Start Date"
                 value={startDay ? parseISO(startDay) : undefined}
                 onChange={(date) =>
                   handleUpdatePlannedStartDate(
@@ -296,6 +285,7 @@ export default function TaskMetadata({
           value={
             permissions.canChangeSchedule ? (
               <DatePicker
+                aria-label="Planned Due Date"
                 value={dueDay ? parseISO(dueDay) : undefined}
                 onChange={(date) =>
                   handleUpdatePlannedDueDate(
@@ -329,7 +319,7 @@ export default function TaskMetadata({
           }
         />
         <Row
-          label="Actual Due Date"
+          label="Completed on"
           value={
             <span className="flex w-fit max-w-full flex-wrap items-center rounded-lg bg-muted/25 px-3 py-2 text-left text-muted-foreground">
               <CalendarIcon className="mr-2 h-4 w-4" />

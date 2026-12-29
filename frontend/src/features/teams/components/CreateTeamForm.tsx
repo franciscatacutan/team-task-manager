@@ -9,8 +9,8 @@ import { useCreateTeam } from "../hooks/useCreateTeam";
 import {
   createTeamSchema,
   type CreateTeamInput,
-} from "../types/createTeamSchema.types";
-import type { Team } from "../types/team.type";
+} from "../types/createTeamSchema";
+import type { Team } from "../types/team.types";
 interface Props {
   onSuccess?: (team: Team) => void;
   onCancel?: () => void;
@@ -52,6 +52,7 @@ export function CreateTeamForm({
     >
       <FormField
         label="Name"
+        framed={false}
         required
         hint="At least 3 characters."
         error={form.formState.errors.name?.message}
@@ -65,7 +66,7 @@ export function CreateTeamForm({
             aria-required="true"
             maxLength={100}
             placeholder="Enter team name..."
-            className="border-none px-0 py-0 text-sm shadow-none focus-visible:ring-0"
+            className="h-11 sm:h-10 text-sm"
           />
         )}
       </FormField>

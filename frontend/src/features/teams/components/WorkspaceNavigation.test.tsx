@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter, useLocation, useNavigate } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import TeamSidebar from "./TeamSidebar";
-import type { Team } from "../types/team.type";
+import type { Team } from "../types/team.types";
 const state = vi.hoisted(() => ({
   mobile: true,
   role: "USER",
@@ -123,8 +123,16 @@ describe("workspace drawer and sidebar", () => {
       "Members",
       "Activity",
       "Insights",
-    ])
-      expect(screen.getByRole("link", { name: label })).toBeInTheDocument();
+    ]) {
+      const link = screen.getByRole("link", { name: label });
+      expect(link).toHaveClass("flex", "items-center", "justify-center");
+    }
+    const overview = screen.getByRole("link", { name: "Overview" });
+    const projects = screen.getByRole("link", { name: "Projects" });
+    expect(overview).toHaveAttribute("aria-current", "page");
+    await user.click(projects);
+    expect(projects).toHaveAttribute("aria-current", "page");
+    expect(overview).not.toHaveAttribute("aria-current");
     resize(true);
     await user.click(
       screen.getByRole("button", { name: "Open workspace navigation" }),

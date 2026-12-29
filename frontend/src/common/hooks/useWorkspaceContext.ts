@@ -3,10 +3,10 @@ import { queryKeys } from "@/common/query/queryKeys";
 import { getProject } from "@/features/projects/api/projectApi";
 import { getProjectPermissions } from "@/features/projects/utils/projectPermissions";
 import { useParams } from "react-router";
-import { getUserFromToken } from "../../features/users/api/userApi";
-import { getTeamPermissions } from "../../features/teams/utils/teamPermissions";
-import { useTeamMe } from "../../features/teams/hooks/useTeamMe";
-import { useTeam } from "../../features/teams/hooks/useTeam";
+import { getUserFromToken } from "@/features/users/api/userApi";
+import { getTeamPermissions } from "@/features/teams/utils/teamPermissions";
+import { useTeamMe } from "@/features/teams/hooks/useTeamMe";
+import { useTeam } from "@/features/teams/hooks/useTeam";
 
 export function useWorkspaceContext() {
   const { teamKey, projectKey } = useParams();

@@ -1,10 +1,11 @@
+import { getInitials } from "@/common/utils/getInitials";
 import { ChevronsUpDown, Check } from "lucide-react";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "../../components/ui/popover";
-import { cn } from "../../lib/utils";
+} from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
 import {
   Command,
   CommandEmpty,
@@ -12,10 +13,10 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "../../components/ui/command";
-import { Button } from "../../components/ui/button";
+} from "@/components/ui/command";
+import { Button } from "@/components/ui/button";
 import { useState, type ComponentProps } from "react";
-import { Avatar, AvatarFallback } from "../../components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 export interface SelectorUser {
   id: string;
@@ -113,8 +114,7 @@ export default function UserSelector({
               <>
                 <Avatar className="h-6 w-6 shrink-0 ring-1 ring-border/60">
                   <AvatarFallback className="text-[10px] text-foreground/75">
-                    {selectedUser.lastName?.[0]}
-                    {selectedUser.firstName?.[0]}
+                    {getInitials(selectedUser)}
                   </AvatarFallback>
                 </Avatar>
                 <span className="min-w-0 flex-1 text-sm leading-5 text-foreground">
@@ -200,8 +200,7 @@ export default function UserSelector({
                   >
                     <Avatar className="h-7 w-7 ring-1 ring-border/50">
                       <AvatarFallback className="text-[10px] text-foreground/75">
-                        {user.lastName?.[0]}
-                        {user.firstName?.[0]}
+                        {getInitials(user)}
                       </AvatarFallback>
                     </Avatar>
 

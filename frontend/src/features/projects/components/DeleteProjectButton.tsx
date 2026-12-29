@@ -12,8 +12,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "../../../components/ui/alert-dialog";
-import { Button } from "../../../components/ui/button";
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
 import { useDeleteProject } from "../hooks/useDeleteProject";
 
 interface Props {
@@ -68,9 +68,9 @@ export function DeleteProjectButton({
         <Button
           aria-label="Archive project"
           variant="ghost"
-          className="h-11 w-11 rounded-xl hover:text-destructive hover:bg-destructive/10 sm:h-9 sm:w-9"
+          className="h-11 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 sm:h-9"
         >
-          <Archive className="h-4 w-4" />
+          <Archive className="h-4 w-4" /> Archive project
         </Button>
       </AlertDialogTrigger>
 
@@ -113,7 +113,6 @@ export function DeleteProjectButton({
               deleteProjectMutation.mutate(projectKey);
             }}
             disabled={deleteProjectMutation.isPending}
-            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             variant="destructive"
             size="sm"
           >

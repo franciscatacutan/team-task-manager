@@ -1,8 +1,5 @@
 import type { SortField } from "@/common/types/sort.types";
-import type { UserRole } from "../types/userRole";
-import { BASE_SORT_OPTIONS } from "@/common/constants/sort.constants";
-
-export const USER_ROLES: UserRole[] = ["USER", "ADMIN", "SUPER_ADMIN"];
+import type { UserRole } from "../types/userRole.types";
 
 export const USER_ROLE_LABEL: Record<UserRole, string> = {
   USER: "User",
@@ -11,20 +8,19 @@ export const USER_ROLE_LABEL: Record<UserRole, string> = {
 };
 
 export const USER_ROLE_STYLES: Record<UserRole, string> = {
-  SUPER_ADMIN:
-    "bg-purple-100 text-purple-700 border-purple-200 dark:bg-purple-500/10 dark:text-purple-300",
-  ADMIN:
-    "bg-blue-100 text-blue-700 border-blue-200 dark:bg-blue-500/10 dark:text-blue-300",
-  USER: "bg-muted text-foreground/75 border-border",
+  SUPER_ADMIN: "bg-review/10 text-review border-review/25",
+  ADMIN: "bg-info/10 text-info border-info/25",
+  USER: "bg-muted text-quiet border-border",
 };
 
-export function isUserRole(value: string): value is UserRole {
-  return USER_ROLES.includes(value as UserRole);
-}
-
-export const UserRoleOrder: UserRole[] = ["SUPER_ADMIN", "ADMIN", "USER"];
+export const USER_SORT_COLUMNS = [
+  { label: "First name", value: "firstName" },
+  { label: "Last name", value: "lastName" },
+  { label: "Email", value: "email" },
+  { label: "Global role", value: "role" },
+] as const;
 
 export const USER_LIST_SORT_OPTIONS: { label: string; value: SortField }[] = [
-  ...BASE_SORT_OPTIONS,
-  { label: "Role", value: "role" },
+  { label: "Created", value: "createdAt" },
+  ...USER_SORT_COLUMNS,
 ];

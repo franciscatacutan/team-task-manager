@@ -4,17 +4,19 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../../components/ui/select";
+} from "@/components/ui/select";
 import {
   type TaskStatus,
-  allowedTransitions,
-  canTransition,
   isTaskStatus,
   TaskStatusStyles,
   TaskStatusLabel,
-} from "../../features/tasks/utils/task.constants";
+} from "@/features/tasks/constants/taskStatus.constants";
+import {
+  allowedTransitions,
+  canTransition,
+} from "@/features/tasks/utils/taskTransitions";
 
-import { cn } from "../../lib/utils";
+import { cn } from "@/lib/utils";
 
 interface Props {
   value: TaskStatus;
@@ -45,12 +47,7 @@ export default function TaskStatusSelector({
         )}
       >
         <SelectValue>
-          <span
-            className={cn(
-              "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]",
-              TaskStatusStyles[value],
-            )}
-          >
+          <span className={TaskStatusStyles[value]}>
             {TaskStatusLabel[value]}
           </span>
         </SelectValue>
@@ -59,12 +56,7 @@ export default function TaskStatusSelector({
       <SelectContent className="rounded-xl border-border/70">
         {statuses.map((status) => (
           <SelectItem key={status} value={status}>
-            <span
-              className={cn(
-                "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]",
-                TaskStatusStyles[status],
-              )}
-            >
+            <span className={TaskStatusStyles[status]}>
               {TaskStatusLabel[status]}
             </span>
           </SelectItem>

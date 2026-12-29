@@ -176,7 +176,7 @@ try {
   const drawer = () =>
     page.getByRole("dialog", { name: "Workspace navigation", exact: true });
   await page.goto(base + "/teams/TEAM/projects/PROJECT/tasks/7");
-  await page.getByRole("button", { name: "Edit name", exact: true }).waitFor();
+  await page.getByRole("button", { name: /^Edit name: / }).waitFor();
   let bounds = await page
     .getByRole("region", { name: "Workspace content", exact: true })
     .boundingBox();
@@ -201,6 +201,8 @@ try {
     true,
   );
   await menu().click();
+  await drawer().waitFor();
+  await settle();
   await page.mouse.click(385, 400);
   await drawer().waitFor({ state: "hidden" });
   await menu().click();
@@ -228,7 +230,7 @@ try {
   await drawer()
     .getByRole("combobox", { name: /Switch team/ })
     .click();
-  await page.getByRole("button", { name: "Create Team", exact: true }).click();
+  await page.getByRole("button", { name: "Create team", exact: true }).click();
   const create = page.getByRole("dialog", { name: "Create Team", exact: true });
   await create.waitFor();
   await create.getByRole("button", { name: "Cancel", exact: true }).click();
@@ -240,20 +242,33 @@ try {
     .getByRole("button", { name: "Collapse workspace sidebar", exact: true })
     .click();
   await settle();
+  const workspace = page.getByRole("navigation", {
+    name: "Workspace",
+    exact: true,
+  });
+  let previousBottom = 0;
   for (const label of [
     "Overview",
     "Projects",
     "Members",
     "Activity",
     "Insights",
-  ])
-    assert.equal(
-      await page
-        .getByRole("navigation", { name: "Workspace", exact: true })
-        .getByRole("link", { name: label, exact: true })
-        .count(),
-      1,
+  ]) {
+    const link = workspace.getByRole("link", { name: label, exact: true });
+    const box = await link.boundingBox();
+    const icon = await link.locator("svg").boundingBox();
+    assert.ok(box && icon, label);
+    assert.ok(box.y >= previousBottom, label + " overlaps the preceding link");
+    previousBottom = box.y + box.height;
+    assert.ok(
+      Math.abs(icon.x + icon.width / 2 - (box.x + box.width / 2)) < 1,
+      label + " icon is off center horizontally",
     );
+    assert.ok(
+      Math.abs(icon.y + icon.height / 2 - (box.y + box.height / 2)) < 1,
+      label + " icon is off center vertically",
+    );
+  }
   await audit('aside[aria-label="Team sidebar"]', "desktop-collapsed-sidebar");
   await shot("phase2j3b-sidebar-desktop.png");
   await page.setViewportSize({ width: 390, height: 844 });
@@ -327,11 +342,10 @@ try {
   assert.equal(await handle().getAttribute("aria-pressed"), "true");
   await settle();
   await page.keyboard.press("ArrowRight");
-  await page.waitForFunction(() =>
-    document
-      .querySelector("[role=status]")
-      ?.textContent?.includes("IN_PROGRESS"),
-  );
+  await page
+    .getByRole("status")
+    .filter({ hasText: "Move to In Progress." })
+    .waitFor();
   await page.keyboard.press("Space");
 
   await page
@@ -344,10 +358,11 @@ try {
   await settle();
   assert.deepEqual(writes, [{ status: "IN_PROGRESS" }]);
 
-  assert.equal(
-    await handle().evaluate((el) => el === document.activeElement),
-    true,
-    "Keyboard drag must restore focus after the confirmed task moves columns",
+  // The drop animation finishes before the focus restoration frame.
+  await page.waitForFunction(() =>
+    document.activeElement?.matches(
+      '[data-board-status="IN_PROGRESS"] [data-task-handle="7"]',
+    ),
   );
   const dragRect = await handle().boundingBox(),
     dropRect = await page

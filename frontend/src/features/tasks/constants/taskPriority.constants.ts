@@ -12,10 +12,10 @@ export const TASK_PRIORITY_LABEL: Record<TaskPriority, string> = {
 };
 
 export const TASK_PRIORITY_STYLES: Record<TaskPriority, string> = {
-  CRITICAL: "bg-rose-100 text-rose-900 border-rose-400 font-bold",
-  HIGH: "bg-red-100 text-red-700 border-red-200",
-  MEDIUM: "bg-yellow-100 text-yellow-700 border-yellow-200",
-  LOW: "bg-green-100 text-green-700 border-green-200",
+  CRITICAL: "priority-label text-urgent font-bold",
+  HIGH: "priority-label text-danger",
+  MEDIUM: "priority-label text-warning",
+  LOW: "priority-label text-quiet",
 };
 
 export const TASK_PRIORITY_ORDER: TaskPriority[] = [

@@ -1,7 +1,7 @@
-import { apiClient } from "../../../api/apiClients";
-import type { BaseQueryParams } from "../../../common/types/baseQuery.types";
-import type { PageResponse } from "../../../common/types/pageResponse.types";
-import type { UserIdentity } from "../../users/types/userType";
+import { apiClient } from "@/api/apiClients";
+import type { BaseQueryParams } from "@/common/types/baseQuery.types";
+import type { PageResponse } from "@/common/types/pageResponse.types";
+import type { UserIdentity } from "@/features/users/types/user.types";
 import type {
   AddMembersInput,
   AddMembersResult,
@@ -9,7 +9,7 @@ import type {
   RemoveMembersInput,
   TeamMember,
   TeamRole,
-} from "../types/team.type";
+} from "../types/team.types";
 
 export async function createTeamInvitation(teamKey: string, email: string) {
   const { data } = await apiClient.post<{ token: string; expiresAt: string }>(

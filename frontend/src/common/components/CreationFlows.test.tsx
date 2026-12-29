@@ -341,7 +341,9 @@ describe.each(["Team", "Project", "Task"] as const)(
             resolve = done;
           }) as never,
       );
-      const { user, closed, success } = setup(entity);
+      const { user, closed, success } = setup(entity, false);
+      const opener = screen.getByRole("button", { name: "Open creation" });
+      await user.click(opener);
       await fill(entity, user);
       await user.click(
         screen.getByRole("button", { name: `Create ${entity.toLowerCase()}` }),
@@ -370,13 +372,16 @@ describe.each(["Team", "Project", "Task"] as const)(
         expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
       );
       expect(closed).toHaveBeenCalledOnce();
+      await waitFor(() => expect(opener).toHaveFocus());
       if (entity === "Team")
         expect(success).toHaveBeenCalledExactlyOnceWith(result);
     });
     it.each(["Cancel", "Close", "Escape"])(
       "discards an idle draft through %s and reopens cleanly",
       async (action) => {
-        const { user, closed } = setup(entity);
+        const { user, closed } = setup(entity, false);
+        const opener = screen.getByRole("button", { name: "Open creation" });
+        await user.click(opener);
         await user.type(
           screen.getByRole("textbox", { name: "Name" }),
           "Unsent",
@@ -384,7 +389,8 @@ describe.each(["Team", "Project", "Task"] as const)(
         if (action === "Escape") await user.keyboard("{Escape}");
         else await user.click(screen.getByRole("button", { name: action }));
         expect(closed).toHaveBeenCalledOnce();
-        await user.click(screen.getByRole("button", { name: "Open creation" }));
+        await waitFor(() => expect(opener).toHaveFocus());
+        await user.click(opener);
         expect(screen.getByRole("textbox", { name: "Name" })).toHaveValue("");
         expect(screen.queryByRole("alert")).not.toBeInTheDocument();
         expect(apiFor(entity)).not.toHaveBeenCalled();

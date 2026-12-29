@@ -1,6 +1,6 @@
+import { getInitials } from "@/common/utils/getInitials";
 import {
   useEffect,
-  useMemo,
   useRef,
   useState,
   type FormEvent,
@@ -43,7 +43,7 @@ import {
 import { useSessionFormSubmission } from "@/common/hooks/useSessionFormSubmission";
 import QueryFailure from "@/common/components/QueryFailure";
 import { authStorage } from "@/features/auth/utils/authStorage";
-import type { User } from "@/features/users/types/userType";
+import type { User } from "@/features/users/types/user.types";
 
 type EmailFormValues = z.infer<typeof emailSchema>;
 type PasswordFormValues = z.infer<typeof passwordSchema>;
@@ -111,7 +111,7 @@ function SettingsEditor({
   const [tab, setTab] = useState("account");
   const updateEmail = useUpdateAccountEmail();
   const updatePassword = useUpdatePassword(user.id);
-  const { theme, setTheme } = useThemePreference();
+  const { theme, setTheme, isTemporary } = useThemePreference();
 
   const busy =
     submission.pending || updateEmail.isPending || updatePassword.isPending;
@@ -136,11 +136,6 @@ function SettingsEditor({
       confirmPassword: "",
     },
   });
-
-  const initials = useMemo(() => {
-    if (!user) return "U";
-    return `${user.firstName?.[0] ?? ""}${user.lastName?.[0] ?? ""}` || "U";
-  }, [user]);
 
   useEffect(() => {
     if (emailError || passwordError)
@@ -198,8 +193,9 @@ function SettingsEditor({
 
   const handleThemeChange = (nextTheme: typeof theme) => {
     if (submission.inFlight.current) return;
-    setTheme(nextTheme);
-    setPreferenceSaved(true);
+    const saved = setTheme(nextTheme);
+    setPreferenceSaved(saved);
+    if (!saved) return;
     window.setTimeout(() => setPreferenceSaved(false), 1800);
   };
 
@@ -210,7 +206,7 @@ function SettingsEditor({
         <header className="flex flex-col gap-4 rounded-xl border border-border/60 bg-background p-5 shadow-sm lg:flex-row lg:items-center lg:justify-between">
           <div className="flex min-w-0 items-center gap-4">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-primary/10 text-base font-semibold text-primary">
-              {initials}
+              {getInitials(user, "U")}
             </div>
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
@@ -511,12 +507,17 @@ function SettingsEditor({
                   <Separator />
 
                   <div className="flex min-h-9 items-center text-sm text-muted-foreground">
-                    {preferenceSaved && (
+                    {isTemporary && (
+                      <span role="status">
+                        Theme applied for this tab only.
+                      </span>
+                    )}
+                    {!isTemporary && preferenceSaved && (
                       <span
                         role="status"
                         className="inline-flex items-center gap-2 text-foreground"
                       >
-                        <CheckCircle2 className="h-4 w-4 text-green-600" />
+                        <CheckCircle2 className="h-4 w-4 text-success" />
                         Preference saved
                       </span>
                     )}

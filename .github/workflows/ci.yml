@@ -65,6 +65,11 @@ jobs:
       - name: Build Frontend
         run: npm run build
 
+      - name: Build and Check Static Demo
+        run: |
+          npm run build:demo
+          node scripts/check-demo-build.mjs
+
   docker:
     runs-on: ubuntu-latest
 

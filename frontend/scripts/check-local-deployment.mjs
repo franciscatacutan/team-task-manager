@@ -195,7 +195,7 @@ try {
     await page.getByRole("button", { name: "Sign in", exact: true }).click();
     await page
       .getByRole("button", {
-        name: `Open user menu for ${account.firstName} Local`,
+        name: `Open user menu for ${account.firstName[0]}L, ${account.firstName} Local`,
       })
       .waitFor();
     const secure = await page.evaluate(() => ({
@@ -214,17 +214,17 @@ try {
   sibling.on("pageerror", (error) => pageErrors.push(error.message));
   await sibling.goto(base + "/teams");
   await sibling
-    .getByRole("button", { name: "Open user menu for Alice Local" })
+    .getByRole("button", { name: "Open user menu for AL, Alice Local" })
     .waitFor();
   await Promise.all([pages[0].reload(), sibling.reload()]);
   for (const page of [pages[0], sibling]) {
     await page
-      .getByRole("button", { name: "Open user menu for Alice Local" })
+      .getByRole("button", { name: "Open user menu for AL, Alice Local" })
       .waitFor();
   }
   await pages[1].reload();
   await pages[1]
-    .getByRole("button", { name: "Open user menu for Bob Local" })
+    .getByRole("button", { name: "Open user menu for BL, Bob Local" })
     .waitFor();
   if (process.env.TTM_TEST_ARTIFACT_DIR) {
     mkdirSync(process.env.TTM_TEST_ARTIFACT_DIR, { recursive: true });
@@ -244,7 +244,7 @@ try {
     });
   }
   await pages[0]
-    .getByRole("button", { name: "Open user menu for Alice Local" })
+    .getByRole("button", { name: "Open user menu for AL, Alice Local" })
     .click();
   await pages[0].getByRole("menuitem", { name: "Logout", exact: true }).click();
   await pages[0]
@@ -253,7 +253,7 @@ try {
   await sibling.getByRole("button", { name: "Sign in", exact: true }).waitFor();
   await pages[1].reload();
   await pages[1]
-    .getByRole("button", { name: "Open user menu for Bob Local" })
+    .getByRole("button", { name: "Open user menu for BL, Bob Local" })
     .waitFor();
   assert.deepEqual(pageErrors, []);
   console.log(

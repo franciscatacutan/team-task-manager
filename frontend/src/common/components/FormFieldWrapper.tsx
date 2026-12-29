@@ -56,7 +56,7 @@ export default function FormField({
       <div
         className={cn(
           framed &&
-            "rounded-lg border bg-background px-3 py-2 transition focus-within:ring-2 focus-within:ring-ring/50",
+            "rounded-lg border border-input bg-background dark:bg-input/30 px-3 py-2 transition focus-within:ring-2 focus-within:ring-ring/50",
           framed && error && "border-destructive",
         )}
       >

@@ -12,13 +12,12 @@ import { getMyWork } from "@/features/tasks/api/taskApi";
 import {
   TASK_PRIORITY_LABEL,
   TASK_PRIORITY_STYLES,
-} from "@/features/tasks/constants/task.constants";
+} from "@/features/tasks/constants/taskPriority.constants";
 import type { MyWorkItem } from "@/features/tasks/types/task.types";
 import {
   TaskStatusLabel,
   TaskStatusStyles,
-} from "@/features/tasks/utils/task.constants";
-import { cn } from "@/lib/utils";
+} from "@/features/tasks/constants/taskStatus.constants";
 
 const PAGE_SIZE = 20;
 
@@ -174,9 +173,10 @@ function WorkRow({ task }: { task: MyWorkItem }) {
         </p>
         <Link
           to={path}
+          aria-label={`Open task #${task.taskNumber} ${task.name}`}
           className="rounded-sm font-medium wrap-break-word underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <span className="mr-2 text-muted-foreground">#{task.taskNumber}</span>
+          <span className="text-muted-foreground">#{task.taskNumber}</span>{" "}
           {task.name}
         </Link>
         <p className="text-xs text-muted-foreground">
@@ -188,12 +188,7 @@ function WorkRow({ task }: { task: MyWorkItem }) {
         <span className={TaskStatusStyles[task.status]}>
           {TaskStatusLabel[task.status]}
         </span>
-        <span
-          className={cn(
-            "rounded-full border px-2.5 py-1 text-xs",
-            TASK_PRIORITY_STYLES[task.priority],
-          )}
-        >
+        <span className={TASK_PRIORITY_STYLES[task.priority]}>
           {TASK_PRIORITY_LABEL[task.priority]}
         </span>
       </div>

@@ -28,15 +28,12 @@ export default function NavItem({
       end={end}
       onClick={onNavigate}
       aria-label={label}
-      className={({ isActive }) =>
-        cn(
-          "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-          collapsed && "justify-center px-0",
-          isActive
-            ? "bg-muted/70 font-medium text-foreground shadow-sm"
-            : "text-foreground/75 hover:bg-muted/35 hover:text-foreground",
-        )
-      }
+      className={cn(
+        "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-sidebar-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "[&:not([aria-current])]:hover:bg-background [&:not([aria-current])]:hover:text-foreground",
+        "aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-semibold aria-[current=page]:text-sidebar-accent-foreground aria-[current=page]:inset-ring-1 aria-[current=page]:inset-ring-primary/15",
+        collapsed && "justify-center px-0",
+      )}
     >
       <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
       {!collapsed && <span>{label}</span>}

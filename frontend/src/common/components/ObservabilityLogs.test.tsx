@@ -1,3 +1,4 @@
+import { formatDate } from "../utils/dateFormatter";
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -119,6 +120,41 @@ describe.each([
       <QueryClientProvider client={client}>{component}</QueryClientProvider>,
     );
   }
+  it("groups both streams by local day and handles missing timestamps", async () => {
+    const timestamps = [
+      new Date(2026, 10, 3, 23, 59).toISOString(),
+      new Date(2026, 10, 4, 0, 1).toISOString(),
+      "",
+      "bad",
+    ];
+    audit.mockResolvedValue(
+      page(
+        timestamps.map((occurredAt, id) => ({
+          ...auditRow,
+          id: String(id),
+          occurredAt,
+        })),
+      ) as never,
+    );
+    system.mockResolvedValue(
+      page(
+        timestamps.map((occurredAt, id) => ({
+          ...systemRow,
+          id: String(id),
+          occurredAt,
+        })),
+      ) as never,
+    );
+    mount();
+    for (const tab of ["Audit Logs", "System Events"]) {
+      if (tab === "System Events")
+        await userEvent.click(screen.getByRole("tab", { name: tab }));
+      expect(await screen.findByText("Date unavailable")).toBeVisible();
+      for (const day of ["2026-11-03", "2026-11-04"])
+        expect(screen.getByText(formatDate(day))).toBeVisible();
+      expect(screen.queryByText(/Invalid Date/)).toBeNull();
+    }
+  });
   it.each([
     { eventType: "TASK_UPDATED", label: "Updated" },
     { eventType: "TASK_DELETED", label: "Archived" },

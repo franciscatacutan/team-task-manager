@@ -107,8 +107,8 @@ export function CreateTaskForm({
         <>
           <FormField
             label="Name"
+            framed={false}
             required
-            hint="1–100 characters after trimming."
             error={form.formState.errors.name?.message}
             length={name.length}
             maxLength={MAX_NAME}
@@ -120,7 +120,7 @@ export function CreateTaskForm({
                 aria-required="true"
                 maxLength={MAX_NAME}
                 placeholder="Enter task name..."
-                className="border-none px-0 py-0 text-sm shadow-none focus-visible:ring-0"
+                className="h-11 sm:h-10 text-sm"
               />
             )}
           </FormField>
@@ -158,6 +158,7 @@ export function CreateTaskForm({
             >
               {(control) => (
                 <PrioritySelect
+                  className="border-input data-[size=default]:h-11 sm:data-[size=default]:h-10"
                   {...control}
                   aria-required="true"
                   value={priority}

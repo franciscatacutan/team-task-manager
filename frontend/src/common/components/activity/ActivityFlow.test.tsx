@@ -157,6 +157,17 @@ describe("history queries and controls", () => {
       });
     },
   );
+  it("lets keyboard users focus task history between sorting and pagination", async () => {
+    const { user } = setup("task");
+    await screen.findByText("History row 0");
+    screen.getByRole("combobox", { name: "Activity order" }).focus();
+    await user.tab();
+    expect(screen.getByRole("region", { name: "Task history" })).toHaveFocus();
+    await user.tab();
+    expect(
+      screen.getByRole("button", { name: "Next activity page" }),
+    ).toHaveFocus();
+  });
   it("uses the server-authorized route for team activity", async () => {
     const { user } = setup("team");
     await screen.findByText("History row 0");

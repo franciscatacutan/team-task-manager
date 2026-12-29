@@ -369,8 +369,9 @@ try {
     membershipRole = recovery ? "ADMIN" : "OWNER";
     await page.setViewportSize({ width: 390, height: 500 });
     await page.goto(base + "/teams/TEAM/members");
+    await page.getByRole("button", { name: "Manage", exact: true }).click();
     await page
-      .getByRole("button", { name: "Transfer ownership", exact: true })
+      .getByRole("menuitem", { name: "Transfer ownership", exact: true })
       .click();
     const d = page.getByRole("dialog", {
       name: recovery ? "Recover team ownership" : "Transfer ownership",

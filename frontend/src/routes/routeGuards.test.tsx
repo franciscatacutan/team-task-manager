@@ -1,11 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useParams } from "react-router";
 import { describe, expect, it, vi } from "vitest";
-import { useAuth } from "../features/auth/hooks/useAuth";
+import { useAuth } from "@/features/auth/hooks/useAuth";
 import ProtectedRoute from "./ProtectedRoute";
 import PublicRoute from "./PublicRoute";
 
-vi.mock("../features/auth/hooks/useAuth", () => ({ useAuth: vi.fn() }));
+vi.mock("@/features/auth/hooks/useAuth", () => ({ useAuth: vi.fn() }));
 
 function authState(isAuthenticated: boolean, isBootstrapping = false) {
   vi.mocked(useAuth).mockReturnValue({

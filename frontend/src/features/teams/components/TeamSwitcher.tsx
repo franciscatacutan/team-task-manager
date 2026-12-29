@@ -3,9 +3,9 @@ import { useNavigate } from "react-router";
 import { ChevronsUpDown, Check } from "lucide-react";
 
 import { useAllTeams } from "../hooks/useAllTeams";
-import { Button } from "../../../components/ui/button";
-import { cn } from "../../../lib/utils";
-import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 import {
   Popover,
@@ -20,10 +20,10 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "../../../components/ui/command";
+} from "@/components/ui/command";
 import { CreateTeamModal } from "./CreateTeamModal";
 import { useState } from "react";
-import { Separator } from "../../../components/ui/separator";
+import { Separator } from "@/components/ui/separator";
 
 interface Props {
   teamKey: string;
@@ -71,7 +71,7 @@ export default function TeamSwitcher({
             aria-expanded={open}
             variant="ghost"
             className={cn(
-              "h-11 w-full rounded-xl border border-border/60 bg-background/75 px-2.5 transition hover:bg-muted/25",
+              "h-11 w-full rounded-lg border border-sidebar-border bg-card px-2.5 transition-colors hover:bg-accent",
               collapsed ? "justify-center px-0" : "justify-between",
             )}
           >
@@ -84,7 +84,7 @@ export default function TeamSwitcher({
 
               {!collapsed && (
                 <div className="min-w-0 text-left">
-                  <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                  <div className="text-xs font-medium text-muted-foreground">
                     Team
                   </div>
                   <span className="block truncate text-sm font-medium">

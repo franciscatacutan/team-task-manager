@@ -3,7 +3,7 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import TaskBoard from "./TaskBoard";
 import type { Task } from "../types/task.types";
-import type { TaskStatus } from "../utils/task.constants";
+import type { TaskStatus } from "../constants/taskStatus.constants";
 const task = {
   taskNumber: 17,
   name: "Keyboard task",
@@ -148,15 +148,16 @@ it.each([true, false])(
       name: "Open task #17: Keyboard task",
     });
     expect(action).toBeEnabled();
-    const handle = screen.getByRole("button", {
+    const handle = screen.queryByRole("button", {
       name: "Move task #17: Keyboard task",
     });
-    expect(handle).toHaveProperty("disabled", !canMove);
+    if (canMove) expect(handle).toBeEnabled();
+    else expect(handle).not.toBeInTheDocument();
     action.focus();
     await userEvent.keyboard("[Enter]");
     expect(open).toHaveBeenCalledExactlyOnceWith(task);
     expect(change).not.toHaveBeenCalled();
-    expect(handle).not.toHaveAttribute("aria-pressed", "true");
+    if (canMove) expect(handle).not.toHaveAttribute("aria-pressed", "true");
   },
 );
 

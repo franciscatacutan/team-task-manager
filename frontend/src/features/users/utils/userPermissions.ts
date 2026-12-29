@@ -1,4 +1,4 @@
-import { isFullUser, type User, type UserProfile } from "../types/userType";
+import { isFullUser, type User, type UserProfile } from "../types/user.types";
 
 /** Mirrors the existing backend editing policy; teammate visibility alone never permits edits. */
 export function canEditUser(

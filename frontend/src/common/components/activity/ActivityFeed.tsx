@@ -1,16 +1,19 @@
+import { formatFullName } from "@/common/utils/formatUserName";
+import { format } from "date-fns";
 import QueryFailure from "../QueryFailure";
 import { CalendarDays, Search } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { useMemo } from "react";
 
-import { Button } from "../../../components/ui/button";
-import { Input } from "../../../components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../../../components/ui/select";
+} from "@/components/ui/select";
 import { ActivityItem, type ActivityRecord } from "./ActivityItem";
 import { formatDate } from "../../utils/dateFormatter";
 import { getActivityTypeLabel } from "../../utils/activityFormatter";
@@ -100,7 +103,7 @@ function groupActivity(items: ActivityRecord[], groupBy: ActivityFeedGroupBy) {
     { key: string; label: string; items: ActivityRecord[] }
   >();
   for (const item of items) {
-    let label = new Date(item.createdAt).toDateString();
+    let label = format(new Date(item.createdAt), "yyyy-MM-dd");
     let key = label;
     if (groupBy === "project") {
       label =
@@ -119,7 +122,7 @@ function groupActivity(items: ActivityRecord[], groupBy: ActivityFeedGroupBy) {
         `${item.project?.id ?? item.project?.key ?? ""}:${item.task?.taskNumber ?? label}`;
     }
     if (groupBy === "person") {
-      label = `${item.user.firstName} ${item.user.lastName}`.trim();
+      label = formatFullName(item.user);
       key = item.user.id ?? item.user.email;
     }
     if (groupBy === "type") {
@@ -140,6 +143,7 @@ export function ActivityFeed({
   controls,
   behavior,
 }: ActivityFeedProps) {
+  const isTask = variant === "task";
   const resolvedCopy = { ...ACTIVITY_FEED_DEFAULTS[variant], ...copy };
   const interactiveItems = behavior?.interactiveItems ?? true;
   const showHeaderMeta = behavior?.showHeaderMeta ?? true;
@@ -152,10 +156,10 @@ export function ActivityFeed({
   const isLastPage = data.totalPages === 0 || data.page + 1 >= data.totalPages;
 
   return (
-    <section className="flex h-full min-h-0 flex-col gap-2">
+    <section className={cn("flex flex-col gap-2", !isTask && "h-full min-h-0")}>
       <header className="space-y-3">
         {showHeaderMeta && (
-          <div className="rounded-2xl border border-border/60 bg-linear-to-br from-background via-background to-muted/20 px-4 py-4 space-y-1.5 shadow-sm">
+          <div className="rounded-xl border border-border bg-card px-4 py-4 space-y-1.5 shadow-panel">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               {resolvedCopy.scopeLabel}
             </p>
@@ -228,7 +232,15 @@ export function ActivityFeed({
 
       <div
         aria-busy={data.isFetching || data.isLoading}
-        className="flex flex-col flex-1 space-y-4 overflow-auto p-2 rounded-xl border border-border/60 bg-background/70"
+        role={isTask ? "region" : undefined}
+        aria-label={isTask ? resolvedCopy.scopeLabel : undefined}
+        tabIndex={isTask ? 0 : undefined}
+        className={cn(
+          "flex flex-col space-y-4 overflow-auto p-2 rounded-xl border border-border/60 bg-background/70",
+          isTask
+            ? "min-h-56 max-h-[80cqh] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            : "flex-1",
+        )}
       >
         {data.isError ? (
           <QueryFailure
@@ -248,7 +260,7 @@ export function ActivityFeed({
           </div>
         ) : groupEntries.length === 0 ? (
           <div className="flex min-h-72 flex-col items-center justify-center px-6 text-center">
-            <div className="mb-4 rounded-2xl bg-background p-4 shadow-sm">
+            <div className="mb-4 rounded-2xl bg-background p-4 shadow-panel">
               <CalendarDays className="h-6 w-6 text-primary" />
             </div>
             <h3 className="text-base font-semibold text-foreground">
@@ -294,7 +306,7 @@ export function ActivityFeed({
       </div>
 
       {!data.isLoading && !data.isError && (
-        <footer className="flex items-center justify-between border-t border-border/50 bg-transparent px-4 pt-3">
+        <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-border/50 bg-transparent pt-3 sm:px-4">
           <p role="status" className="text-sm text-muted-foreground">
             {data.totalElements} {controls.search.trim() ? "matching " : ""}
             event{data.totalElements === 1 ? "" : "s"}

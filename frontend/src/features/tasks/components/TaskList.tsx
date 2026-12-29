@@ -1,3 +1,4 @@
+import { useIsMobile } from "@/common/hooks/useIsMobile";
 import CreateButton from "@/common/components/CreateButton";
 import ArchiveBadge from "@/common/components/ArchiveBadge";
 import { Link, useNavigate } from "react-router";
@@ -11,15 +12,18 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "../../../components/ui/table";
-import { formatDate } from "../../../common/utils/dateFormatter";
-import { TaskStatusLabel, TaskStatusStyles } from "../utils/task.constants";
+} from "@/components/ui/table";
+import { formatDate } from "@/common/utils/dateFormatter";
+import {
+  TaskStatusLabel,
+  TaskStatusStyles,
+} from "../constants/taskStatus.constants";
 import { SortHeader } from "@/common/components/toolbar/SortHeader";
 import type { SortField } from "@/common/types/sort.types";
 import {
   TASK_PRIORITY_LABEL,
   TASK_PRIORITY_STYLES,
-} from "@/features/tasks/constants/task.constants";
+} from "@/features/tasks/constants/taskPriority.constants";
 import { Button } from "@/components/ui/button";
 
 interface Props {
@@ -47,7 +51,7 @@ const SORT_COLUMNS = [
   ["plannedStartDate", "Start"],
   ["plannedDueDate", "Due"],
   ["createdAt", "Created"],
-  ["lastActivityAt", "Last Activity"],
+  ["lastActivityAt", "Last activity"],
 ];
 
 export default function TaskList({
@@ -64,6 +68,66 @@ export default function TaskList({
   onSort,
 }: Props) {
   const navigate = useNavigate();
+  const mobile = useIsMobile();
+  if (mobile && isLoading) return <p role="status">Loading tasks…</p>;
+  if (mobile && tasks.length)
+    return (
+      <ul
+        aria-label="Tasks"
+        className="list-frame divide-y rounded-xl border bg-card shadow-panel"
+      >
+        {tasks.map((task) => (
+          <li key={task.taskNumber}>
+            <Link
+              className="block space-y-2 p-3 hover:bg-accent/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+              to={
+                "/teams/" +
+                teamKey +
+                "/projects/" +
+                projectKey +
+                "/tasks/" +
+                task.taskNumber
+              }
+            >
+              <div className="font-medium text-sm [overflow-wrap:anywhere]">
+                <span className="text-muted-foreground">
+                  #{task.taskNumber}{" "}
+                </span>
+                {task.name}{" "}
+                <ArchiveBadge
+                  archived={Boolean(task.deletedAt || task.readOnly)}
+                />
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className={TaskStatusStyles[task.status]}>
+                  {TaskStatusLabel[task.status]}
+                </span>
+                <span className={TASK_PRIORITY_STYLES[task.priority]}>
+                  {TASK_PRIORITY_LABEL[task.priority]}
+                </span>
+              </div>
+              <div className="text-xs text-muted-foreground [overflow-wrap:anywhere]">
+                {task.assignedUser
+                  ? [
+                      task.assignedUser.firstName,
+                      task.assignedUser.lastName,
+                    ].join(" ")
+                  : "Unassigned"}
+              </div>
+              <div className="flex flex-wrap justify-between gap-2 text-xs text-muted-foreground">
+                <span>
+                  Start{" "}
+                  {formatDate(task.plannedStartDay ?? task.plannedStartDate)}
+                </span>
+                <span>
+                  Due {formatDate(task.plannedDueDay ?? task.plannedDueDate)}
+                </span>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    );
 
   function openTask(taskNumber: number) {
     navigate(`/teams/${teamKey}/projects/${projectKey}/tasks/${taskNumber}`);
@@ -73,9 +137,9 @@ export default function TaskList({
     <>
       {isLoading ? (
         <div className="list-fill flex flex-col">
-          <div className="list-frame flex h-full min-h-0 overflow-hidden rounded-2xl border border-border/60 bg-background shadow-sm">
+          <div className="list-frame flex h-full min-h-0 overflow-hidden rounded-xl border border-border bg-card shadow-panel">
             <Table scrollLabel="Tasks table">
-              <TableHeader className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b">
+              <TableHeader className="sticky top-0 z-10 bg-muted border-b border-border">
                 <TableRow className="hover:bg-transparent">
                   {SORT_COLUMNS.map(([field, label]) => (
                     <TableHead
@@ -107,9 +171,9 @@ export default function TaskList({
         </div>
       ) : tasks.length > 0 ? (
         <div className="list-fill flex flex-col h-full min-h-0">
-          <div className="list-frame flex min-h-0 min-w-0 flex-1 overflow-hidden rounded-2xl border border-border/60 bg-background shadow-sm">
+          <div className="list-frame flex min-h-0 min-w-0 flex-1 overflow-hidden rounded-xl border border-border bg-card shadow-panel">
             <Table scrollLabel="Tasks table">
-              <TableHeader className="sticky top-0 z-10 bg-background/95 backdrop-blur border-b">
+              <TableHeader className="sticky top-0 z-10 bg-muted border-b border-border">
                 <TableRow className="hover:bg-transparent">
                   {SORT_COLUMNS.map(([field, label]) => (
                     <SortHeader
@@ -129,7 +193,7 @@ export default function TaskList({
                   <TableRow
                     key={task.taskNumber}
                     onClick={() => openTask(task.taskNumber)}
-                    className="group cursor-pointer transition-colors hover:bg-muted/40"
+                    className="group cursor-pointer transition-colors hover:bg-accent/50"
                   >
                     <TableCell className="px-4 py-3">
                       <div className="truncate text-muted-foreground">
@@ -155,17 +219,13 @@ export default function TaskList({
                     </TableCell>
 
                     <TableCell className="px-4 py-3">
-                      <span
-                        className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${TASK_PRIORITY_STYLES[task.priority]}`}
-                      >
+                      <span className={TASK_PRIORITY_STYLES[task.priority]}>
                         {TASK_PRIORITY_LABEL[task.priority]}
                       </span>
                     </TableCell>
 
                     <TableCell className="px-4 py-3">
-                      <span
-                        className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${TaskStatusStyles[task.status]}`}
-                      >
+                      <span className={TaskStatusStyles[task.status]}>
                         {TaskStatusLabel[task.status]}
                       </span>
                     </TableCell>

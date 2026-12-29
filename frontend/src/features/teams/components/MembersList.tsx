@@ -1,13 +1,15 @@
+import { SortControl } from "@/common/components/toolbar/SortControl";
+import { getInitials } from "@/common/utils/getInitials";
+import { USER_ROLE_LABEL } from "@/features/users/constants/user.constants";
 import UserProfileLink from "@/features/users/components/UserProfileLink";
 import { SortHeader } from "@/common/components/toolbar/SortHeader";
 import { useState } from "react";
 import { MoreHorizontal } from "lucide-react";
 
-import { formatDate } from "../../../common/utils/dateFormatter";
+import { formatDate } from "@/common/utils/dateFormatter";
 
-import { Avatar, AvatarFallback } from "../../../components/ui/avatar";
-import { Badge } from "../../../components/ui/badge";
-import { Button } from "../../../components/ui/button";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 
 import {
   DropdownMenu,
@@ -15,7 +17,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "../../../components/ui/dropdown-menu";
+} from "@/components/ui/dropdown-menu";
 
 import {
   Table,
@@ -24,21 +26,27 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "../../../components/ui/table";
+} from "@/components/ui/table";
 
 import MemberRoleControl from "./MemberRoleControl";
 import RemoveMemberModal from "./RemoveMemberModal";
 import { TEAM_ROLE_STYLES, TEAM_ROLE_LABEL } from "../constants/team.constants";
-import { cn } from "../../../lib/utils";
+import { cn } from "@/lib/utils";
 import TransferOwnershipModal from "./TransferOwnershipModal";
 import type { TeamPermissions } from "../../teams/utils/teamPermissions";
 import { useTeamMe } from "../../teams/hooks/useTeamMe";
-import type { TeamMember } from "../types/team.type";
+import type { TeamMember } from "../types/team.types";
 import {
   Pagination,
   type PaginationProps,
-} from "../../../common/components/pagination/Pagination";
+} from "@/common/components/pagination/Pagination";
 
+const memberColumns = [
+  ["user.lastName", "Name"],
+  ["role", "Role"],
+  ["user.email", "Email"],
+  ["joinedAt", "Joined date"],
+];
 interface Props {
   canViewProfile?: (member: TeamMember) => boolean;
   permissions: TeamPermissions;
@@ -113,17 +121,21 @@ export default function MembersList({
     );
   }
   return (
-    <section className="list-fill flex flex-col h-full min-h-0 gap-6">
-      <div className="list-frame flex flex-1 min-h-0 min-w-0 rounded-2xl border border-border/60 bg-background/92 shadow-sm overflow-hidden">
-        <Table scrollLabel="Team members table">
-          <TableHeader className="sticky top-0 z-30 rounded-2xl bg-background/85 px-4 backdrop-blur supports-backdrop-filter:bg-background/75">
+    <section className="@container list-fill flex flex-col h-full min-h-0 gap-6">
+      <div className="list-frame flex @max-3xl:flex-col flex-1 min-h-0 min-w-0 rounded-xl border border-border bg-card shadow-panel overflow-hidden">
+        <div className="@3xl:hidden p-2 border-b">
+          <SortControl
+            field={sort.split(",")[0]}
+            order={sort.endsWith(",asc") ? "asc" : "desc"}
+            options={memberColumns.map(([value, label]) => ({ label, value }))}
+            onFieldChange={handleSort}
+            onToggleOrder={() => handleSort(sort.split(",")[0])}
+          />
+        </div>
+        <Table className="@max-3xl:block" scrollLabel="Team members table">
+          <TableHeader className="@max-3xl:hidden sticky top-0 z-30 bg-muted px-4 border-b border-border">
             <TableRow>
-              {[
-                ["user.lastName", "Name"],
-                ["role", "Role"],
-                ["user.email", "Email"],
-                ["joinedAt", "Joined Date"],
-              ].map(([field, label]) => (
+              {memberColumns.map(([field, label]) => (
                 <SortHeader
                   key={field}
                   label={label}
@@ -140,21 +152,24 @@ export default function MembersList({
               )}
             </TableRow>
           </TableHeader>
-          <TableBody>
+          <TableBody className="@max-3xl:block">
             {members.map((member) => {
+              const role = member.teamRole ?? "MEMBER";
               return (
-                <TableRow key={member.id} className="hover:bg-muted/20">
+                <TableRow
+                  key={member.id}
+                  className="hover:bg-accent/50 @max-3xl:grid @max-md:grid-cols-[minmax(0,1fr)_auto] @md:@max-3xl:grid-cols-[minmax(0,1fr)_auto_auto] @max-3xl:items-center @max-3xl:gap-2 @max-3xl:p-3 @max-3xl:[&>td]:p-0"
+                >
                   <TableCell className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <Avatar className="h-8 w-8 ring-1 ring-border/60">
                         <AvatarFallback className="text-[11px]">
-                          {member.lastName[0]}
-                          {member.firstName[0]}
+                          {getInitials(member)}
                         </AvatarFallback>
                       </Avatar>
 
                       <div className="min-w-0">
-                        <div className="truncate font-medium text-foreground">
+                        <div className="truncate font-medium text-foreground @max-3xl:whitespace-normal @max-3xl:[overflow-wrap:anywhere]">
                           <UserProfileLink
                             user={member}
                             enabled={canViewProfile(member)}
@@ -162,57 +177,42 @@ export default function MembersList({
                         </div>
                         {member.globalRole && (
                           <div className="truncate text-xs text-muted-foreground">
-                            {member.globalRole}
+                            {USER_ROLE_LABEL[member.globalRole]}
                           </div>
                         )}
                       </div>
                     </div>
                   </TableCell>
 
-                  <TableCell className="px-4 py-3">
-                    {member.teamRole === "OWNER" ? (
-                      <Badge
-                        variant="outline"
-                        className={`rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${TEAM_ROLE_STYLES.OWNER}`}
-                      >
-                        {TEAM_ROLE_LABEL.OWNER}
-                      </Badge>
-                    ) : permissions.canChangeRole ? (
+                  <TableCell className="px-4 py-3 @max-md:row-start-3 @md:@max-3xl:row-start-1 @md:@max-3xl:col-start-2">
+                    {role !== "OWNER" && permissions.canChangeRole ? (
                       <MemberRoleControl
                         teamKey={teamKey}
                         member={member}
                         disabled={member.id === teamMe?.userId}
                       />
-                    ) : member.teamRole === "ADMIN" ? (
-                      <span
-                        className={cn(
-                          "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]",
-                          TEAM_ROLE_STYLES.ADMIN,
-                        )}
-                      >
-                        {TEAM_ROLE_LABEL.ADMIN}
-                      </span>
                     ) : (
                       <span
                         className={cn(
-                          "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]",
-                          TEAM_ROLE_STYLES.MEMBER,
+                          "inline-flex h-8 items-center rounded-full border px-3 text-xs font-semibold",
+                          TEAM_ROLE_STYLES[role],
                         )}
                       >
-                        {TEAM_ROLE_LABEL.MEMBER}
+                        {TEAM_ROLE_LABEL[role]}
                       </span>
                     )}
                   </TableCell>
 
-                  <TableCell className="px-4 py-3 text-sm text-muted-foreground">
+                  <TableCell className="px-4 py-3 text-sm text-muted-foreground @max-md:col-span-2 @max-3xl:row-start-2 @max-3xl:whitespace-normal @max-3xl:[overflow-wrap:anywhere]">
                     {member.email}
                   </TableCell>
-                  <TableCell className="px-4 py-3 text-sm text-muted-foreground">
+                  <TableCell className="px-4 py-3 text-sm text-muted-foreground @max-md:col-span-2 @max-md:row-start-4 @md:@max-3xl:row-start-2 @md:@max-3xl:col-span-2 @md:@max-3xl:text-right @max-3xl:text-xs">
+                    <span className="@3xl:hidden">Joined </span>
                     {formatDate(member.joinedAt)}
                   </TableCell>
 
                   {canShowActions && (
-                    <TableCell className="px-4 py-3 text-right">
+                    <TableCell className="px-4 py-3 text-right @max-3xl:row-start-1 @max-md:col-start-2 @md:@max-3xl:col-start-3">
                       {member.teamRole !== "OWNER" &&
                         (permissions.canTransferOwnership ||
                           (permissions.canRemoveMember &&
@@ -223,7 +223,7 @@ export default function MembersList({
                                 aria-label={`Actions for ${member.firstName} ${member.lastName}`}
                                 size="sm"
                                 variant="ghost"
-                                className="h-8 w-8 rounded-full p-0"
+                                className="size-11 @3xl:size-8 rounded-full p-0"
                               >
                                 <MoreHorizontal className="h-4 w-4" />
                               </Button>

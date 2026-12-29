@@ -1,7 +1,7 @@
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { UsersRound, Shield } from "lucide-react";
-import type { User } from "../types/userType";
-import type { UserRole } from "../types/userRole";
+import type { User } from "../types/user.types";
+import type { UserRole } from "../types/userRole.types";
 
 interface Props {
   users: User[];
@@ -12,7 +12,7 @@ export default function UsersHeader({ users }: Props) {
     return users.filter((user) => user.role === role).length;
   }
   return (
-    <section className="rounded-3xl border border-border/60 bg-linear-to-br from-background via-background to-muted/20 p-5 shadow-sm sm:p-6">
+    <section className="rounded-xl border border-border bg-card p-5 shadow-panel sm:p-6">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
@@ -28,10 +28,30 @@ export default function UsersHeader({ users }: Props) {
           </p>
         </div>
 
-        <div className="flex-1 grid gap-3 sm:grid-cols-3">
+        <div className="border-t pt-3 sm:hidden">
+          <p className="mb-2 text-xs text-muted-foreground">On this page</p>
+          <dl className="grid grid-cols-3 gap-2 text-xs text-muted-foreground">
+            {[
+              ["Users", users.length],
+              ["Admins", countByRole(users, "ADMIN")],
+              ["Super admins", countByRole(users, "SUPER_ADMIN")],
+            ].map(([label, count]) => (
+              <div
+                key={label}
+                className="flex flex-col-reverse justify-end gap-1"
+              >
+                <dt>{label}</dt>
+                <dd className="font-semibold text-base text-foreground">
+                  {count}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="hidden flex-1 gap-3 sm:grid sm:grid-cols-3">
           <Card
             size="sm"
-            className="border-border/60 bg-background/95 shadow-sm"
+            className="border-border/60 bg-background/95 shadow-panel"
           >
             <CardHeader className="gap-2">
               <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
@@ -46,7 +66,7 @@ export default function UsersHeader({ users }: Props) {
 
           <Card
             size="sm"
-            className="border-border/60 bg-background/95 shadow-sm"
+            className="border-border/60 bg-background/95 shadow-panel"
           >
             <CardHeader className="gap-2">
               <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
@@ -61,7 +81,7 @@ export default function UsersHeader({ users }: Props) {
 
           <Card
             size="sm"
-            className="border-border/60 bg-background/95 shadow-sm"
+            className="border-border/60 bg-background/95 shadow-panel"
           >
             <CardHeader className="gap-2">
               <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">

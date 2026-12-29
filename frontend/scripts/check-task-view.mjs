@@ -143,10 +143,19 @@ try {
         path: resolve(process.env.TTM_TEST_SCREENSHOTS, name),
       });
   }
+  async function checkShortHistory(container) {
+    await page.setViewportSize({ width: 1366, height: 720 });
+    const history = container.getByRole("region", { name: "Task history" });
+    await history.scrollIntoViewIfNeeded();
+    await history.getByText("Page comment", { exact: true }).waitFor();
+    assert.ok((await history.boundingBox()).height >= 200, "History collapsed");
+    await container.getByRole("combobox", { name: "Activity order" }).focus();
+    await page.keyboard.press("Tab");
+    assert.ok(await history.evaluate((el) => el === document.activeElement));
+    await page.setViewportSize({ width: 1440, height: 1000 });
+  }
   async function editName(container, name) {
-    await container
-      .getByRole("button", { name: "Edit name", exact: true })
-      .click();
+    await container.getByRole("button", { name: /^Edit name: / }).click();
     await container
       .getByRole("textbox", { name: "Edit name", exact: true })
       .fill(name);
@@ -154,12 +163,13 @@ try {
     await container.getByText(name, { exact: true }).waitFor();
   }
   await page.goto(taskUrl);
-  await page.getByRole("button", { name: "Edit name", exact: true }).waitFor();
+  await page.getByRole("button", { name: /^Edit name: / }).waitFor();
   await editName(page, "Renamed from page");
   await page.getByPlaceholder("Write a comment...").fill("Page comment");
   await page.getByRole("button", { name: "Post", exact: true }).click();
   await page.getByText("Page comment", { exact: true }).waitFor();
   await screenshot("phase2j1-task-page-desktop.png");
+  await checkShortHistory(page);
   await page.goto(projectUrl);
   await page
     .getByRole("button", {
@@ -177,6 +187,7 @@ try {
     0,
   );
   await dialog.getByText("Page comment", { exact: true }).waitFor();
+  await checkShortHistory(dialog);
   await editName(dialog, "Renamed from dialog");
   await dialog.getByPlaceholder("Write a comment...").fill("Unsent draft");
   await screenshot("phase2j1-task-dialog-desktop.png");
@@ -206,10 +217,10 @@ try {
   await dialog.getByRole("button", { name: "Close", exact: true }).click();
   task = { ...task, readOnly: true };
   await page.goto(taskUrl);
-  await page.getByRole("button", { name: "Edit name", exact: true }).waitFor();
+  await page.getByRole("button", { name: /^Edit name: / }).waitFor();
   assert.equal(
     await page
-      .getByRole("button", { name: "Edit name", exact: true })
+      .getByRole("button", { name: /^Edit name: / })
       .getAttribute("aria-disabled"),
     "true",
   );
@@ -220,12 +231,12 @@ try {
   await page.goto(taskUrl);
   await page.getByText("Task unavailable", { exact: true }).waitFor();
   assert.equal(
-    await page.getByRole("button", { name: "Edit name", exact: true }).count(),
+    await page.getByRole("button", { name: /^Edit name: / }).count(),
     0,
   );
   unavailable = false;
   await page.getByRole("button", { name: "Retry", exact: true }).click();
-  await page.getByRole("button", { name: "Edit name", exact: true }).waitFor();
+  await page.getByRole("button", { name: /^Edit name: / }).waitFor();
   assert.equal(writes.filter((item) => item.method === "PATCH").length, 2);
   assert.equal(
     writes.filter((item) => item.path.endsWith("/activities")).length,

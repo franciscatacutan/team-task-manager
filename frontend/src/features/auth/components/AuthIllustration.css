@@ -1,0 +1,28 @@
+@reference "../../../index.css";
+.auth-sky {
+  --sun: #ffbf70;
+  --mist: #ffffffb3;
+  --far: #b0bfeb;
+  --ridge: #849ede;
+  --fold: #98b1ed;
+  --near: #5475b8;
+  --front: #213e78;
+  --water: #a0cdf5;
+  --dash: #37579b;
+  background: linear-gradient(#e1edff, #c3dfff 36%, #ffdfb8 68%, #ffcab4);
+}
+.dark .auth-sky {
+  --sun: #ffdfa4;
+  --mist: #e0d1ff42;
+  --far: #655e9b;
+  --ridge: #414785;
+  --fold: #545996;
+  --near: #273668;
+  --front: #101d40;
+  --water: #788ac7;
+  --dash: #fff2dd;
+  background: linear-gradient(#111d3a, #25396b 37%, #bc8393 68%, #eeaf89);
+}
+.auth-note {
+  @apply rounded-[2cqw] border border-border/60 bg-card px-[2.7cqw] py-[2.1cqw] text-[1.9cqw] font-medium text-muted-foreground shadow-lg;
+}

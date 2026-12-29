@@ -60,6 +60,7 @@ export function CreateProjectForm({
     >
       <FormField
         label="Name"
+        framed={false}
         required
         hint="At least 3 characters."
         error={form.formState.errors.name?.message}
@@ -73,7 +74,7 @@ export function CreateProjectForm({
             aria-required="true"
             maxLength={100}
             placeholder="Enter project name..."
-            className="border-none px-0 py-0 text-sm shadow-none focus-visible:ring-0"
+            className="h-11 sm:h-10 text-sm"
           />
         )}
       </FormField>
@@ -117,6 +118,7 @@ export function CreateProjectForm({
                 <div className="min-w-40 flex-1">
                   <DatePicker
                     {...control}
+                    aria-label="Due date"
                     value={field.value ? parseISO(field.value) : undefined}
                     onChange={(date) =>
                       field.onChange(date ? format(date, "yyyy-MM-dd") : null)

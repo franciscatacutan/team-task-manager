@@ -1,3 +1,4 @@
+import { useIsMobile } from "@/common/hooks/useIsMobile";
 import { type DeletedFilter } from "../../types/deletedFilter.types";
 import { FilterPopover } from "./FilterPopover";
 import SearchBar from "@/common/components/toolbar/SearchBar";
@@ -9,6 +10,9 @@ import type { ReactNode } from "react";
 type FilterValues = Record<string, string | string[] | undefined>;
 
 interface Props {
+  mobileListSort?: boolean;
+  extraActiveCount?: number;
+  compact?: boolean;
   children?: ReactNode;
   search: {
     label: string;
@@ -36,14 +40,25 @@ interface Props {
 }
 
 export default function Toolbar({
+  mobileListSort,
+  extraActiveCount,
+  compact = false,
   children,
   search,
   filters,
   view,
   sort,
 }: Props) {
+  const mobile = useIsMobile();
+  const foldIntoFilters = mobile && !!filters;
   return (
-    <section className="rounded-2xl border border-border/60 bg-background/92 p-4 shadow-sm">
+    <section
+      className={
+        compact
+          ? "shrink-0 rounded-xl border border-border bg-card p-2 shadow-panel"
+          : "rounded-2xl border border-border/60 bg-background/92 p-4 shadow-sm"
+      }
+    >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0 flex-1">
           <SearchBar
@@ -53,10 +68,11 @@ export default function Toolbar({
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 max-md:justify-between">
           {filters && (
             <FilterPopover
               label="Filters"
+              extraActiveCount={foldIntoFilters ? extraActiveCount : 0}
               config={filters.config}
               values={filters.values}
               onChange={filters.onChange}
@@ -71,11 +87,13 @@ export default function Toolbar({
                 });
                 filters.onDeletedChange?.("ACTIVE");
               }}
-            />
+            >
+              {foldIntoFilters && children}
+            </FilterPopover>
           )}
 
-          {children}
-          {view === "board" && (
+          {!foldIntoFilters && children}
+          {(view === "board" || (mobile && mobileListSort)) && (
             <SortControl
               field={sort.field}
               order={sort.order}

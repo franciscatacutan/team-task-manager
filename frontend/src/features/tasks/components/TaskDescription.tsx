@@ -1,4 +1,4 @@
-import EditableField from "../../../common/components/EditableField";
+import EditableField from "@/common/components/EditableField";
 import { useUpdateTask } from "../hooks/useUpdateTask";
 import type { Task } from "../types/task.types";
 import type { TaskPermissions } from "../utils/taskPermissions";

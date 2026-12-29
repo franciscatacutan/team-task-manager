@@ -28,8 +28,8 @@ import {
 import { getTeamMe } from "../api/teamApi";
 import { useTeamMembers } from "../hooks/useTeamMembers";
 import { getTeamPermissions } from "../utils/teamPermissions";
-import type { RemoveMembersResult, TeamMember } from "../types/team.type";
-import type { UserRole } from "@/features/users/types/userRole";
+import type { RemoveMembersResult, TeamMember } from "../types/team.types";
+import type { UserRole } from "@/features/users/types/userRole.types";
 import MembersList from "./MembersList";
 import MemberRoleControl from "./MemberRoleControl";
 import RemoveMemberModal from "./RemoveMemberModal";
@@ -178,6 +178,14 @@ function Directory({
     />
   );
 }
+
+it("labels visible account roles without filling in hidden roles", async () => {
+  members = [{ ...owner, globalRole: "SUPER_ADMIN" }, first];
+  mount(<Directory />);
+  expect(await screen.findByText("Super Admin")).toBeVisible();
+  expect(screen.queryByText("USER")).toBeNull();
+  expect(screen.queryByText("User")).toBeNull();
+});
 
 describe("single removal safeguards", () => {
   it("locks duplicate submissions and every dismissal until the request settles", async () => {

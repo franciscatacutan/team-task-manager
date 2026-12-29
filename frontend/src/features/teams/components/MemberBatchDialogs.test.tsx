@@ -19,7 +19,7 @@ import {
   vi,
 } from "vitest";
 import type { ReactNode } from "react";
-import type { TeamMember } from "../types/team.type";
+import type { TeamMember } from "../types/team.types";
 import { addMembers, removeMembers } from "../api/teamMemberApi";
 import { AddMemberForm } from "./AddMemberForm";
 import AddMembersModal from "./AddMembersModal";
@@ -63,7 +63,7 @@ vi.mock("../hooks/useAvailableUsers", () => ({
     refetch: state.refetch,
   }),
 }));
-vi.mock("../../../common/components/MultiUserSelector", () => ({
+vi.mock("@/common/components/MultiUserSelector", () => ({
   default: ({
     users,
     selectedUsers,
@@ -104,7 +104,7 @@ vi.mock("../../../common/components/MultiUserSelector", () => ({
     </fieldset>
   ),
 }));
-vi.mock("../../../components/ui/select", () => ({
+vi.mock("@/components/ui/select", () => ({
   Select: ({
     value,
     onValueChange,
@@ -264,6 +264,28 @@ describe("member addition results", () => {
     );
     await waitFor(() => expect(close).toHaveBeenCalledWith(false));
   });
+  it.each([
+    [true, "Select existing users and choose their team roles."],
+    [false, "Select existing users to add as members."],
+  ] as const)(
+    "describes adding existing users with role selection %s",
+    (canAssignAdmin, description) => {
+      render(
+        <AddMembersModal
+          canAssignAdmin={canAssignAdmin}
+          teamKey="TEAM"
+          open
+          isLoading={false}
+          onOpenChange={close}
+        />,
+        setup(),
+      );
+      expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
+        description,
+      );
+    },
+  );
+
   it("resets failed selections when the add dialog is closed and reopened", async () => {
     vi.mocked(addMembers).mockResolvedValue({ success: [], failed: [failed] });
     const modal = (open: boolean) => (

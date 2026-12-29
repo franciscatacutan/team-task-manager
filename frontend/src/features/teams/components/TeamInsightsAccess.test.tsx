@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { NullableTeamRole } from "../types/team.type";
-import type { UserRole } from "@/features/users/types/userRole";
+import type { NullableTeamRole } from "../types/team.types";
+import type { UserRole } from "@/features/users/types/userRole.types";
 import TeamInsightsAccess from "./TeamInsightsAccess";
 
 const state = vi.hoisted(() => ({

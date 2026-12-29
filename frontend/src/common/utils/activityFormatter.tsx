@@ -3,8 +3,12 @@ import {
   isProjectStatus,
   ProjectStatusLabel,
   ProjectStatusStyles,
-} from "../../features/projects/utils/project.constants";
-import { TaskStatusStyles } from "../../features/tasks/utils/task.constants";
+} from "@/features/projects/constants/projectStatus.constants";
+import {
+  isTaskStatus,
+  TaskStatusLabel,
+  TaskStatusStyles,
+} from "@/features/tasks/constants/taskStatus.constants";
 
 type ActivityLike = {
   message: string;
@@ -217,23 +221,16 @@ export function getActivityVerb(activity: string | ActivityLike): string {
   }
 }
 
-function getStatusColor(status: string): string {
-  switch (status) {
-    case "TODO":
-      return TaskStatusStyles["TODO"];
-    case "IN_PROGRESS":
-      return TaskStatusStyles["IN_PROGRESS"];
-    case "IN_REVIEW":
-      return TaskStatusStyles["IN_REVIEW"];
-    case "ON_HOLD":
-      return TaskStatusStyles["ON_HOLD"];
-    case "DONE":
-      return TaskStatusStyles["DONE"];
-    case "CANCELLED":
-      return TaskStatusStyles["CANCELLED"];
-    default:
-      return "text-muted-foreground";
+function renderTaskStatus(status: string) {
+  if (!isTaskStatus(status)) {
+    return (
+      <span className="text-muted-foreground">{formatStatus(status)}</span>
+    );
   }
+
+  return (
+    <span className={TaskStatusStyles[status]}>{TaskStatusLabel[status]}</span>
+  );
 }
 
 function renderProjectStatus(status: string) {
@@ -246,9 +243,7 @@ function renderProjectStatus(status: string) {
   }
 
   return (
-    <span
-      className={`inline-flex items-center rounded-md border px-1.5 py-0.5 text-[11px] font-semibold ${ProjectStatusStyles[status]}`}
-    >
+    <span className={ProjectStatusStyles[status]}>
       {ProjectStatusLabel[status]}
     </span>
   );
@@ -478,15 +473,8 @@ export function activityFormatter(
 
       return (
         <>
-          Moved this task from{" "}
-          <span className={getStatusColor(details.from)}>
-            {formatStatus(details.from)}
-          </span>{" "}
-          to{" "}
-          <span className={getStatusColor(details.to)}>
-            {formatStatus(details.to)}
-          </span>
-          .
+          Moved this task from {renderTaskStatus(details.from)} to{" "}
+          {renderTaskStatus(details.to)}.
         </>
       );
     }

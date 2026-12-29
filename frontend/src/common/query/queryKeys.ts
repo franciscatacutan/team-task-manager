@@ -168,7 +168,6 @@ export const mutationKeys = {
     ["task-archive", team, project] as const,
   userAdminUpdate: (user: string) => ["user-admin-update", user] as const,
   userProfile: (user: string) => ["user-profile", user] as const,
-  userRole: (user: string) => ["user-role", user] as const,
   notificationDestination: ["notification-destination"] as const,
   notificationRead: ["notification-read"] as const,
   notificationsRead: ["notifications-read"] as const,

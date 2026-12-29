@@ -1,4 +1,4 @@
-import type { User } from "../types/userType";
+import type { User } from "../types/user.types";
 
 /** Link affordance only; the profile API remains authoritative for every navigation. */
 export function canLinkProfile(

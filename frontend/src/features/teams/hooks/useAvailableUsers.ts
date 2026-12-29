@@ -1,7 +1,7 @@
 import { queryKeys } from "@/common/query/queryKeys";
 import { useQuery } from "@tanstack/react-query";
-import type { PageResponse } from "../../../common/types/pageResponse.types";
-import type { UserIdentity } from "../../users/types/userType";
+import type { PageResponse } from "@/common/types/pageResponse.types";
+import type { UserIdentity } from "@/features/users/types/user.types";
 import { getAvailableUsers } from "../api/teamMemberApi";
 
 interface Params {

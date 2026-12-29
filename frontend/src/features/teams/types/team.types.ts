@@ -1,5 +1,5 @@
-import type { UserRole } from "../../users/types/userRole";
-import type { ActivityRecord } from "../../../common/types/activity.types";
+import type { UserRole } from "@/features/users/types/userRole.types";
+import type { ActivityRecord } from "@/common/types/activity.types";
 
 export interface Team {
   key: string;
